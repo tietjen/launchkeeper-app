@@ -267,6 +267,11 @@ final class QuarantineTrustTests: XCTestCase {
         let own = executor.perform(PrivilegedRequest(kind: .restore, target: name), client: client)
         XCTAssertEqual(own.state, "refused")
         XCTAssertTrue(own.detail?.contains("launchkeeper quarantine restore \(name)") == true, own.detail ?? "")
+        // A purge is refused with the purge command, not the restore one (1.2.2).
+        let purge = executor.perform(PrivilegedRequest(kind: .purge, target: name), client: client)
+        XCTAssertEqual(purge.state, "refused")
+        XCTAssertTrue(purge.detail?.contains("launchkeeper quarantine purge \(name) --apply") == true, purge.detail ?? "")
+        XCTAssertFalse(purge.detail?.contains("restore") == true, purge.detail ?? "")
         let none = executor.perform(PrivilegedRequest(kind: .purge, target: "nothing-here"), client: client)
         XCTAssertEqual(none.detail, "no such quarantine entry")
     }

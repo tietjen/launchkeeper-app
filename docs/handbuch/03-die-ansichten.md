@@ -201,8 +201,9 @@ und fragt nach Touch ID.
 
 > Einen Eintrag in **deiner** Quarantäne, der Dateien außerhalb deines Benutzerordners bewegt hat
 > — meist mit der Kommandozeile angelegt —, stellt das Hilfsprogramm nicht wieder her: Es setzt
-> nur zurück, was es selbst verwahrt. Statt **Wiederherstellen…** steht dann „Wiederherstellen nur
-> im Terminal: launchkeeper quarantine restore …“ mit **Befehl kopieren**.
+> nur zurück, was es selbst verwahrt. Statt **Wiederherstellen…** steht dann ein Satz dazu,
+> darunter „Wiederherstellen nur im Terminal:“ und der Befehl (`launchkeeper quarantine restore …
+> --apply`) mit **Befehl kopieren**. In der Liste hat ein solcher Eintrag kein Kästchen.
 
 ### Endgültig löschen
 

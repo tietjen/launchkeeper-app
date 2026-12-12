@@ -83,6 +83,47 @@ final class ActionsTests: XCTestCase {
         XCTAssertEqual(runner.run(command: "/bin/echo", arguments: ["hi"], timeout: 1).stdout, "hi")
     }
 
+    func testAnEmptyBTMCacheIsFilledThroughTheHelperBeforeARemediationScan() {
+        // Without this the engine's resolution scan ran `sfltool dumpbtm`
+        // itself and macOS asked for administrator authentication — for a plan.
+        final class Counter: @unchecked Sendable { var calls = 0 }
+        let counter = Counter()
+        let cache = BTMDumpCache()
+        let performer = EnginePerformer(
+            btmCache: cache,
+            presence: { AppPresenceSources(installed: [], launchServices: { _ in nil }, spotlight: { _ in nil }) },
+            quietBTM: { counter.calls += 1; return .dump("from the helper") },
+            runner: ScriptedCommandRunner(responses: [:]))
+        _ = performer.perform(.remediation(operation: "disable", key: "no.such.entry"), apply: false)
+        XCTAssertEqual(counter.calls, 1)
+        XCTAssertEqual(cache.text, "from the helper")
+        // The inventory's flag is the inventory's: a fresh scan waiting for the
+        // helper has it cleared, and an action must not flip it (review 2026-12-12).
+        XCTAssertFalse(cache.preferCached)
+        // A cache with a dump is left alone, and cleanup requests never ask.
+        _ = performer.perform(.remediation(operation: "disable", key: "no.such.entry"), apply: false)
+        _ = performer.perform(.restore(quarantine: "no-such-entry"), apply: false)
+        XCTAssertEqual(counter.calls, 1)
+    }
+
+    func testAHelperThatIsNotThereLeavesTheCacheAlone() {
+        let cache = BTMDumpCache()
+        let performer = EnginePerformer(
+            btmCache: cache,
+            presence: { AppPresenceSources(installed: [], launchServices: { _ in nil }, spotlight: { _ in nil }) },
+            quietBTM: { .unavailable }, runner: ScriptedCommandRunner(responses: [:]))
+        _ = performer.perform(.remediation(operation: "disable", key: "no.such.entry"), apply: false)
+        XCTAssertNil(cache.text)
+        // A helper that is there but did not deliver: the same — nothing invented.
+        let failing = EnginePerformer(
+            btmCache: cache,
+            presence: { AppPresenceSources(installed: [], launchServices: { _ in nil }, spotlight: { _ in nil }) },
+            quietBTM: { .failed }, runner: ScriptedCommandRunner(responses: [:]))
+        _ = failing.perform(.remediation(operation: "disable", key: "no.such.entry"), apply: false)
+        XCTAssertNil(cache.text)
+        XCTAssertFalse(cache.preferCached)
+    }
+
     func testCommandsAndStepsAddressByStableKey() {
         XCTAssertEqual(ActionRequest.remediation(operation: "disable", key: "cron:alice:crontab:/x -y").cliCommand(apply: true),
                        "launchkeeper disable 'cron:alice:crontab:/x -y' --apply")

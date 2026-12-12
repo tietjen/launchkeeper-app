@@ -200,8 +200,9 @@ for Touch ID.
 
 > The helper does not restore an entry in **your** quarantine that moved files outside your
 > home folder — usually created with the command line: it only puts back what it keeps itself.
-> Instead of **Restore…**, the detail column then says “Restore only in Terminal: launchkeeper
-> quarantine restore …” with **Copy command**.
+> Instead of **Restore…**, the detail column then gives a sentence about it, “Restore in Terminal
+> only:” and the command (`launchkeeper quarantine restore … --apply`) with **Copy command**. In
+> the list such an entry has no checkbox.
 
 ### Deleting for good
 

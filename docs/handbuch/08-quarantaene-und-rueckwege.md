@@ -57,7 +57,8 @@ Jede Zeile zeigt
 
 - ein **Häkchen** — nur bei Einträgen, die sich in der App wiederherstellen lassen (nicht bei
   leeren, wiederhergestellten und solchen, die nur im Terminal zurückgehen),
-- den **Titel**: das Paket, die Bundle-ID der App oder den Eintrag, darunter klein die **Art**:
+- den **Titel**: das Paket, die Bundle-ID der App oder den Eintrag (seit 1.2.2 mit der Art in
+  Worten, etwa „Hilfsprogramm com.example.tool“ statt `helper:com.example.tool`), darunter klein die **Art**:
   „App-Reste“, „Paket deinstalliert“ oder „Eintrag entfernt“,
 - rechts den **Zustand** und das **Datum**.
 
@@ -124,11 +125,14 @@ einzigen Touch-ID-Abfrage.
 | in der Ablage **des Systems** | das Hilfsprogramm, nach Touch ID oder Passwort |
 | in **deiner** Ablage, aber mit Pfaden außerhalb deines Benutzerordners | **nur im Terminal** |
 
-Die letzte Zeile betrifft vor allem Pakete, die du mit der Kommandozeile deinstalliert hast:
-Die Kommandozeile legt auch solche Einträge in deine Ablage, das Zurücklegen braucht aber
+Die letzte Zeile betrifft Einträge von der Kommandozeile und aus Versionen vor Kit 0.12 — etwa
+ein Paket, das du im Terminal deinstalliert hast, oder ein entferntes Hilfsprogramm aus
+`/Library/PrivilegedHelperTools`. Sie liegen in deiner Ablage, das Zurücklegen braucht aber
 Administratorrechte. Das Hilfsprogramm stellt nur Einträge wieder her, die es selbst angelegt
-hat. Statt **Wiederherstellen…** zeigt die Detailspalte deshalb „Wiederherstellen nur im
-Terminal: launchkeeper quarantine restore <Name>“ mit dem Knopf **Befehl kopieren**:
+hat. Solche Einträge haben in der Liste **kein Kästchen** für die Warteschlange. Statt
+**Wiederherstellen…** steht in der Detailspalte (seit 1.2.2 mit einem Satz, warum)
+„Wiederherstellen nur im Terminal:“, darunter der Befehl mit `--apply` und der Knopf
+**Befehl kopieren**. Ohne `--apply` zeigt die Kommandozeile erst den Plan:
 
 ```bash
 launchkeeper quarantine restore 2026-09-27-101500Z-uninstall-com.example.tool    # erst der Plan

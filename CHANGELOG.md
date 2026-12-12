@@ -5,6 +5,34 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.2.2] — 2026-12-12
+
+### Changed
+- **Quarantine titles in words.** An entry for a removed item showed the
+  kit's key as its title — `helper:com.microsoft.office.licensingV2.helper`
+  read like a defect (TJ: "ein seltsamer Eintrag"). The kind is spelled out
+  now: "Helper tool …", "Startup item …", "Shell startup …" and so on.
+- **Terminal-only entries say why.** An entry of your own quarantine that
+  concerns a place outside your home folder has no checkbox and no Restore
+  button; the detail column now explains that in a sentence. The command
+  it offers to copy carries `--apply` — without it the command line only
+  showed the plan.
+
+### Fixed
+- Planning an action before the first inventory had a Background Task
+  Management dump could make macOS ask for administrator authentication:
+  the engine's own scan ran `sfltool dumpbtm`. With the helper set up, the
+  dump now comes from there, as it does for the inventory. The same
+  dialog could also appear when an action was planned while the watch or
+  a refresh was reading a fresh dump: both shared one "use the kept dump"
+  flag. Actions now work on a copy of the dump with a flag of their own.
+- Planning can be cancelled: with a slow Background Task Management the
+  sheet could not be left for minutes.
+- The helper refused a purge of an entry in your own quarantine with the
+  restore command. It names the purge command now, with `--apply`. The
+  helper's interface is unchanged and its version stays 0.2.0 — no restart
+  of the helper is needed.
+
 ## [1.2.1] — 2026-11-01
 
 ### Changed

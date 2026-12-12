@@ -929,6 +929,38 @@
         }
       }
     },
+    "Anmelde-Hook %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmelde-Hook %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login hook %@"
+          }
+        }
+      }
+    },
+    "Anmeldeobjekt %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldeobjekt %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login item %@"
+          }
+        }
+      }
+    },
     "Anmeldeobjekt — öffnet beim Anmelden": {
       "localizations": {
         "de": {
@@ -1841,6 +1873,22 @@
         }
       }
     },
+    "Cron-Eintrag %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cron-Eintrag %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cron entry %@"
+          }
+        }
+      }
+    },
     "Darf im Hintergrund laufen": {
       "localizations": {
         "de": {
@@ -2737,6 +2785,22 @@
         }
       }
     },
+    "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry is in your own quarantine but concerns a place outside your home folder. Only root may put things back there, and the helper touches only entries it created itself. That is why there is no button here and no checkbox for the queue."
+          }
+        }
+      }
+    },
     "Dieser Eintrag liegt in deiner eigenen Quarantäne, enthält aber Dateien oder Ordner, die du nicht löschen darfst — sie gehören root oder sind gesperrt. Das Hilfsprogramm löscht nur Einträge, die es selbst angelegt hat. Im Terminal geht es; dort fragt macOS nach deinem Passwort (gesperrte Dateien vorher mit chflags -R nouchg entsperren):": {
       "localizations": {
         "de": {
@@ -3521,6 +3585,22 @@
         }
       }
     },
+    "Erweiterung %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension %@"
+          }
+        }
+      }
+    },
     "Es läuft noch Version %@ des Hilfsprogramms, diese App bringt %@ mit. Nach dem Neustart kannst du ausführen.": {
       "localizations": {
         "de": {
@@ -4157,6 +4237,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Help — every feature and workflow to read up on (⌘?)."
+          }
+        }
+      }
+    },
+    "Hilfsprogramm %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfsprogramm %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helper tool %@"
           }
         }
       }
@@ -6577,6 +6673,22 @@
         }
       }
     },
+    "Periodisches Skript %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periodisches Skript %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periodic script %@"
+          }
+        }
+      }
+    },
     "Pfad": {
       "localizations": {
         "de": {
@@ -7377,6 +7489,22 @@
         }
       }
     },
+    "Shell-Start %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell-Start %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell startup %@"
+          }
+        }
+      }
+    },
     "Shell-Startdateien": {
       "localizations": {
         "de": {
@@ -7629,6 +7757,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starts on a schedule (LaunchAgent)"
+          }
+        }
+      }
+    },
+    "Startobjekt %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startobjekt %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startup item %@"
           }
         }
       }
@@ -8705,18 +8849,18 @@
         }
       }
     },
-    "Wiederherstellen nur im Terminal: launchkeeper quarantine restore %@": {
+    "Wiederherstellen nur im Terminal:": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiederherstellen nur im Terminal: launchkeeper quarantine restore %@"
+            "value": "Wiederherstellen nur im Terminal:"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore only in Terminal: launchkeeper quarantine restore %@"
+            "value": "Restore in Terminal only:"
           }
         }
       }

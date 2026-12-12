@@ -134,7 +134,7 @@ public struct PrivilegedExecutor {
     /// Restore, purge or uninstall — restore and purge only for trusted
     /// entries of the root-owned store, checked right before the engine runs.
     func performCleanup(_ request: PrivilegedRequest, client: ClientContext) -> PrivilegedOutcome {
-        if request.kind == .restore || request.kind == .purge, let refusal = entryRefusal(request.target, client: client) {
+        if request.kind == .restore || request.kind == .purge, let refusal = entryRefusal(request.target, purge: request.kind == .purge, client: client) {
             return refusal
         }
         let engine = CleanupEngine(environment: cleanupEnvironment(for: client), audit: AuditLog(directory: auditDirectory))
@@ -164,14 +164,19 @@ public struct PrivilegedExecutor {
     /// `QuarantineTrust.verifyEntry`). An entry in the user's quarantine —
     /// made by the CLI, or handed over by a helper before 0.1.7 — is refused
     /// with the way that still works: the terminal.
-    func entryRefusal(_ name: String, client: ClientContext) -> PrivilegedOutcome? {
+    /// - Parameters:
+    ///   - name: The entry's name.
+    ///   - purge: `true` when the request deletes — the refusal then names
+    ///     the purge command, not the restore one (app 1.2.2).
+    ///   - client: Who asked (from the connection).
+    func entryRefusal(_ name: String, purge: Bool = false, client: ClientContext) -> PrivilegedOutcome? {
         let store = QuarantineStore(root: bookkeeping.quarantine, fileManager: fileManager)
         guard QuarantineStore.isValidName(name), let manifest = store.load(name) else {
             let userManifest = LaunchKeeperPaths.quarantine(home: client.home) + "/" + name + "/manifest.json"
             if QuarantineStore.isValidName(name), fileManager.fileExists(atPath: userManifest) {
                 return PrivilegedOutcome(state: "refused", detail: "entry in your own quarantine (made by the CLI or an "
-                    + "older helper) — the helper only restores entries it keeps itself; in Terminal: "
-                    + "launchkeeper quarantine restore \(name)")
+                    + "older helper) — the helper only \(purge ? "deletes" : "restores") entries it keeps itself; "
+                    + "in Terminal: launchkeeper quarantine \(purge ? "purge" : "restore") \(name) --apply")
             }
             return PrivilegedOutcome(state: "refused", detail: "no such quarantine entry")
         }

@@ -58,6 +58,27 @@ final class SideModelsTests: XCTestCase {
         XCTAssertEqual(model.entries.map(\.packageIdentifier), ["com.vendor.x"])
     }
 
+    func testQuarantineTitlesSpellOutTheKindOfARemovedItem() {
+        func entry(package: String? = nil, notes: [String]) -> QuarantineManifest {
+            QuarantineManifest(name: "2026-09-26-120000Z-remove-x", kind: "remove", createdAt: "2026-09-26T12:00:00Z",
+                               toolVersion: "0.9.5", packageIdentifier: package, version: nil, moves: [],
+                               receiptCopies: [], forgot: false, status: "applied-ok", notes: notes)
+        }
+        // The key prefix is the kit's, not the reader's (TJ, 2026-12-12).
+        let helper = QuarantineModel.title(of: entry(notes: ["helper:com.microsoft.office.licensingV2.helper", "why"]))
+        XCTAssertFalse(helper.hasPrefix("helper:"))
+        XCTAssertTrue(helper.hasSuffix("com.microsoft.office.licensingV2.helper"))
+        XCTAssertFalse(QuarantineModel.title(of: entry(notes: ["startupitem:WAZUH"])).contains("startupitem:"))
+        XCTAssertTrue(QuarantineModel.title(of: entry(notes: ["shell:/etc/paths.d/x"])).hasSuffix("/etc/paths.d/x"))
+        // A launchd label, an unknown prefix and a bare prefix stay as they are.
+        XCTAssertEqual(QuarantineModel.title(of: entry(notes: ["com.vendor.agent"])), "com.vendor.agent")
+        XCTAssertEqual(QuarantineModel.title(of: entry(notes: ["future:thing"])), "future:thing")
+        XCTAssertEqual(QuarantineModel.readable(key: "helper:"), "helper:")
+        // The package wins; without notes the entry's name stands in.
+        XCTAssertEqual(QuarantineModel.title(of: entry(package: "com.vendor.x", notes: ["helper:y"])), "com.vendor.x")
+        XCTAssertEqual(QuarantineModel.title(of: entry(notes: [])), "2026-09-26-120000Z-remove-x")
+    }
+
     func testSignatureTargetIsTheBundleForBundleSignedTypes() {
         let ext = BackgroundItem(key: "ext:x", displayName: "x", type: .appExtension,
                                  path: "/Applications/X.app/Contents/PlugIns/X.appex", executable: "/bin/should-not-win")

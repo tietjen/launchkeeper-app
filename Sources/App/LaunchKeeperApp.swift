@@ -59,7 +59,8 @@ struct LaunchKeeperApp: App {
         _watch = State(initialValue: watch)
         // The queue's app-side engine shares the inventory's BTM dump.
         _queue = State(initialValue: QueueModel(local: EnginePerformer(btmCache: store.btmDumpCache,
-                                                                       presence: { LivePresence.sources() })))
+                                                                       presence: { LivePresence.sources() },
+                                                                       quietBTM: { HelperClient.readBTM() })))
         self.router = router
         self.notifier = notifier
         let tour = TourModel()

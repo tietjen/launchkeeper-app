@@ -58,7 +58,8 @@ Each row shows
 
 - a **checkbox** — only for entries that can be restored in the app (not for empty ones, restored
   ones, or those that only go back in Terminal),
-- the **title**: the package, the app's bundle ID or the entry, with the **kind** below in small
+- the **title**: the package, the app's bundle ID or the entry (since 1.2.2 with the kind in
+  words, such as “Helper tool com.example.tool” instead of `helper:com.example.tool`), with the **kind** below in small
   print: “App leftovers”, “Package uninstalled” or “Entry removed”,
 - on the right, the **state** and the **date**.
 
@@ -123,11 +124,13 @@ run it in the [queue](06-the-queue.md) — system entries with a single Touch ID
 | in **the system's** store | the helper, after Touch ID or password |
 | in **your** store, but with paths outside your home folder | **Terminal only** |
 
-The last row mainly concerns packages you uninstalled with the command line: the command line puts
-such entries into your store too, but putting them back needs administrator rights. The helper
-only restores entries it created itself. Instead of **Restore…**, the detail column therefore
-shows “Restore only in Terminal: launchkeeper quarantine restore <name>” with the **Copy command**
-button:
+The last row concerns entries from the command line and from versions before kit 0.12 — a package
+you uninstalled in Terminal, say, or a removed helper tool from `/Library/PrivilegedHelperTools`.
+They are in your store, but putting them back needs administrator rights. The helper only restores
+entries it created itself. Such entries have **no checkbox** for the queue in the list. Instead of
+**Restore…**, the detail column shows (since 1.2.2 with a sentence saying why) “Restore in
+Terminal only:”, the command with `--apply` below it, and the **Copy command** button. Without
+`--apply` the command line shows the plan first:
 
 ```bash
 launchkeeper quarantine restore 2026-09-27-101500Z-uninstall-com.example.tool    # the plan first

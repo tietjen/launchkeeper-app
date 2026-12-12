@@ -118,13 +118,13 @@ public enum QuarantineTrust {
             if original == "/System" || original.hasPrefix("/System/") { return "original under /System: \(original)" }
             if original == home || original.hasPrefix(home + "/") {
                 return "original in your home — root does not write there; restore it in Terminal: "
-                    + "launchkeeper quarantine restore \(name)"
+                    + "launchkeeper quarantine restore \(name) --apply"
             }
             // The way back must not run through a place users can change (review S2).
             if CleanupEnvironment.userWritablePrefixes.contains(where: { original.hasPrefix($0) })
                 || PathUtils.userWritableAncestor(of: original) != nil {
                 return "original lies where users can write (\(original)) — root does not move files there; "
-                    + "restore it in Terminal: launchkeeper quarantine restore \(name)"
+                    + "restore it in Terminal: launchkeeper quarantine restore \(name) --apply"
             }
             guard move.quarantined == entry + "/files" + original else {
                 return "quarantined path does not match its original: \(move.quarantined)"

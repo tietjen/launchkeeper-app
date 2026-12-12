@@ -285,7 +285,12 @@ struct ActionSheet: View {
         HStack {
             Spacer()
             switch model.phase {
-            case .planning, .executing:
+            case .planning:
+                // Planning changes nothing and can take minutes when Background
+                // Task Management answers slowly — the sheet may be left
+                // (review 2026-12-12); the dry-run finishes unseen.
+                Button("Abbrechen", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
+            case .executing:
                 Button("Abbrechen") { dismiss() }.disabled(true)
             case .planned:
                 Button("Abbrechen", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
@@ -317,6 +322,7 @@ struct ActionSheet: View {
 @MainActor
 enum Performer {
     static func make(store: InventoryStore) -> ActionPerforming {
-        EnginePerformer(btmCache: store.btmDumpCache, presence: { LivePresence.sources() })
+        EnginePerformer(btmCache: store.btmDumpCache, presence: { LivePresence.sources() },
+                        quietBTM: { HelperClient.readBTM() })
     }
 }

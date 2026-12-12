@@ -167,6 +167,41 @@ public final class QuarantineModel {
         return true
     }
 
+    /// What an entry was about, in words: the package, the app's bundle id,
+    /// or the removed item — with the item's kind spelled out.
+    ///
+    /// A `remove` entry notes the item's stable key first. For a launchd job
+    /// that is its label; every other kind carries a prefix (`helper:`,
+    /// `startupitem:`, `shell:` …) that reads like a defect in a title
+    /// (TJ, 2026-12-12) — it becomes the kind in words.
+    /// - Parameter entry: The quarantine entry.
+    /// - Returns: The title for lists and the detail column.
+    nonisolated public static func title(of entry: QuarantineManifest) -> String {
+        if let package = entry.packageIdentifier { return package }
+        guard let first = entry.notes.first else { return entry.name }
+        return readable(key: first)
+    }
+
+    /// A stable key with its kind prefix in words; unknown prefixes and plain
+    /// labels come back unchanged.
+    /// - Parameter key: The key as the kit writes it (`helper:com.example.tool`).
+    nonisolated public static func readable(key: String) -> String {
+        guard let colon = key.firstIndex(of: ":") else { return key }
+        let rest = String(key[key.index(after: colon)...])
+        guard !rest.isEmpty else { return key }
+        switch key[..<colon] {
+        case "helper": return String(localized: "Hilfsprogramm \(rest)")
+        case "startupitem": return String(localized: "Startobjekt \(rest)")
+        case "shell": return String(localized: "Shell-Start \(rest)")
+        case "plugin": return String(localized: "Erweiterung \(rest)")
+        case "cron": return String(localized: "Cron-Eintrag \(rest)")
+        case "periodic": return String(localized: "Periodisches Skript \(rest)")
+        case "hook": return String(localized: "Anmelde-Hook \(rest)")
+        case "legacy": return String(localized: "Anmeldeobjekt \(rest)")
+        default: return key
+        }
+    }
+
     /// Entries of the user's own quarantine that hold nothing: failed runs
     /// that moved nothing. Only these are removed in one go ("Leere Einträge
     /// entfernen"); the root-owned store's entries stay a single, Touch-ID

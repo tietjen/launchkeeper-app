@@ -537,11 +537,16 @@ struct QuarantineDetail: View {
                 if Self.terminalOnly(entry, system: system) {
                     // The helper restores only entries it keeps itself (root-owned tree);
                     // this one is in the user's quarantine and needs root → Terminal.
-                    Text("Wiederherstellen nur im Terminal: launchkeeper quarantine restore \(entry.name)")
-                        .font(.caption.monospaced()).textSelection(.enabled)
+                    // Why this row has no checkbox and no button (TJ, 2026-12-12).
+                    Text("Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange.")
+                        .font(.callout).foregroundStyle(.secondary)
+                    // With --apply, as in the sheets: without it the command only plans.
+                    let command = ActionRequest.restore(quarantine: entry.name).cliCommand(apply: true)
+                    Text("Wiederherstellen nur im Terminal:").font(.callout)
+                    Text(command).font(.caption.monospaced()).textSelection(.enabled)
                     Button("Befehl kopieren") {
                         NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString("launchkeeper quarantine restore \(entry.name)", forType: .string)
+                        NSPasteboard.general.setString(command, forType: .string)
                     }
                 } else if holding != .empty && holding != .restored {
                     Button("Wiederherstellen…") { sheet = QuarantineSheet(name: entry.name, purge: false) }
@@ -576,7 +581,7 @@ struct QuarantineDetail: View {
 
     /// What the entry was about: the package, the app's bundle id, or the entry.
     static func title(of entry: QuarantineManifest) -> String {
-        entry.packageIdentifier ?? entry.notes.first ?? entry.name
+        QuarantineModel.title(of: entry)
     }
 
     /// The kind of cleanup that made the entry, in words.

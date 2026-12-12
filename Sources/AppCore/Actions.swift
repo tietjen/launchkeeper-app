@@ -237,28 +237,70 @@ public protocol ActionPerforming: Sendable {
 /// The real performer: the CLI's engines with a `NoSudoRunner`.
 ///
 /// `@unchecked Sendable`: it holds a `CommandRunner` (not declared
-/// `Sendable`) and the shared BTM cache; both are used by one action at a
-/// time — the sheet runs plan and execute sequentially.
+/// `Sendable`), used by one action at a time — the sheet runs plan and
+/// execute sequentially. The inventory's BTM cache is shared with the scan
+/// task and locked (kit 0.12.2); actions only read a dump from it and give
+/// the engines a cache of their own (`actionCache`).
 public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
     private let runner: CommandRunner
     private let btmCache: BTMDumpCache?
     private let presence: @Sendable () -> AppPresenceSources
+    private let quietBTM: (@Sendable () -> QuietBTMRead)?
 
     /// Creates the performer.
     /// - Parameters:
     ///   - btmCache: The inventory's dump cache — the engines' resolution scan
     ///     reuses it instead of paying a cold dump per action.
     ///   - presence: Presence sources for app leftovers (AppKit lives in the app).
+    ///   - quietBTM: Reads Background Task Management through the helper
+    ///     (no Touch ID) — asked only when the cache holds no dump yet.
     ///   - runner: Executes commands; wrapped so `sudo` is always refused.
     public init(btmCache: BTMDumpCache?, presence: @escaping @Sendable () -> AppPresenceSources,
+                quietBTM: (@Sendable () -> QuietBTMRead)? = nil,
                 runner: CommandRunner = SystemCommandRunner()) {
         self.runner = NoSudoRunner(inner: runner)
         self.btmCache = btmCache
         self.presence = presence
+        self.quietBTM = quietBTM
+    }
+
+    /// The dump cache one remediation run hands to the engine — its own, so
+    /// the engine's resolution scan finds a dump and nobody else's flag moves.
+    ///
+    /// Two things went wrong with the shared cache (app 1.2.2):
+    /// - An action planned before the inventory had a dump met an empty
+    ///   cache; the engine then ran `sfltool dumpbtm` itself and macOS asked
+    ///   for administrator authentication — for a plan. With a usable helper
+    ///   the dump now comes from there.
+    /// - `preferCached` is one flag for everyone: a fresh inventory scan
+    ///   (the watch, ⇧⌘R) clears it while it waits for the helper, and an
+    ///   engine scan reading it in that window dumped — and prompted —
+    ///   itself (review 2026-12-12). The action's copy has its own flag.
+    ///
+    /// Without a dump and without a usable helper the cache comes back empty
+    /// and the engine reads BTM itself, as before; `keep` hands that dump on.
+    private func actionCache() -> BTMDumpCache? {
+        guard let btmCache else { return nil }
+        let own = BTMDumpCache()
+        if let kept = btmCache.snapshot {
+            own.store(kept.text, at: kept.taken)
+        } else if let quietBTM, case .dump(let text) = quietBTM() {
+            own.store(text)
+        }
+        own.preferCached = true
+        keep(own)
+        return own
+    }
+
+    /// Gives the inventory a dump an action obtained — only while the
+    /// inventory has none: a scan may have stored a newer one meanwhile, and
+    /// that one must not be replaced by the action's older dump.
+    private func keep(_ own: BTMDumpCache?) {
+        guard let btmCache, btmCache.text == nil, let dump = own?.snapshot else { return }
+        btmCache.store(dump.text, at: dump.taken)
     }
 
     public func perform(_ request: ActionRequest, apply: Bool) -> ActionOutcome {
-        btmCache?.preferCached = true
         switch request {
         case .remediation(let name, let key):
             // "remove-working" is `remove` with the working lock lifted (kit 0.10).
@@ -266,8 +308,10 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
             guard let operation = working ? .remove : RemediationOperation(rawValue: name) else {
                 return ActionOutcome(state: .refused("unknown operation \(name)"), steps: [], messages: [], undo: nil)
             }
-            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: btmCache))
+            let cache = actionCache()
+            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache))
             let result = engine.run(operation: operation, target: key, apply: apply, allowWorking: working)
+            keep(cache)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
         case .leftovers(let id):
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner))
@@ -337,8 +381,9 @@ extension EnginePerformer: BatchPerforming {
             }
         }
         if !remediation.isEmpty {
-            btmCache?.preferCached = true
-            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: btmCache))
+            let cache = actionCache()
+            defer { keep(cache) }
+            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache))
             _ = engine.runBatch(remediation.map(\.request), apply: apply, shouldContinue: shouldContinue,
                                 progress: { position, result in
                 let outcome = ActionOutcome.from(status: result.status, plan: result.plan,
