@@ -3537,6 +3537,22 @@
         }
       }
     },
+    "Erneut prüfen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
     "Erneut versuchen": {
       "localizations": {
         "de": {
@@ -3761,6 +3777,38 @@
         }
       }
     },
+    "Festplattenvollzugriff": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Disk Access"
+          }
+        }
+      }
+    },
+    "Festplattenvollzugriff fehlt — nichts geändert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff fehlt — nichts geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Disk Access is missing — nothing changed"
+          }
+        }
+      }
+    },
     "Festplattenvollzugriff öffnen": {
       "localizations": {
         "de": {
@@ -3869,6 +3917,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gatekeeper"
+          }
+        }
+      }
+    },
+    "Geht so nicht: %@ ist gesperrt (Schutzattribut) — erst entsperren.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht so nicht: %@ ist gesperrt (Schutzattribut) — erst entsperren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot run like this: %@ is locked (immutable flag) — unlock it first."
+          }
+        }
+      }
+    },
+    "Geht so nicht: %@ lässt sich nur mit Administratorrechten ändern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht so nicht: %@ lässt sich nur mit Administratorrechten ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot run like this: %@ can only be changed with administrator rights."
+          }
+        }
+      }
+    },
+    "Geht so nicht: macOS schützt %@. Dafür braucht LaunchKeeper Festplattenvollzugriff.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht so nicht: macOS schützt %@. Dafür braucht LaunchKeeper Festplattenvollzugriff."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot run like this: macOS protects %@. LaunchKeeper needs Full Disk Access for it."
           }
         }
       }
@@ -4417,6 +4513,22 @@
         }
       }
     },
+    "Hinweis: %@ ist noch geladen und läuft bis zur Abmeldung weiter — besser zuerst deaktivieren.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: %@ ist noch geladen und läuft bis zur Abmeldung weiter — besser zuerst deaktivieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: %@ is still loaded and keeps running until you log out — better disable it first."
+          }
+        }
+      }
+    },
     "Häufige Fragen": {
       "localizations": {
         "de": {
@@ -4557,6 +4669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toggle in System Settings"
+          }
+        }
+      }
+    },
+    "In den Systemeinstellungen öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Systemeinstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in System Settings"
           }
         }
       }
@@ -5809,6 +5937,22 @@
         }
       }
     },
+    "Mindestens ein Schritt kann so nicht gelingen — siehe die markierten Schritte oben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindestens ein Schritt kann so nicht gelingen — siehe die markierten Schritte oben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least one step cannot succeed like this — see the marked steps above."
+          }
+        }
+      }
+    },
     "Mindestens eine Komponente ist per launchd deaktiviert — in der Systemeinstellung unsichtbar": {
       "localizations": {
         "de": {
@@ -6413,6 +6557,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing noticed yet"
+          }
+        }
+      }
+    },
+    "Noch nichts geändert: Ein Schritt braucht Administratorrechte, die dieser Plan nicht vorsieht. Im Terminal geht es mit dem angezeigten Befehl.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts geändert: Ein Schritt braucht Administratorrechte, die dieser Plan nicht vorsieht. Im Terminal geht es mit dem angezeigten Befehl."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed yet: a step needs administrator rights this plan does not provide. It works in Terminal with the command shown."
+          }
+        }
+      }
+    },
+    "Noch nichts geändert: Eine Datei ist gesperrt (Schutzattribut „uchg“ oder „schg“) und lässt sich so nicht verschieben oder löschen. Entsperre sie im Finder (Informationen › Geschützt) oder im Terminal mit chflags nouchg (bei „schg“: sudo chflags noschg), dann prüfe den Plan erneut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts geändert: Eine Datei ist gesperrt (Schutzattribut „uchg“ oder „schg“) und lässt sich so nicht verschieben oder löschen. Entsperre sie im Finder (Informationen › Geschützt) oder im Terminal mit chflags nouchg (bei „schg“: sudo chflags noschg), dann prüfe den Plan erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed yet: a file is locked (flag “uchg” or “schg”) and cannot be moved or deleted like this. Unlock it in Finder (Get Info › Locked) or in Terminal with chflags nouchg (for “schg”: sudo chflags noschg), then check the plan again."
+          }
+        }
+      }
+    },
+    "Noch nichts geändert: macOS schützt die Daten anderer Apps in ~/Library/Containers, auch wenn die App gelöscht ist. Gib LaunchKeeper unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff frei, starte LaunchKeeper neu und prüfe den Plan erneut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts geändert: macOS schützt die Daten anderer Apps in ~/Library/Containers, auch wenn die App gelöscht ist. Gib LaunchKeeper unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff frei, starte LaunchKeeper neu und prüfe den Plan erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed yet: macOS protects other apps’ data in ~/Library/Containers, even after the app is deleted. Allow LaunchKeeper under System Settings › Privacy & Security › Full Disk Access, restart LaunchKeeper and check the plan again."
           }
         }
       }
@@ -7441,6 +7633,22 @@
         }
       }
     },
+    "Schon weg: %@ — hier ist nichts mehr zu tun.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon weg: %@ — hier ist nichts mehr zu tun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already gone: %@ — nothing left to do here."
+          }
+        }
+      }
+    },
     "Schritte mit Administratorrechten führt LaunchKeeper über sein Hilfsprogramm aus — mit Touch ID bei jeder Ausführung. Einmal einrichten:": {
       "localizations": {
         "de": {
@@ -7613,6 +7821,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is how the watch reports new autostart entries."
+          }
+        }
+      }
+    },
+    "So nicht ausführbar — es ist nichts geändert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So nicht ausführbar — es ist nichts geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot run like this — nothing has changed"
           }
         }
       }
@@ -9297,6 +9521,22 @@
         }
       }
     },
+    "braucht Administratorrechte — nichts geändert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "braucht Administratorrechte — nichts geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs administrator rights — nothing changed"
+          }
+        }
+      }
+    },
     "braucht Administratorrechte — nur im Terminal möglich": {
       "localizations": {
         "de": {
@@ -9409,6 +9649,22 @@
         }
       }
     },
+    "eine Datei ist gesperrt — nichts geändert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eine Datei ist gesperrt — nichts geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a file is locked — nothing changed"
+          }
+        }
+      }
+    },
     "eingerichtet und erlaubt": {
       "localizations": {
         "de": {
@@ -9485,6 +9741,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "done and verified"
+          }
+        }
+      }
+    },
+    "erteilt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "erteilt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "granted"
           }
         }
       }
@@ -9889,6 +10161,22 @@
         }
       }
     },
+    "macOS schützt die Daten anderer Apps in ~/Library/Containers — auch die Reste gelöschter Apps. Ohne Festplattenvollzugriff kann LaunchKeeper sie nicht in die Quarantäne verschieben; der Plan zeigt das vorher an und führt nichts aus. Alles andere geht ohne. Nach dem Erteilen LaunchKeeper neu starten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS schützt die Daten anderer Apps in ~/Library/Containers — auch die Reste gelöschter Apps. Ohne Festplattenvollzugriff kann LaunchKeeper sie nicht in die Quarantäne verschieben; der Plan zeigt das vorher an und führt nichts aus. Alles andere geht ohne. Nach dem Erteilen LaunchKeeper neu starten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS protects other apps’ data in ~/Library/Containers — including the leftovers of deleted apps. Without Full Disk Access LaunchKeeper cannot move them into the quarantine; the plan says so beforehand and runs nothing. Everything else works without it. Restart LaunchKeeper after granting it."
+          }
+        }
+      }
+    },
     "macOS verweigert den Zugriff — Festplattenvollzugriff fehlt": {
       "localizations": {
         "de": {
@@ -9981,6 +10269,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "not allowed"
+          }
+        }
+      }
+    },
+    "nicht erteilt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht erteilt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not granted"
+          }
+        }
+      }
+    },
+    "nicht feststellbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht feststellbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "could not be determined"
           }
         }
       }

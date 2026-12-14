@@ -138,13 +138,22 @@ gelöschter Apps zu verschieben, die in `~/Library/Containers` (oder `~/Library/
 liegen. Diese Daten schützt macOS vor anderen Apps, auch wenn die App gelöscht ist; ohne die
 Freigabe verweigert macOS das Verschieben, und es wird nichts verschoben.
 
+Seit 1.3 stellt LaunchKeeper das fest, **bevor** etwas läuft: Der Plan markiert den betroffenen
+Schritt, **Ausführen** ist gesperrt, und es wird nichts geändert
+([Kapitel 5](05-eintraege-aendern.md#die-vorab-prüfung-seit-13)). Dafür versucht die App, einen
+Ordner aufzulisten, den macOS nur mit Festplattenvollzugriff öffnet
+(`/Library/Application Support/com.apple.TCC`) — sie liest dabei keine Datei daraus und löst keine
+Rückfrage von macOS aus. Den Zustand zeigen die Einstellungen (⌘,) unter
+**Festplattenvollzugriff**.
+
 - **Ohne** Festplattenvollzugriff lassen sich Reste außerhalb der Behälter — Caches,
-  Einstellungen und Ähnliches — weiter verschieben. Ein Lauf hält aber beim ersten verweigerten
-  Schritt an; die Reste einer App mit Behälter brauchen deshalb die Freigabe.
+  Einstellungen und Ähnliches — weiter verschieben. Die Reste einer App werden aber als Ganzes
+  verschoben; die Reste einer App mit Behälter brauchen deshalb die Freigabe.
 - **Geben:** Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff →
   LaunchKeeper einschalten (oder mit **+** hinzufügen), dann LaunchKeeper neu starten. Den Knopf
-  **Festplattenvollzugriff öffnen** zeigt die App, wenn ein Schritt daran gescheitert ist (seit
-  1.2.1).
+  **Festplattenvollzugriff öffnen** zeigt die App, wenn ein Plan daran hängt (seit 1.3) oder ein
+  Schritt daran gescheitert ist (seit 1.2.1); in den Einstellungen gibt es **In den
+  Systemeinstellungen öffnen**.
 - **Widerrufen:** an derselben Stelle ausschalten.
 
 Die Reste gelöschter Apps verschiebt immer die App selbst, nie das Hilfsprogramm. Einzelheiten

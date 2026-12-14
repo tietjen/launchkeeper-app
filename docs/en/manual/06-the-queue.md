@@ -101,6 +101,12 @@ The symbol at the front shows the state:
 Since 1.2.1, “failed:” and “refused:” are followed by a short reason in words when LaunchKeeper
 recognises the cause — such as “macOS denies access — Full Disk Access missing” or “nothing left
 to do” —, otherwise by the core's message.
+
+Since 1.3, **Check plan** checks every step beforehand ([chapter 5](05-changing-entries.md#the-preflight-check-since-13)).
+An item that cannot succeed as it stands never becomes “ready”: it is listed as “refused: Full
+Disk Access is missing — nothing changed” (or “a file is locked — nothing changed”, “needs
+administrator rights — nothing changed”) under **Failed or refused**, and **Run all** does not
+start it. No failure and no quarantine entry result.
 | pointing hand, purple | “by hand” |
 
 Clicking a row shows the details on the right: **Action**, **From the view**, the **Command** you

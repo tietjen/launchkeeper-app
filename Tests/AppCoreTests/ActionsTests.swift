@@ -65,6 +65,44 @@ final class ActionsTests: XCTestCase {
         XCTAssertFalse(refusedModel.canExecute)
     }
 
+    func testABlockedPlanIsShownButCannotBeExecuted() async {
+        // Kit 0.14: the engine's dry-run comes back "planned" with findings.
+        let plan = [PlannedCommand(command: "/bin/mkdir", arguments: ["-p", "--", "/q"], description: "quarantine directory"),
+                    PlannedCommand(command: "/bin/mv", arguments: ["--", "/c", "/q/"], description: "move container")]
+        let report = PreflightReport(findings: [.ok, .needsFullDiskAccess(path: "/c")])
+        let outcome = ActionOutcome.from(
+            status: .planned, plan: plan,
+            messages: ["2 path(s), 36 KB", "preflight: step 2 — needs Full Disk Access: …", "Full Disk Access: System Settings …",
+                       "blocked: --apply refuses this plan until that is solved", "dry-run: nothing moved (add --apply)"],
+            undo: nil, preflight: report)
+        XCTAssertEqual(outcome.state, .planned)
+        XCTAssertEqual(outcome.steps.map(\.finding), [.ok, .needsFullDiskAccess(path: "/c")])
+        XCTAssertEqual(outcome.messages, ["2 path(s), 36 KB", "dry-run: nothing moved (add --apply)"],
+                       "the CLI's preflight lines are the steps' findings here")
+        XCTAssertEqual(outcome.blocker, report.refusal)
+        XCTAssertTrue(outcome.needsFullDiskAccess)
+        XCTAssertNotNil(PreflightText.describe(outcome.steps[1].finding))
+        XCTAssertNil(PreflightText.describe(.ok))
+
+        let performer = StubPerformer(planned: outcome, executed: ActionOutcome(state: .done, steps: [], messages: [], undo: nil))
+        let model = ActionModel(request: .leftovers(bundleID: "com.vendor.app"), performer: performer)
+        await model.plan()
+        XCTAssertFalse(model.canExecute)
+        XCTAssertNotNil(model.blockedPlan)
+        await model.execute()
+        XCTAssertEqual(performer.calls, [false], "nothing is executed")
+
+        // A warning (job still loaded) leaves the plan runnable.
+        var warned = outcome
+        warned.preflight = PreflightReport(findings: [.ok, .serviceStillLoaded(target: "gui/501/x")])
+        XCTAssertNil(warned.blocker)
+        let warnedModel = ActionModel(request: .leftovers(bundleID: "com.vendor.app"),
+                                      performer: StubPerformer(planned: warned, executed: warned))
+        await warnedModel.plan()
+        XCTAssertTrue(warnedModel.canExecute)
+        XCTAssertNil(warnedModel.blockedPlan)
+    }
+
     func testOutcomeMappingMarksSudoStepsAndDropsDuplicateRefusalLine() {
         let outcome = ActionOutcome.from(
             status: .refused("not orphaned"),

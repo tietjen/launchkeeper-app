@@ -97,6 +97,8 @@ Jede Aktion läuft über dasselbe Blatt: **Plan** (Probelauf, nichts ändert sic
 | **Paket deinstallieren** | Pakete › Detailspalte, Warteschlange | braucht **immer** Administratorrechte. Nimmt nur Dateien, die noch unverändert vom Paket stammen; veränderte und geteilte bleiben. Alles geht in die Quarantäne des Hilfsprogramms. |
 | **Beleg entfernen** | Pakete, wenn keine eigene Datei mehr da ist | vergisst den Installationsbeleg; eine Kopie bleibt in der Quarantäne |
 | **Plan-Blatt** | nach „Ausführen…“ | jeder Schritt in Worten, darunter der Befehl; Hinweise des Kerns und der Rückweg. Während Plan und Ausführung lässt es sich nicht abbrechen. Warum „Ausführen“ fehlt, steht immer sichtbar unter dem Plan. |
+| **Vorab-Prüfung** (seit 1.3) | Plan-Blatt, Warteschlange | prüft jeden Schritt, ohne etwas zu ändern: Datei noch da, verschiebbar, gesperrt (Schutzattribut), Daten einer anderen App ohne Festplattenvollzugriff, Dienst noch geladen. Befund steht unter dem Schritt (rot sperrt, orange ist ein Hinweis). Sieht nur, was sich ohne Eingriff feststellen lässt; was das Hilfsprogramm darf, prüft es selbst noch einmal. |
+| **So nicht ausführbar** (seit 1.3) | Plan-Blatt | bei einem roten Befund: „Ausführen“ gesperrt, Erklärung, **Festplattenvollzugriff öffnen** (wenn das die Ursache ist), **Erneut prüfen**. Kein Schritt läuft, kein Quarantäne-Eintrag entsteht. |
 | **Ausführen (Touch ID)** | Plan-Blatt | erscheint, wenn der Plan Schritte mit Administratorrechten hat und das Hilfsprogramm eingerichtet, erlaubt und in der Version dieser App ist |
 | **Ohne Hilfsprogramm** | Plan-Blatt | Knopf „Hilfsprogramm einrichten“ bzw. „In den Systemeinstellungen erlauben“, „Einstellungen öffnen“ und der Terminal-Befehl mit `--apply` zum Kopieren |
 | **Veraltetes Hilfsprogramm** | Plan-Blatt | „Hilfsprogramm neu starten“; bis dahin schickt die App ihm nichts |
@@ -194,11 +196,12 @@ App-Erweiterungen (pluginkit) und deine crontab brauchen keine.
 
 ## Einstellungen
 
-Einstellungen (⌘,) haben vier Abschnitte:
+Einstellungen (⌘,) haben fünf Abschnitte:
 
 | Abschnitt | Inhalt |
 |---|---|
 | **Hilfsprogramm für Administratorrechte** | Zustand, Version, Einrichten / In den Systemeinstellungen erlauben / Entfernen, Neu prüfen, Neu starten bei veralteter Version |
+| **Festplattenvollzugriff** (seit 1.3) | Zustand (erteilt · nicht erteilt · nicht feststellbar), „In den Systemeinstellungen öffnen“, „Neu prüfen“. Nur Anzeige und Wegweiser — die Freigabe gibst du in den Systemeinstellungen; LaunchKeeper fragt beim Start nicht danach. |
 | **Beobachtung** | „Neue Autostart-Einträge beobachten“, „Mitteilung bei neuen oder geänderten Einträgen“ (Standard **an**), „Mitteilungen laut macOS“ (erlaubt · nicht erlaubt · noch nicht gefragt · erlaubt, aber ohne Banner), „Test-Mitteilung senden“, „Erlaubnis anfragen“ (nur solange unentschieden), „Mitteilungseinstellungen öffnen“, der Hinweis zu Bannern bei Bildschirmfreigabe, „Bei der Anmeldung starten“ |
 | **Hilfe** | „Einführung beim Start zeigen“ (Standard **an**), „Einführung jetzt zeigen“, „Hilfe öffnen“ |
 | **Updates** | Version und Build, „Automatisch nach Updates suchen“, „Jetzt nach Updates suchen“ — nur in der installierten App |

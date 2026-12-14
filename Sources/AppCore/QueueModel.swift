@@ -433,7 +433,10 @@ public final class QueueModel {
             let outcome = results[position]
             outcomes[items[index].id] = outcome
             switch outcome.state {
-            case .planned: items[index].status = .planned(needsAdmin: outcome.needsAdmin)
+            // A plan preflight blocks (kit 0.14) never becomes "ready": the
+            // item is refused with the kit's reason and is not started.
+            case .planned:
+                items[index].status = outcome.blocker.map { .refused($0) } ?? .planned(needsAdmin: outcome.needsAdmin)
             case .refused(let reason): items[index].status = .refused(reason)
             case .failed(let detail): items[index].status = .failed(detail)
             case .done: items[index].status = .done
@@ -674,6 +677,28 @@ public struct QueueFailureHint: Equatable, Sendable {
             }
             return nil
         case .refused(let reason):
+            // Preflight (kit 0.14) stopped the plan before anything ran.
+            if reason.hasPrefix("preflight: needs Full Disk Access") {
+                return QueueFailureHint(
+                    text: String(localized: "Noch nichts geändert: macOS schützt die Daten anderer Apps in ~/Library/Containers, auch wenn die App gelöscht ist. Gib LaunchKeeper unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff frei, starte LaunchKeeper neu und prüfe den Plan erneut."),
+                    short: String(localized: "Festplattenvollzugriff fehlt — nichts geändert"),
+                    settingsURL: fullDiskAccessURL, obsolete: false)
+            }
+            if reason.hasPrefix("preflight: a file is locked") {
+                return QueueFailureHint(
+                    text: String(localized: "Noch nichts geändert: Eine Datei ist gesperrt (Schutzattribut „uchg“ oder „schg“) und lässt sich so nicht verschieben oder löschen. Entsperre sie im Finder (Informationen › Geschützt) oder im Terminal mit chflags nouchg (bei „schg“: sudo chflags noschg), dann prüfe den Plan erneut."),
+                    short: String(localized: "eine Datei ist gesperrt — nichts geändert"), settingsURL: nil, obsolete: false)
+            }
+            if reason.hasPrefix("preflight: needs root") {
+                return QueueFailureHint(
+                    text: String(localized: "Noch nichts geändert: Ein Schritt braucht Administratorrechte, die dieser Plan nicht vorsieht. Im Terminal geht es mit dem angezeigten Befehl."),
+                    short: String(localized: "braucht Administratorrechte — nichts geändert"), settingsURL: nil, obsolete: false)
+            }
+            if reason.hasPrefix("preflight: already gone") {
+                return QueueFailureHint(
+                    text: String(localized: "Hier ist nichts mehr zu tun — es ist schon weg oder zurück. Der Eintrag kann aus der Liste."),
+                    short: String(localized: "nichts mehr zu tun"), settingsURL: nil, obsolete: true)
+            }
             if reason == "no leftovers" || reason == "nothing to restore" || reason == "no such quarantine" {
                 return QueueFailureHint(
                     text: String(localized: "Hier ist nichts mehr zu tun — es ist schon weg oder zurück. Der Eintrag kann aus der Liste."),

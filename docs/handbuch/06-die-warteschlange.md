@@ -101,6 +101,12 @@ Das Symbol vorne zeigt den Stand:
 Hinter „fehlgeschlagen:“ und „abgelehnt:“ steht seit 1.2.1 ein kurzer Grund in Worten, wenn
 LaunchKeeper die Ursache erkennt — etwa „macOS verweigert den Zugriff — Festplattenvollzugriff
 fehlt“ oder „nichts mehr zu tun“ —, sonst die Meldung des Kerns.
+
+Seit 1.3 prüft **Plan prüfen** jeden Schritt vorab ([Kapitel 5](05-eintraege-aendern.md#die-vorab-prüfung-seit-13)).
+Ein Auftrag, der so nicht gelingen kann, wird gar nicht erst „bereit“: Er steht als „abgelehnt:
+Festplattenvollzugriff fehlt — nichts geändert“ (oder „eine Datei ist gesperrt — nichts geändert“,
+„braucht Administratorrechte — nichts geändert“) unter **Fehlgeschlagen oder abgelehnt**, und
+**Alle ausführen** startet ihn nicht. Es entsteht kein Fehlschlag und kein Quarantäne-Eintrag.
 | zeigende Hand, lila | „von Hand“ |
 
 Ein Klick auf eine Zeile zeigt rechts die Einzelheiten: **Aktion**, **Aus der Ansicht**, den

@@ -33,6 +33,28 @@ Then the plan appears under the heading “This would happen — nothing has cha
 If the check refuses the action, you see the **reason** with a raised hand instead of the plan
 (see [The check](#the-check)).
 
+### The preflight check (since 1.3)
+
+Before the plan is shown, LaunchKeeper checks every step without changing anything: is the file
+still there? May it be moved? Is it locked? Is the service still running? What the check finds is
+written right below the step:
+
+| Finding below the step | Meaning | What you do |
+|---|---|---|
+| red: “Cannot run like this: macOS protects … LaunchKeeper needs Full Disk Access for it.” | the step concerns another app's data in `~/Library/Containers` | [grant Full Disk Access](#app-leftovers-and-full-disk-access), restart LaunchKeeper |
+| red: “Cannot run like this: … is locked (immutable flag) — unlock it first.” | the file carries the flag “uchg” or “schg”; not even an administrator can move it like that. When deleting for good with administrator rights only “schg” is in the way — the deletion lifts “uchg” itself there | switch off “Locked” in Finder's Get Info, or `chflags nouchg <path>` in Terminal |
+| red: “Cannot run like this: … can only be changed with administrator rights.” | a step without administrator rights meets a place only root changes | use the Terminal command shown |
+| red: “Already gone: … — nothing left to do here.” | the file has disappeared in the meantime | close the sheet, read in again |
+| orange: “Note: … is still loaded and keeps running until you log out — better disable it first.” | the file of a service that is still running would be moved | works anyway; cleaner is to disable the entry first |
+
+With a red finding **Run** is unavailable, and below the plan it says “Cannot run like this —
+nothing has changed” with the explanation, the **Open Full Disk Access** button (when that is the
+cause) and **Check again**. Not a single step runs, and no quarantine entry is created. An orange
+note blocks nothing.
+
+The check sees what can be established without touching anything. If a step fails all the same,
+[the check afterwards](#4-the-check-afterwards) catches it as before.
+
 ### 3. The second click
 
 At the bottom are **Cancel** and **Run**. If the plan needs administrator rights, the button is
@@ -131,13 +153,19 @@ Many apps keep their data in a container of their own under `~/Library/Container
 itself has been deleted**. If LaunchKeeper does not have **Full Disk Access**, macOS refuses to
 move the container.
 
-This is how it shows:
+This is how it shows (since 1.3 — the [preflight check](#the-preflight-check-since-13) notices
+before anything runs):
 
-- The sheet says “Incomplete: …” and below it (since 1.2.1): “macOS refused the move: other apps’
-  data in ~/Library/Containers is protected, even when the app is deleted. …” with the **Open Full
-  Disk Access** button.
-- In the [queue](06-the-queue.md#failed-or-refused) the entry is listed under **Failed or refused**
-  with “macOS denies access — Full Disk Access missing”.
+- In the sheet, the affected step carries the red line “Cannot run like this: macOS protects …
+  LaunchKeeper needs Full Disk Access for it.”, **Run** is unavailable, and below the plan it says
+  “Cannot run like this — nothing has changed” with the **Open Full Disk Access** button.
+- In the [queue](06-the-queue.md#failed-or-refused), after **Check plan**, the entry is listed
+  under **Failed or refused** with “refused: Full Disk Access is missing — nothing changed” and is
+  not started.
+
+Up to 1.2.2 this only showed when running: “Incomplete: …” with the explanation “macOS refused the
+move …”. That message still exists, in case macOS refuses a step the preflight check could not
+foresee.
 
 The fix:
 
@@ -147,10 +175,16 @@ The fix:
 3. **Restart LaunchKeeper** — macOS gives the access only to a freshly started program.
 4. Try again: in the sheet, **Run…** once more; in the queue, **Try again** and then **Run all**.
 
+Whether LaunchKeeper has the access is shown in Settings (⌘,) under **Full Disk Access**:
+“granted”, “not granted” or “could not be determined”.
+
 Granting Full Disk Access is your decision; LaunchKeeper does not ask for it on its own. Without
 it, leftovers outside the containers — caches, settings (`Preferences`) and the like — still
-move. But a run stops at the first refused step: if an app has a container, moving its leftovers
-needs the access. Whatever was moved before the refused step is in the quarantine (section
+move. But an app's leftovers are moved as a whole: if an app has a container, moving its leftovers
+needs the access, and without it not a single step runs since 1.3.
+
+If macOS refuses a step the preflight check could not foresee, the run stops there. Whatever was
+moved before it is in the quarantine (section
 **Incomplete**, [chapter 8](08-quarantine-and-undo.md#grouped-by-what-is-really-there)). If the
 run moved nothing at all, since LaunchKeeperKit 0.13.1 LaunchKeeper keeps no empty quarantine
 entry either.

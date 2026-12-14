@@ -142,7 +142,7 @@ individual path is listed with **Show … in Finder**.
 
 > **Data in `~/Library/Containers` needs Full Disk Access.** macOS protects other apps' data in
 > their containers, even after the app is deleted. Without Full Disk Access for LaunchKeeper,
-> macOS refuses the move, and nothing is moved. The fix: System Settings › Privacy & Security ›
+> macOS refuses the move; since 1.3 the plan says so beforehand, and nothing is moved. The fix: System Settings › Privacy & Security ›
 > Full Disk Access → switch LaunchKeeper on (or add it with **+**), restart LaunchKeeper, try
 > again. Details in [chapter 5](05-changing-entries.md#app-leftovers-and-full-disk-access).
 

@@ -130,6 +130,9 @@ public struct ActionOutcome: Equatable, Sendable {
         public var description: String
         /// `true` when the step runs through `sudo`.
         public var needsAdmin: Bool
+        /// What the kit's preflight found for this step (kit 0.14) — `.ok`
+        /// when nothing stands in the way or the step was not checked.
+        public var finding: PreflightFinding = .ok
     }
 
     /// The verdict.
@@ -146,6 +149,19 @@ public struct ActionOutcome: Equatable, Sendable {
 
     /// `true` when any step needs administrator rights — the app does not execute those (yet).
     public var needsAdmin: Bool { steps.contains(where: \.needsAdmin) }
+
+    /// The kit's preflight for the planned steps (kit 0.14), when a plan was built.
+    public var preflight: PreflightReport?
+
+    /// Why this plan cannot run as it stands — the kit's reason, the same
+    /// text an execution would be refused with — or `nil` when it can.
+    /// Such a plan is shown with the blocked steps marked, and neither the
+    /// sheet nor the queue starts it.
+    public var blocker: String? { state == .planned ? preflight?.refusal : nil }
+
+    /// `true` when the plan is blocked because macOS keeps the app out of
+    /// another app's data — Full Disk Access lifts it.
+    public var needsFullDiskAccess: Bool { blocker != nil && preflight?.needsFullDiskAccess == true }
 
     /// Creates an outcome.
     public init(state: State, steps: [Step], messages: [String], undo: String?) {
@@ -178,8 +194,9 @@ public struct ActionOutcome: Equatable, Sendable {
     ///   - plan: The engine's planned commands.
     ///   - messages: The engine's notes.
     ///   - undo: The engine's undo hint.
+    ///   - preflight: The kit's findings for `plan`, step by step.
     static func from(status: RemediationStatus, plan: [PlannedCommand], messages: [String],
-                     undo: String?) -> ActionOutcome {
+                     undo: String?, preflight: PreflightReport? = nil) -> ActionOutcome {
         let state: State
         switch status {
         case .planned: state = .planned
@@ -189,11 +206,17 @@ public struct ActionOutcome: Equatable, Sendable {
         }
         let steps = plan.enumerated().map { index, command in
             Step(id: index, command: command.display, description: command.description,
-                 needsAdmin: command.command == "/usr/bin/sudo")
+                 needsAdmin: command.command == "/usr/bin/sudo",
+                 finding: preflight.flatMap { index < $0.findings.count ? $0.findings[index] : nil } ?? .ok)
         }
-        // "refused: …" repeats the state's reason — keep the rest.
-        return ActionOutcome(state: state, steps: steps,
-                             messages: messages.filter { !$0.hasPrefix("refused:") }, undo: undo)
+        // "refused: …" repeats the state's reason; the preflight lines are the
+        // CLI's wording of what the steps carry as findings — keep the rest.
+        let hidden = ["refused:", "preflight:", "blocked:", "Full Disk Access:"]
+        var outcome = ActionOutcome(state: state, steps: steps,
+                                    messages: messages.filter { line in !hidden.contains(where: line.hasPrefix) },
+                                    undo: undo)
+        outcome.preflight = preflight
+        return outcome
     }
 }
 
@@ -312,20 +335,24 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
             let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache))
             let result = engine.run(operation: operation, target: key, apply: apply, allowWorking: working)
             keep(cache)
-            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
+            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
+                         preflight: result.preflight)
         case .leftovers(let id):
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner))
                 .removeAppLeftovers(bundleIdentifier: id, sources: presence(), apply: apply)
-            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
+            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
+                         preflight: result.preflight)
         case .restore(let name):
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner)).restore(name: name, apply: apply)
-            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
+            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
+                         preflight: result.preflight)
         case .purge(let name, _):
             // Both stores: the kit finds the entry, and plans `rm` as the user
             // only for an entry of the user's own quarantine that is theirs
             // through and through (kit 0.13); everything else is `sudo` → helper.
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner)).purge(name: name, apply: apply)
-            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
+            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
+                         preflight: result.preflight)
         case .manual:
             return ActionOutcome(state: .refused(String(localized: "von Hand — LaunchKeeper führt das nicht aus")),
                                  steps: [], messages: [], undo: nil)
@@ -335,7 +362,8 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner,
                                                                        quarantineRoot: LaunchKeeperPaths.systemQuarantine))
                 .uninstall(packageIdentifier: id, apply: apply)
-            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint)
+            return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
+                         preflight: result.preflight)
         }
     }
 }
@@ -387,7 +415,8 @@ extension EnginePerformer: BatchPerforming {
             _ = engine.runBatch(remediation.map(\.request), apply: apply, shouldContinue: shouldContinue,
                                 progress: { position, result in
                 let outcome = ActionOutcome.from(status: result.status, plan: result.plan,
-                                                 messages: result.messages, undo: result.undoHint)
+                                                 messages: result.messages, undo: result.undoHint,
+                                                 preflight: result.preflight)
                 outcomes[remediation[position].index] = outcome
                 progress(remediation[position].index, outcome)
             })
@@ -442,16 +471,25 @@ public final class ActionModel {
     }
 
     /// `true` when the plan needs administrator rights and will go through the helper (Touch ID).
+    /// The planned outcome when preflight blocks it — the sheet then shows
+    /// why and what to do instead of the execute button's usual footer.
+    public var blockedPlan: ActionOutcome? {
+        guard case .planned(let outcome) = phase, outcome.blocker != nil else { return nil }
+        return outcome
+    }
+
     public var executesPrivileged: Bool {
         guard case .planned(let outcome) = phase else { return false }
         return outcome.needsAdmin
     }
 
     /// Whether "Ausführen" is available: a plan exists, the gate allowed it,
-    /// and — for a plan with administrator steps — the helper is available
-    /// and the request is one the helper runs.
+    /// preflight found no step that cannot work (kit 0.14), and — for a plan
+    /// with administrator steps — the helper is available and the request
+    /// is one the helper runs.
     public var canExecute: Bool {
-        guard case .planned(let outcome) = phase, outcome.state == .planned, !outcome.steps.isEmpty else { return false }
+        guard case .planned(let outcome) = phase, outcome.state == .planned, !outcome.steps.isEmpty,
+              outcome.blocker == nil else { return false }
         return !outcome.needsAdmin || (privileged != nil && request.privileged != nil)
     }
 
@@ -486,5 +524,39 @@ public final class ActionModel {
         let request = self.request
         let outcome = await Task.detached(priority: .userInitiated) { performer.perform(request, apply: true) }.value
         phase = .finished(outcome)
+    }
+}
+
+// MARK: - Preflight in words
+
+/// The kit's preflight findings (kit 0.14) in the app's language.
+public enum PreflightText {
+    /// What a finding means for its step, or `nil` for `.ok`.
+    /// - Parameter finding: The kit's finding for one planned step.
+    /// - Returns: One sentence for the plan row.
+    public static func describe(_ finding: PreflightFinding) -> String? {
+        switch finding {
+        case .ok: return nil
+        case .gone(let path): return String(localized: "Schon weg: \(path) — hier ist nichts mehr zu tun.")
+        case .needsFullDiskAccess(let path):
+            return String(localized: "Geht so nicht: macOS schützt \(path). Dafür braucht LaunchKeeper Festplattenvollzugriff.")
+        case .needsRoot(let path):
+            return String(localized: "Geht so nicht: \(path) lässt sich nur mit Administratorrechten ändern.")
+        case .immutable(let path):
+            return String(localized: "Geht so nicht: \(path) ist gesperrt (Schutzattribut) — erst entsperren.")
+        case .serviceStillLoaded(let target):
+            return String(localized: "Hinweis: \(target) ist noch geladen und läuft bis zur Abmeldung weiter — besser zuerst deaktivieren.")
+        }
+    }
+
+    /// Full Disk Access of the app itself, in words for the Settings.
+    /// - Parameter access: The kit's probe result.
+    /// - Returns: The state as a short phrase.
+    public static func describe(_ access: FullDiskAccess) -> String {
+        switch access {
+        case .granted: return String(localized: "erteilt")
+        case .denied: return String(localized: "nicht erteilt")
+        case .unknown: return String(localized: "nicht feststellbar")
+        }
     }
 }

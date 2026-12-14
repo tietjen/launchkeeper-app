@@ -136,12 +136,20 @@ apps that lie in `~/Library/Containers` (or `~/Library/Group Containers`). macOS
 data from other apps, even after the app is deleted; without the access, macOS refuses the move,
 and nothing is moved.
 
+Since 1.3 LaunchKeeper establishes this **before** anything runs: the plan marks the affected
+step, **Run** is unavailable, and nothing changes
+([chapter 5](05-changing-entries.md#the-preflight-check-since-13)). For that the app tries to list
+a folder macOS opens only with Full Disk Access (`/Library/Application Support/com.apple.TCC`) —
+it reads no file from it and triggers no macOS prompt. Settings (⌘,) show the state under **Full
+Disk Access**.
+
 - **Without** Full Disk Access, leftovers outside the containers — caches, settings and the like
-  — still move. But a run stops at the first refused step, so the leftovers of an app with a
+  — still move. But an app's leftovers are moved as a whole, so the leftovers of an app with a
   container need the access.
 - **To grant it:** System Settings › Privacy & Security › Full Disk Access → switch LaunchKeeper
   on (or add it with **+**), then restart LaunchKeeper. The app shows the **Open Full Disk
-  Access** button when a step failed for this reason (since 1.2.1).
+  Access** button when a plan depends on it (since 1.3) or a step failed for this reason (since
+  1.2.1); Settings offer **Open in System Settings**.
 - **To revoke it:** switch it off in the same place.
 
 The leftovers of deleted apps are always moved by the app itself, never by the helper. Details

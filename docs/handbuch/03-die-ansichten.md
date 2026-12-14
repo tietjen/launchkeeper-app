@@ -142,7 +142,8 @@ die App zurückkommt. Darunter steht jeder einzelne Pfad mit **… im Finder zei
 
 > **Daten in `~/Library/Containers` brauchen den Festplattenvollzugriff.** macOS schützt die Daten
 > anderer Apps in ihren Behältern, auch wenn die App gelöscht ist. Ohne Festplattenvollzugriff für
-> LaunchKeeper verweigert macOS das Verschieben, und es wird nichts verschoben. Abhilfe:
+> LaunchKeeper verweigert macOS das Verschieben; seit 1.3 zeigt der Plan das vorher an, und es wird
+> nichts verschoben. Abhilfe:
 > Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff → LaunchKeeper einschalten
 > (oder mit **+** hinzufügen), LaunchKeeper neu starten, erneut versuchen. Einzelheiten in
 > [Kapitel 5](05-eintraege-aendern.md#app-reste-und-der-festplattenvollzugriff).

@@ -17,6 +17,8 @@ final class StubBatch: BatchPerforming, @unchecked Sendable {
     var failures: [ActionRequest: String] = [:]
     /// Undo hint per request.
     var undo: [ActionRequest: String] = [:]
+    /// Preflight finding per request (dry-run) — a blocking one makes the plan unrunnable.
+    var findings: [ActionRequest: PreflightFinding] = [:]
     /// Answer every executed request as "not authorized" (cancelled Touch ID).
     var denyAuthorization = false
     private(set) var calls: [(requests: [ActionRequest], apply: Bool)] = []
@@ -30,8 +32,10 @@ final class StubBatch: BatchPerforming, @unchecked Sendable {
                 let plan = plans[request] ?? (false, nil)
                 let step = ActionOutcome.Step(id: 0, command: plan.admin ? "/usr/bin/sudo x" : "/bin/launchctl x",
                                               description: "x", needsAdmin: plan.admin)
-                outcome = ActionOutcome(state: plan.refused.map { .refused($0) } ?? .planned, steps: [step],
-                                        messages: [], undo: nil)
+                var planned = ActionOutcome(state: plan.refused.map { .refused($0) } ?? .planned, steps: [step],
+                                            messages: [], undo: nil)
+                if let finding = findings[request] { planned.preflight = PreflightReport(findings: [finding]) }
+                outcome = planned
             } else if !shouldContinue() {
                 outcome = ActionOutcome(state: .refused("stopped"), steps: [], messages: [], undo: nil)
             } else if denyAuthorization {
@@ -61,6 +65,36 @@ final class QueueModelTests: XCTestCase {
         XCTAssertEqual(queue.add([entry("a", "remove")]), 0, "already queued")
         XCTAssertEqual(queue.items.count, 2)
         XCTAssertEqual(queue.items[0].action, .remediation(operation: "remove", key: "a"))
+    }
+
+    func testAPlanPreflightBlocksIsRefusedAndNeverStarted() async {
+        // Kit 0.14: leftovers with a container, no Full Disk Access — the
+        // queue of 2026-11-01 ran 26 of these into failures.
+        let local = StubBatch()
+        let blocked = ActionRequest.leftovers(bundleID: "com.vendor.app")
+        let warned = ActionRequest.remediation(operation: "remove", key: "w")
+        local.findings[blocked] = .needsFullDiskAccess(path: "/Users/a/Library/Containers/com.vendor.app")
+        local.findings[warned] = .serviceStillLoaded(target: "gui/501/w")
+        let queue = QueueModel(local: local, storeURL: nil)
+        _ = queue.add([QueueItem(target: .leftovers(bundleID: "com.vendor.app"), title: "app", origin: "Reste", action: blocked),
+                       entry("w", "remove")])
+        await queue.plan()
+        guard case .refused(let reason) = queue.items[0].status else { return XCTFail("\(queue.items[0].status)") }
+        XCTAssertTrue(reason.hasPrefix("preflight: needs Full Disk Access"), reason)
+        XCTAssertEqual(QueueFailureHint.explain(queue.items[0])?.settingsURL, QueueFailureHint.fullDiskAccessURL)
+        XCTAssertEqual(queue.items[1].status, .planned(needsAdmin: false), "a warning does not block")
+
+        await queue.execute()
+        XCTAssertEqual(local.calls.filter(\.apply).map(\.requests), [[warned]], "the blocked item was never executed")
+        XCTAssertTrue(queue.items[0].status.isRefusal)
+        XCTAssertEqual(queue.items[1].status, .done)
+
+        // Access granted: "Erneut versuchen" and a new check make it ready.
+        local.findings[blocked] = nil
+        queue.retryProblems()
+        XCTAssertEqual(queue.items[0].status, .pending)
+        await queue.plan()
+        XCTAssertEqual(queue.items[0].status, .planned(needsAdmin: false))
     }
 
     func testPlanThenRunSplitsAdminItemsToTheHelperInOneCall() async {
@@ -362,6 +396,14 @@ final class QueueFailureHintTests: XCTestCase {
 
     func testNothingLeftToDoIsObsolete() {
         XCTAssertEqual(QueueFailureHint.explain(.refused("no leftovers"))?.obsolete, true)
+        // Kit 0.14 preflight refusals: nothing ran, the hint says what to do.
+        let access = QueueFailureHint.explain(.refused("preflight: needs Full Disk Access — 1 of 4 step(s) cannot run, nothing changed"))
+        XCTAssertEqual(access?.settingsURL, QueueFailureHint.fullDiskAccessURL)
+        XCTAssertEqual(access?.obsolete, false)
+        XCTAssertNotNil(QueueFailureHint.explain(.refused("preflight: a file is locked (immutable flag) — 1 of 1 step(s) cannot run, nothing changed")))
+        XCTAssertNil(QueueFailureHint.explain(.refused("preflight: a file is locked (immutable flag) — x"))?.settingsURL)
+        XCTAssertNotNil(QueueFailureHint.explain(.refused("preflight: needs root — 1 of 2 step(s) cannot run, nothing changed")))
+        XCTAssertEqual(QueueFailureHint.explain(.refused("preflight: already gone — 1 of 2 step(s) cannot run, nothing changed"))?.obsolete, true)
         XCTAssertNil(QueueFailureHint.explain(.refused("app present (running)")))
         XCTAssertNil(QueueFailureHint.explain(.done))
     }

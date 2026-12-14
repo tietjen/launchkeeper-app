@@ -7,6 +7,7 @@
 import SwiftUI
 import AppCore
 import HelperShared
+import LaunchKeeperKit
 import Sparkle
 
 /// Shows whether the helper is registered and allowed, and sets it up or removes it.
@@ -45,6 +46,7 @@ struct HelperSettingsView: View {
                 }
                 if let error = helper.lastError { Text(error).foregroundStyle(.red).font(.callout) }
             }
+            AccessSettingsSection()
             WatchSettingsSection()
             HelpSettingsSection()
             UpdateSettingsSection(updater: updater)
@@ -62,6 +64,30 @@ struct HelperSettingsView: View {
         case .notFound: return String(localized: "nicht gefunden — die App muss aus ihrem Bundle gestartet werden")
         @unknown default: return String(localized: "unbekannt")
         }
+    }
+}
+
+/// Settings section "Festplattenvollzugriff": whether macOS lets the app
+/// move other apps' data (containers of removed apps), and the way to the
+/// setting. The app never asks for it at launch — only this section and a
+/// blocked plan point to it (TJ, 2026-12-13).
+struct AccessSettingsSection: View {
+    /// The app's own Full Disk Access, probed when the section appears.
+    @State private var access = FullDiskAccess.unknown
+
+    var body: some View {
+        Section("Festplattenvollzugriff") {
+            LabeledContent("Zustand", value: PreflightText.describe(access))
+            Text("macOS schützt die Daten anderer Apps in ~/Library/Containers — auch die Reste gelöschter Apps. Ohne Festplattenvollzugriff kann LaunchKeeper sie nicht in die Quarantäne verschieben; der Plan zeigt das vorher an und führt nichts aus. Alles andere geht ohne. Nach dem Erteilen LaunchKeeper neu starten.")
+                .font(.callout).foregroundStyle(.secondary)
+            HStack {
+                Button("In den Systemeinstellungen öffnen") {
+                    if let url = URL(string: FullDiskAccess.settingsURL) { NSWorkspace.shared.open(url) }
+                }
+                Button("Neu prüfen") { access = FullDiskAccess.status() }
+            }
+        }
+        .onAppear { access = FullDiskAccess.status() }
     }
 }
 

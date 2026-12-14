@@ -5,6 +5,30 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.3.0] — 2026-12-13
+
+Needs LaunchKeeperKit 0.14.0. The helper stays at 0.2.0: its interface is
+unchanged, and the app checks a plan before it sends anything.
+
+### Added
+- **Preflight check.** Every plan is checked step by step before it is
+  shown, without changing anything (kit 0.14): is the file still there,
+  may it be moved, is it locked, is it another app's data that macOS
+  protects, is the service still loaded. The finding stands below its
+  step. A step that cannot work makes the plan "Cannot run like this":
+  **Run** is unavailable, the sheet says what to do — **Open Full Disk
+  Access** when that is the cause — and **Check again** plans anew. Not
+  one step runs and no quarantine entry is created. Until now the app
+  found out by running: one queue of app leftovers produced 26 failed
+  items and 40 empty quarantine entries (2026-11-01).
+- **The queue does not start what cannot work.** After **Check plan** such
+  an item is listed under **Failed or refused** with the reason in words
+  ("Full Disk Access is missing — nothing changed") instead of "ready".
+- **Settings › Full Disk Access.** Shows whether macOS lets LaunchKeeper
+  move other apps' data (granted, not granted, could not be determined),
+  with the way to the setting. LaunchKeeper still does not ask for the
+  access at launch; only this section and a blocked plan point to it.
+
 ## [1.2.2] — 2026-12-12
 
 ### Changed

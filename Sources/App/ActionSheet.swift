@@ -8,6 +8,7 @@ import SwiftUI
 import AppKit
 import AppCore
 import HelperShared
+import LaunchKeeperKit
 
 /// Shows what an action will do before it does it, then the verified result.
 ///
@@ -104,6 +105,10 @@ struct ActionSheet: View {
     @ViewBuilder private var adminFooter: some View {
         if model.helperFailedBeforeRunning {
             helperRepair
+        } else if let blocked = model.blockedPlan {
+            // Preflight comes first: a plan that cannot work needs no word
+            // about Touch ID or the helper.
+            blockedNotice(blocked)
         } else if case .planned(let outcome) = model.phase, outcome.needsAdmin, case .planned = outcome.state {
             if helper.isOutdated && model.request.privileged != nil {
                 outdatedNotice
@@ -134,6 +139,12 @@ struct ActionSheet: View {
                     }
                     Text(step.command).font(.caption.monospaced()).foregroundStyle(.secondary)
                         .textSelection(.enabled).lineLimit(3)
+                    if let text = PreflightText.describe(step.finding) {
+                        // Red stops the plan, yellow is a hint (kit 0.14 preflight).
+                        Label(text, systemImage: step.finding.blocks ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                            .font(.callout).foregroundStyle(step.finding.blocks ? .red : .orange)
+                            .textSelection(.enabled)
+                    }
                 }
             }
         }
@@ -151,6 +162,26 @@ struct ActionSheet: View {
             }
             .font(.callout)
         }
+    }
+
+    /// Preflight found a step that cannot work: say what to do, offer the
+    /// setting where there is one, and check again on request. Nothing has
+    /// run, and "Ausführen" stays off until a new check passes.
+    private func blockedNotice(_ outcome: ActionOutcome) -> some View {
+        let hint = outcome.blocker.flatMap { QueueFailureHint.explain(.refused($0)) }
+        return VStack(alignment: .leading, spacing: 6) {
+            Label("So nicht ausführbar — es ist nichts geändert", systemImage: "xmark.octagon.fill").font(.headline)
+            Text(hint?.text ?? String(localized: "Mindestens ein Schritt kann so nicht gelingen — siehe die markierten Schritte oben."))
+                .font(.callout)
+            HStack {
+                if let url = hint?.settingsURL.flatMap(URL.init(string:)) {
+                    Button("Festplattenvollzugriff öffnen") { NSWorkspace.shared.open(url) }
+                }
+                Button("Erneut prüfen") { Task { await model.plan() } }
+            }
+        }
+        .padding(10)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
     }
 
     /// The helper did not run the request: offer the repair in one click —

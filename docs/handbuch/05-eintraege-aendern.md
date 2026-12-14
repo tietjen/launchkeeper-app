@@ -31,6 +31,28 @@ Dann kommt der Plan unter der Überschrift „Das würde passieren — noch ist 
 Lehnt die Prüfung die Aktion ab, steht statt des Plans die **Begründung** mit einer erhobenen Hand
 (siehe [Die Prüfung](#die-prüfung)).
 
+### Die Vorab-Prüfung (seit 1.3)
+
+Bevor der Plan angezeigt wird, prüft LaunchKeeper jeden Schritt, ohne etwas zu ändern: Ist die
+Datei noch da? Darf sie verschoben werden? Ist sie gesperrt? Läuft der Dienst noch? Was die
+Prüfung findet, steht direkt unter dem Schritt:
+
+| Befund unter dem Schritt | Bedeutung | Was du tust |
+|---|---|---|
+| rot: „Geht so nicht: macOS schützt … Dafür braucht LaunchKeeper Festplattenvollzugriff.“ | der Schritt betrifft Daten einer anderen App in `~/Library/Containers` | [Festplattenvollzugriff geben](#app-reste-und-der-festplattenvollzugriff), LaunchKeeper neu starten |
+| rot: „Geht so nicht: … ist gesperrt (Schutzattribut) — erst entsperren.“ | die Datei trägt das Attribut „uchg“ oder „schg“; auch ein Administrator kann sie so nicht verschieben. Beim endgültigen Löschen mit Administratorrechten stört nur „schg“ — „uchg“ hebt das Löschen dort selbst auf | im Finder unter Informationen „Geschützt“ ausschalten oder im Terminal `chflags nouchg <Pfad>` |
+| rot: „Geht so nicht: … lässt sich nur mit Administratorrechten ändern.“ | ein Schritt ohne Administratorrechte trifft auf einen Ort, den nur root ändert | den angezeigten Terminal-Befehl verwenden |
+| rot: „Schon weg: … — hier ist nichts mehr zu tun.“ | die Datei ist inzwischen verschwunden | Blatt schließen, neu einlesen |
+| orange: „Hinweis: … ist noch geladen und läuft bis zur Abmeldung weiter — besser zuerst deaktivieren.“ | die Datei eines noch laufenden Dienstes würde verschoben | geht trotzdem; sauberer ist, den Eintrag zuerst zu deaktivieren |
+
+Bei einem roten Befund ist **Ausführen** gesperrt, und unter dem Plan steht „So nicht ausführbar —
+es ist nichts geändert“ mit der Erklärung, dem Knopf **Festplattenvollzugriff öffnen** (wenn das
+die Ursache ist) und **Erneut prüfen**. Es läuft kein einziger Schritt, und in der Quarantäne
+entsteht kein Eintrag. Ein oranger Hinweis sperrt nichts.
+
+Die Prüfung sieht, was sich ohne Eingriff feststellen lässt. Scheitert ein Schritt trotzdem, greift
+wie bisher [die Prüfung danach](#4-die-prüfung-danach).
+
 ### 3. Der zweite Klick
 
 Unten stehen **Abbrechen** und **Ausführen**. Braucht der Plan Administratorrechte, heißt der
@@ -132,14 +154,19 @@ Viele Apps legen ihre Daten in einem eigenen Behälter unter `~/Library/Containe
 wenn die App selbst gelöscht ist**. Hat LaunchKeeper keinen **Festplattenvollzugriff**, verweigert
 macOS das Verschieben des Behälters.
 
-So sieht das aus:
+So sieht das aus (seit 1.3 — die [Vorab-Prüfung](#die-vorab-prüfung-seit-13) merkt es, bevor
+etwas läuft):
 
-- Im Blatt steht „Nicht vollständig: …“ und darunter (seit 1.2.1): „macOS hat das Verschieben
-  verweigert: Die Daten anderer Apps in ~/Library/Containers sind geschützt, auch wenn die App
-  gelöscht ist. …“ mit dem Knopf **Festplattenvollzugriff öffnen**.
+- Im Blatt steht unter dem betroffenen Schritt rot „Geht so nicht: macOS schützt … Dafür braucht
+  LaunchKeeper Festplattenvollzugriff.“, **Ausführen** ist gesperrt, und unter dem Plan steht „So
+  nicht ausführbar — es ist nichts geändert“ mit dem Knopf **Festplattenvollzugriff öffnen**.
 - In der [Warteschlange](06-die-warteschlange.md#fehlgeschlagen-oder-abgelehnt) steht der Eintrag
-  unter **Fehlgeschlagen oder abgelehnt** mit „macOS verweigert den Zugriff — Festplattenvollzugriff
-  fehlt“.
+  nach **Plan prüfen** unter **Fehlgeschlagen oder abgelehnt** mit „abgelehnt:
+  Festplattenvollzugriff fehlt — nichts geändert“ und wird nicht gestartet.
+
+Bis 1.2.2 zeigte sich das erst beim Ausführen: „Nicht vollständig: …“ mit der Erklärung „macOS hat
+das Verschieben verweigert …“. Diese Meldung gibt es weiter, falls macOS einen Schritt verweigert,
+den die Vorab-Prüfung nicht vorhersehen konnte.
 
 Abhilfe:
 
@@ -150,11 +177,17 @@ Abhilfe:
 4. Erneut versuchen: im Blatt noch einmal **Ausführen…**, in der Warteschlange **Erneut
    versuchen** und dann **Alle ausführen**.
 
+Ob LaunchKeeper den Zugriff hat, steht in den Einstellungen (⌘,) unter **Festplattenvollzugriff**:
+„erteilt“, „nicht erteilt“ oder „nicht feststellbar“.
+
 Den Festplattenvollzugriff zu geben ist deine Entscheidung; LaunchKeeper fragt nicht von sich aus
 danach. Ohne ihn lassen sich Reste außerhalb der Behälter — Caches, Einstellungen (`Preferences`)
-und Ähnliches — weiter verschieben. Ein Lauf hält aber beim ersten verweigerten Schritt an: Hat
-eine App einen Behälter, braucht das Verschieben ihrer Reste den Zugriff. Was vor dem verweigerten
-Schritt schon verschoben war, liegt in der Quarantäne (Abschnitt **Unvollständig**,
+und Ähnliches — weiter verschieben. Die Reste einer App werden aber als Ganzes verschoben: Hat
+eine App einen Behälter, braucht das Verschieben ihrer Reste den Zugriff, und ohne ihn läuft seit
+1.3 gar kein Schritt.
+
+Verweigert macOS einen Schritt, den die Vorab-Prüfung nicht vorhersehen konnte, hält der Lauf dort
+an. Was davor schon verschoben war, liegt in der Quarantäne (Abschnitt **Unvollständig**,
 [Kapitel 8](08-quarantaene-und-rueckwege.md#gruppiert-nach-dem-was-wirklich-dort-liegt)). Hat der
 Lauf gar nichts verschoben, behält LaunchKeeper seit LaunchKeeperKit 0.13.1 auch keinen leeren
 Quarantäne-Eintrag mehr.

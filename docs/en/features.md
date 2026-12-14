@@ -99,6 +99,8 @@ click) → **verified result**.
 | **Uninstall package** | Packages › detail column, queue | **always** needs administrator rights. Takes only files that still come unchanged from the package; changed and shared ones stay. Everything goes into the helper's quarantine. |
 | **Remove receipt** | Packages, when none of its own files are left | forgets the installer receipt; a copy stays in the quarantine |
 | **Plan sheet** | after **Run…** | each step in words, the command below it; notes from the core and the way back. It cannot be cancelled during planning and execution. Why **Run** is missing is always shown visibly below the plan. |
+| **Preflight check** (since 1.3) | plan sheet, queue | checks every step without changing anything: file still there, movable, locked (immutable flag), another app's data without Full Disk Access, service still loaded. The finding stands below the step (red blocks, orange is a note). Sees only what can be established without touching anything; what the helper may do, it checks once more itself. |
+| **Cannot run like this** (since 1.3) | plan sheet | with a red finding: **Run** unavailable, explanation, **Open Full Disk Access** (when that is the cause), **Check again**. No step runs, no quarantine entry is created. |
 | **Run (Touch ID)** | plan sheet | appears when the plan has steps with administrator rights and the helper is set up, allowed and in this app's version |
 | **Without the helper** | plan sheet | button **Set up helper** or **Allow in System Settings**, **Open Settings**, and the Terminal command with `--apply` to copy |
 | **Outdated helper** | plan sheet | **Restart helper**; until then the app sends it nothing |
@@ -196,11 +198,12 @@ extensions (pluginkit) and your crontab need none.
 
 ## Settings
 
-Settings (⌘,) have four sections:
+Settings (⌘,) have five sections:
 
 | Section | Content |
 |---|---|
 | **Helper for administrator rights** | state, version, Set up helper / Allow in System Settings / Remove, Check again, Restart helper for an outdated version |
+| **Full Disk Access** (since 1.3) | state (granted · not granted · could not be determined), **Open in System Settings**, **Check again**. Display and signpost only — you grant the access in System Settings; LaunchKeeper does not ask for it at launch. |
 | **Watch** | **Watch for new autostart entries**, **Notify about new or changed entries** (default **on**), **Notifications according to macOS** (allowed · not allowed · not asked yet · allowed, but without banners), **Send test notification**, **Ask for permission** (only while undecided), **Open notification settings**, the note about banners during screen sharing, **Launch at login** |
 | **Help** | **Show introduction at launch** (default **on**), **Show introduction now**, **Open Help** |
 | **Updates** | version and build, **Check for updates automatically**, **Check for updates now** — only in the installed app |

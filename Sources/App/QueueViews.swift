@@ -740,6 +740,10 @@ struct QueueItemDetail: View {
                                 if step.needsAdmin { Image(systemName: "lock.fill").font(.caption).foregroundStyle(.secondary) }
                             }
                             Text(step.command).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+                            if let text = PreflightText.describe(step.finding) {
+                                Label(text, systemImage: step.finding.blocks ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                                    .font(.callout).foregroundStyle(step.finding.blocks ? .red : .orange)
+                            }
                         }
                     }
                     ForEach(Array(outcome.messages.enumerated()), id: \.offset) { _, message in
