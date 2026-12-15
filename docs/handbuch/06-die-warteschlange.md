@@ -235,6 +235,12 @@ Die Datei kann nur ihr Besitzer lesen — sie führt auf, was mit Administratorr
 Die Pläne selbst werden nicht gespeichert; nach dem Neustart steht wieder „Plan noch nicht
 geprüft“, und ein Lauf, den das Beenden unterbrochen hat, gilt wieder als offen.
 
+Die einzelnen Schritte eines Laufs hält die App nur bis zum Beenden. Seit 1.4 zeigt die
+Detailspalte eines erledigten, fehlgeschlagenen oder abgelehnten Eintrags danach den Abschnitt
+**Ergebnis laut Verlauf**: Ergebnis, Zeit, wer es ausgeführt hat und den Quarantäne-Eintrag,
+mit **Im Verlauf zeigen**. Der Verlauf selbst ist in
+[Kapitel 3](03-die-ansichten.md#verlauf) beschrieben.
+
 Kann LaunchKeeper einzelne Einträge der Datei nicht lesen — etwa weil eine neuere Version sie
 geschrieben hat und du zurückgewechselt bist —, fehlen nur diese, nicht die ganze Warteschlange.
 Oben erscheint dann ein Hinweis, und die unveränderte Datei liegt als

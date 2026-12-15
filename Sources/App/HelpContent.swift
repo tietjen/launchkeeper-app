@@ -106,6 +106,8 @@ enum HelpContent {
                       text: String(localized: "Was neu hinzukam oder sich geändert hat, seit die Beobachtung läuft (siehe eigenes Kapitel).")),
                 .item(symbol: "tray.full", color: .accentColor, title: String(localized: "Warteschlange"),
                       text: String(localized: "Gesammelte Aktionen aus allen Ansichten, zum gemeinsamen Ausführen (siehe eigenes Kapitel).")),
+                .item(symbol: "clock.arrow.circlepath", color: .accentColor, title: String(localized: "Verlauf"),
+                      text: String(localized: "Was LaunchKeeper wirklich ausgeführt hat — in der App, über das Hilfsprogramm und im Terminal —, nach Tagen, mit Ergebnis und dem Weg zum Quarantäne-Eintrag. Pläne ohne Ausführung stehen dort nicht. Wie lange der Verlauf bleibt, stellst du in den Einstellungen ein.")),
             ]),
         ]
     }
@@ -169,7 +171,7 @@ enum HelpContent {
                       text: String(localized: "Zuerst alle Schritte mit Administratorrechten — mit **einer** Touch-ID-Abfrage, die die Anzahl nennt —, danach die übrigen. Ein Fehler hält die anderen nicht an; **Anhalten** stoppt nach dem laufenden Eintrag.")),
                 .item(symbol: "arrow.uturn.backward", color: .accentColor, title: String(localized: "Rückwege hinzufügen"),
                       text: String(localized: "Legt für alles, was in dieser Sitzung erledigt wurde, den Weg zurück in die Warteschlange.")),
-                .text(String(localized: "Die Warteschlange bleibt über einen Neustart der App erhalten.")),
+                .text(String(localized: "Die Warteschlange bleibt über einen Neustart der App erhalten. Wie ein Lauf ausging, zeigt danach der **Verlauf**.")),
             ]),
             HelpSection(title: String(localized: "Von Hand"), blocks: [
                 .text(String(localized: "Manches verwaltet macOS allein — Anmeldeobjekte, Systemerweiterungen, Profile, Datenschutz-Freigaben. Solche Einträge stehen im Abschnitt **Von Hand** mit einer Anleitung und einem Knopf, der die richtige Stelle der Systemeinstellungen öffnet. Nach **Jetzt prüfen** hakt LaunchKeeper ab, was sich erledigt hat.")),

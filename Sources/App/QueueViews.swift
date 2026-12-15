@@ -35,7 +35,7 @@ final class Marks {
         case .receipts: return packages.count
         case .leftovers: return leftovers.count
         case .quarantine: return quarantine.count
-        case .watch, .queue: return 0
+        case .watch, .queue, .history: return 0
         }
     }
 
@@ -47,7 +47,7 @@ final class Marks {
         case .receipts: packages.removeAll()
         case .leftovers: leftovers.removeAll()
         case .quarantine: quarantine.removeAll()
-        case .watch, .queue: break
+        case .watch, .queue, .history: break
         }
     }
 }
@@ -215,7 +215,7 @@ struct BatchPanel: View {
                               items: marks.quarantine.sorted().map {
                                   QueueItem(target: .quarantine(name: $0), title: $0, origin: originName, action: .restore(quarantine: $0))
                               }, of: marks.quarantine.count)
-                case .watch, .queue:
+                case .watch, .queue, .history:
                     EmptyView()
                 }
             }
@@ -256,6 +256,7 @@ struct BatchPanel: View {
         case .quarantine: return String(localized: "Quarantäne")
         case .watch: return String(localized: "Beobachtung")
         case .queue: return String(localized: "Warteschlange")
+        case .history: return String(localized: "Verlauf")
         }
     }
 
@@ -520,7 +521,8 @@ struct QueuePane: View {
     /// The helper takes administrator batches only when set up and current.
     private func updatePrivileged() {
         let usable = helper.isReady && !helper.isOutdated
-        queue.privileged = usable ? PrivilegedBatchPerformer() : nil
+        queue.privileged = usable
+            ? RecordingBatchPerformer(PrivilegedBatchPerformer(), store: HistoryStore(tool: "helper")) : nil
         queue.stopPrivileged = usable ? { HelperClient.stopBatch() } : nil
     }
 
@@ -669,6 +671,7 @@ struct QueueItemDetail: View {
     let item: QueueItem
     @Environment(QueueModel.self) private var queue
     @Environment(InventoryStore.self) private var store
+    @Environment(HistoryModel.self) private var history
 
     /// Why it failed or was refused, and what to do — also after a restart,
     /// when the run's outcome is no longer in memory (the status is).
@@ -753,6 +756,21 @@ struct QueueItemDetail: View {
                         LabeledContent("Rückweg") { Text(undo).textSelection(.enabled) }
                     }
                 }
+            } else if item.isFinished, !item.isManual, let record = history.latest(for: item) {
+                // After a restart the run's steps are gone from memory — the
+                // history still knows when it ran and how it ended (1.4).
+                Section("Ergebnis laut Verlauf") {
+                    LabeledContent("Ergebnis", value: HistoryText.outcome(record.outcome))
+                    LabeledContent("Zeit", value: record.time.formatted(date: .abbreviated, time: .shortened))
+                    LabeledContent("Ausgeführt von", value: HistoryText.tool(record.tool))
+                    if let name = record.quarantine {
+                        LabeledContent("Quarantäne-Eintrag") { Text(name).font(.caption.monospaced()).textSelection(.enabled) }
+                    }
+                    Button("Im Verlauf zeigen") {
+                        history.show(record)
+                        store.selection = .history
+                    }
+                }
             } else if !item.isManual {
                 Text("„Plan prüfen“ zeigt, was geschehen würde.").foregroundStyle(.secondary)
             }
@@ -761,5 +779,6 @@ struct QueueItemDetail: View {
             }
         }
         .formStyle(.grouped)
+        .onAppear { history.reload() }
     }
 }

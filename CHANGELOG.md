@@ -5,6 +5,32 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.4.0] — 2026-12-15
+
+Needs LaunchKeeperKit 0.15.0. The helper stays at 0.2.0.
+
+### Added
+- **History.** A new view at the bottom of the sidebar lists what
+  LaunchKeeper really ran: every action from the app, through the helper
+  and from the Terminal (`--apply`), by day, with the result — done,
+  failed or refused. Pop-up menus narrow it down by period, action and
+  result. The detail column shows the message of a failure or refusal
+  with what to do, and leads to the quarantine entry of the run (**Show
+  in Quarantine**) and to the inventory. Plans that were not run and a
+  cancelled Touch ID prompt are not history. The history begins with
+  this version.
+- **The queue remembers results across a restart.** A finished item whose
+  steps are no longer in memory shows **Result according to the
+  history**: result, time, who ran it, the quarantine entry, and **Show
+  in History**.
+- **Settings › History.** How long the history is kept: 3, 6, 12
+  (default) or 24 months or unlimited. Older months are deleted as a
+  whole; a shorter setting that would delete something asks first. The setting is shared with `launchkeeper history --keep-months`.
+
+### Changed
+- What the helper runs is recorded by the app: the helper (root) does not
+  write into your home folder.
+
 ## [1.3.0] — 2026-12-13
 
 Needs LaunchKeeperKit 0.14.0. The helper stays at 0.2.0: its interface is

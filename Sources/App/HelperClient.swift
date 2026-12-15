@@ -308,7 +308,12 @@ struct PrivilegedBatchPerformer: BatchPerforming {
             return all(.refused(String(localized: "zu viele Einträge für einen Lauf (höchstens \(PrivilegedBatch.maxRequests)) — bitte in Teilen ausführen")))
         }
         guard let authorization = HelperClient.authorize() else {
-            return all(.failed(String(localized: "keine Autorisierung möglich")))
+            // Nothing was handed to the helper: certainly nothing ran.
+            return all(.failed(String(localized: "keine Autorisierung möglich"))).map {
+                var outcome = $0
+                outcome.neverStarted = true
+                return outcome
+            }
         }
         let prompt = requests.count == 1
             ? String(localized: "LaunchKeeper möchte einen Autostart-Eintrag ändern.")
@@ -330,7 +335,11 @@ struct PrivilegedPerformer: ActionPerforming {
                                  steps: [], messages: [], undo: nil)
         }
         guard let authorization = HelperClient.authorize() else {
-            return ActionOutcome(state: .failed(String(localized: "keine Autorisierung möglich")), steps: [], messages: [], undo: nil)
+            // Nothing was handed to the helper: certainly nothing ran.
+            var outcome = ActionOutcome(state: .failed(String(localized: "keine Autorisierung möglich")),
+                                        steps: [], messages: [], undo: nil)
+            outcome.neverStarted = true
+            return outcome
         }
         return .from(privileged: HelperClient.perform(privileged, authorization: authorization))
     }

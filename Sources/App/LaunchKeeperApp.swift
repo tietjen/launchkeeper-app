@@ -5,6 +5,7 @@
 
 import SwiftUI
 import AppCore
+import LaunchKeeperKit
 
 /// The app: one window, the models it shares, and the refresh commands.
 ///
@@ -37,6 +38,8 @@ struct LaunchKeeperApp: App {
     @State private var leftovers = LeftoversModel(sources: { LivePresence.sources() })
     /// Quarantine entries shared with the CLI.
     @State private var quarantine = QuarantineModel()
+    /// What was really executed — shared with the CLI (v2 Phase 2).
+    @State private var history = HistoryModel()
     /// The privileged helper's registration state (Settings, action sheets).
     @State private var helper = HelperStatus()
     /// The introduction at launch and the help window (TJ 2026-09-30).
@@ -60,7 +63,8 @@ struct LaunchKeeperApp: App {
         // The queue's app-side engine shares the inventory's BTM dump.
         _queue = State(initialValue: QueueModel(local: EnginePerformer(btmCache: store.btmDumpCache,
                                                                        presence: { LivePresence.sources() },
-                                                                       quietBTM: { HelperClient.readBTM() })))
+                                                                       quietBTM: { HelperClient.readBTM() },
+                                                                       history: HistoryStore(tool: "app"))))
         self.router = router
         self.notifier = notifier
         let tour = TourModel()
@@ -82,6 +86,7 @@ struct LaunchKeeperApp: App {
                 .modifier(RegisterWindowOpener(router: router))
                 .environment(leftovers)
                 .environment(quarantine)
+                .environment(history)
                 .environment(helper)
                 .environment(notifier)
                 .environment(tour)
@@ -116,7 +121,7 @@ struct LaunchKeeperApp: App {
         }
         // ⌘, — the privileged helper's state and controls.
         Settings {
-            HelperSettingsView(updater: updater.updater).environment(helper).environment(loginItem).environment(notifier)
+            HelperSettingsView(updater: updater.updater).environment(helper).environment(history).environment(loginItem).environment(notifier)
                 .environment(tour).environment(helpRouter)
         }
         // While the watch is on: an eye in the menu bar, also with no window open.

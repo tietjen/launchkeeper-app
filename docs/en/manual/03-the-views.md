@@ -14,6 +14,7 @@ LaunchKeeper has dedicated **views** — in the sidebar under **Views** and, at 
 | **Quarantine** | What did LaunchKeeper take away, and how does it come back? |
 | **Watch** | What is new or has changed? |
 | **Queue** | What should be done in one go? |
+| **History** (since 1.4) | What did LaunchKeeper really run — and how did it end? |
 
 ## Background
 
@@ -239,6 +240,51 @@ actions; **Clear selection** removes the checkmarks again. In the queue you work
 with **Check plan** and run it with **Run all** — with a single Touch ID prompt for the whole
 run. The number after **Queue** counts the open entries. Everything else is in
 [chapter 6](06-the-queue.md).
+
+## History
+
+Since 1.4. The history lists what LaunchKeeper really ran: every action from the app, every one
+through the helper, and every one you started in the Terminal with `--apply`. Plans that were
+not run are not in it. The history begins with the update to 1.4 — what ran before is only in
+the log ([chapter 10](10-command-line.md#what-the-app-and-the-command-line-share)).
+
+The list is grouped by day, the newest on top. Each row shows a symbol for the result, the
+action, the target and the time:
+
+| Symbol | Result | Meaning |
+|---|---|---|
+| green check mark | **done** | ran and was verified afterwards |
+| red octagon | **failed** | started, but a step or the verification failed |
+| orange hand | **refused** | nothing changed — a gate, the preflight check or you yourself stopped it |
+
+Above the list are three pop-up menus: the **period** (7 days, 30 days, 90 days, 12 months,
+Everything — default 30 days), the **action** and the **result**. **Reload** in the toolbar
+reads the files again, for example after a run in the Terminal.
+
+The detail column of a row names target, result, time and **Run by** (app, helper or Terminal).
+For a failure or a refusal it shows the message and, where LaunchKeeper knows the cause, what
+you can do. If the action put something into the quarantine or concerned a quarantine entry,
+**Show in Quarantine** leads there; if the entry no longer exists, it says so. **Show in
+Inventory** appears as long as the entry is still in the inventory.
+
+A cancelled Touch ID prompt is not a run and is not in the history — nor is an entry you stopped
+the queue before. Actions you start in the Terminal as root (`sudo launchkeeper …`) are not
+recorded; the command line then says so.
+
+### Where the history is kept and for how long
+
+```
+~/Library/Application Support/launchkeeper/history/
+```
+
+There is one file per month (`2026-12.jsonl`), one line per action, readable only by you. The
+app and the command line write to the same files. The helper does not write into your home
+folder; the app records what the helper ran.
+
+**12 months** are kept. Under Settings › **History** › **Keep** you choose 3, 6, 12 or 24 months
+or **unlimited**. Older months are deleted as a whole — at once when you change the setting,
+otherwise when a new month begins. If a shorter setting would delete months, LaunchKeeper asks
+first and names the period. The quarantine and its entries are not affected.
 
 ## Next
 

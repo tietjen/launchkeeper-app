@@ -41,6 +41,7 @@ ist die von `sfltool dumpbtm` gelesene Liste der Hintergrundaufgaben.
 | **Quarantäne** | Seitenleiste › Ansichten | beide Quarantänen in einer Liste — siehe [Quarantäne](#quarantäne). Keine Detailspalte. |
 | **Beobachtung** | Seitenleiste › Ansichten | die Zahl zählt neue und geänderte Einträge, die LaunchKeeper nicht selbst verursacht hat |
 | **Warteschlange** | Seitenleiste › Stapelverarbeitung | die Zahl zählt offene Einträge |
+| **Verlauf** (seit 1.4) | Seitenleiste › Stapelverarbeitung | was wirklich ausgeführt wurde — App, Hilfsprogramm, Terminal — nach Tagen; Auswahlfelder Zeitraum (7/30/90 Tage, 12 Monate, Alles), Aktion, Ergebnis (ausgeführt · fehlgeschlagen · verweigert); Detailspalte mit Meldung, „In der Quarantäne zeigen“, „Im Inventar zeigen“; „Neu laden“ |
 | **Nach Updates suchen …** | Menü *LaunchKeeper* | nur in der installierten App (einem Bundle mit Update-Feed); in einer Entwicklerversion ausgegraut |
 
 ## Inventar und Detailspalte
@@ -196,13 +197,14 @@ App-Erweiterungen (pluginkit) und deine crontab brauchen keine.
 
 ## Einstellungen
 
-Einstellungen (⌘,) haben fünf Abschnitte:
+Einstellungen (⌘,) haben sechs Abschnitte:
 
 | Abschnitt | Inhalt |
 |---|---|
 | **Hilfsprogramm für Administratorrechte** | Zustand, Version, Einrichten / In den Systemeinstellungen erlauben / Entfernen, Neu prüfen, Neu starten bei veralteter Version |
 | **Festplattenvollzugriff** (seit 1.3) | Zustand (erteilt · nicht erteilt · nicht feststellbar), „In den Systemeinstellungen öffnen“, „Neu prüfen“. Nur Anzeige und Wegweiser — die Freigabe gibst du in den Systemeinstellungen; LaunchKeeper fragt beim Start nicht danach. |
 | **Beobachtung** | „Neue Autostart-Einträge beobachten“, „Mitteilung bei neuen oder geänderten Einträgen“ (Standard **an**), „Mitteilungen laut macOS“ (erlaubt · nicht erlaubt · noch nicht gefragt · erlaubt, aber ohne Banner), „Test-Mitteilung senden“, „Erlaubnis anfragen“ (nur solange unentschieden), „Mitteilungseinstellungen öffnen“, der Hinweis zu Bannern bei Bildschirmfreigabe, „Bei der Anmeldung starten“ |
+| **Verlauf** (seit 1.4) | „Aufbewahren“: 3, 6, 12 (Standard) oder 24 Monate oder unbegrenzt; „Im Finder zeigen“. Ältere Monate werden als Ganzes gelöscht; verkürzen fragt vorher, wenn dabei etwas gelöscht würde. |
 | **Hilfe** | „Einführung beim Start zeigen“ (Standard **an**), „Einführung jetzt zeigen“, „Hilfe öffnen“ |
 | **Updates** | Version und Build, „Automatisch nach Updates suchen“, „Jetzt nach Updates suchen“ — nur in der installierten App |
 

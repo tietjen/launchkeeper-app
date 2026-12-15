@@ -226,6 +226,11 @@ Only its owner can read the file — it lists what is to run with administrator 
 themselves are not saved; after the restart it says “plan not checked yet” again, and a run that
 quitting interrupted counts as open again.
 
+The app keeps the individual steps of a run only until it quits. Since 1.4 the detail column of
+a done, failed or refused entry then shows the section **Result according to the history**:
+result, time, who ran it and the quarantine entry, with **Show in History**. The history itself
+is described in [chapter 3](03-the-views.md#history).
+
 If LaunchKeeper cannot read individual entries of the file — for example because a newer version
 wrote it and you switched back —, only those are missing, not the whole queue. A notice then
 appears at the top, and the unchanged file is kept next to it as

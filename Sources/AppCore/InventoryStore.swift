@@ -106,12 +106,14 @@ public enum SidebarSelection: Hashable, Sendable {
     case watch
     /// The work queue (Phase 10).
     case queue
+    /// What was really executed — app, helper and CLI (v2 Phase 2).
+    case history
 
     /// `true` when the selection filters the inventory table; `false` for a dedicated view.
     public var isInventory: Bool {
         switch self {
         case .all, .orphans, .category: return true
-        case .background, .receipts, .leftovers, .quarantine, .watch, .queue: return false
+        case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
         }
     }
 }
@@ -359,7 +361,7 @@ public final class InventoryStore {
             case .orphans: guard row.item.orphaned else { return false }
             case .category(let category): guard matches(row, category) else { return false }
             // Dedicated views do not filter the table (it is not shown for them).
-            case .background, .receipts, .leftovers, .quarantine, .watch, .queue: break
+            case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: break
             }
             return Self.matches(row, search: search)
         }
@@ -378,7 +380,7 @@ public final class InventoryStore {
             case .all: return true
             case .orphans: return row.item.orphaned
             case .category(let category): return matches(row, category)
-            case .background, .receipts, .leftovers, .quarantine, .watch, .queue: return false
+            case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
             }
         }.count
     }

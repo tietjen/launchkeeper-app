@@ -43,6 +43,7 @@ of background tasks as read by `sfltool dumpbtm`.
 | **Quarantine** | sidebar › Views | both quarantines in one list — see [Quarantine](#quarantine). No detail column. |
 | **Watch** | sidebar › Views | the count counts new and changed entries that LaunchKeeper did not cause itself |
 | **Queue** | sidebar › Batch processing | the count counts open entries |
+| **History** (since 1.4) | sidebar › Batch processing | what was really run — app, helper, Terminal — by day; pop-up menus for period (7/30/90 days, 12 months, Everything), action, result (done · failed · refused); detail column with the message, **Show in Quarantine**, **Show in Inventory**; **Reload** |
 | **Check for Updates …** | *LaunchKeeper* menu | only in the installed app (a bundle with an update feed); dimmed in a developer build |
 
 ## Inventory and detail column
@@ -198,13 +199,14 @@ extensions (pluginkit) and your crontab need none.
 
 ## Settings
 
-Settings (⌘,) have five sections:
+Settings (⌘,) have six sections:
 
 | Section | Content |
 |---|---|
 | **Helper for administrator rights** | state, version, Set up helper / Allow in System Settings / Remove, Check again, Restart helper for an outdated version |
 | **Full Disk Access** (since 1.3) | state (granted · not granted · could not be determined), **Open in System Settings**, **Check again**. Display and signpost only — you grant the access in System Settings; LaunchKeeper does not ask for it at launch. |
 | **Watch** | **Watch for new autostart entries**, **Notify about new or changed entries** (default **on**), **Notifications according to macOS** (allowed · not allowed · not asked yet · allowed, but without banners), **Send test notification**, **Ask for permission** (only while undecided), **Open notification settings**, the note about banners during screen sharing, **Launch at login** |
+| **History** (since 1.4) | **Keep**: 3, 6, 12 (default) or 24 months or unlimited; **Show in Finder**. Older months are deleted as a whole; shortening asks first when that would delete something. |
 | **Help** | **Show introduction at launch** (default **on**), **Show introduction now**, **Open Help** |
 | **Updates** | version and build, **Check for updates automatically**, **Check for updates now** — only in the installed app |
 

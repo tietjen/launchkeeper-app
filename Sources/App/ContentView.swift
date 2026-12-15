@@ -25,6 +25,7 @@ struct ContentView: View {
     /// Selected entry name in the quarantine view.
     @State private var selectedQuarantine: String?
     @Environment(QuarantineModel.self) private var quarantine
+    @Environment(HistoryModel.self) private var history
     /// Selected record in the watch view.
     @State private var selectedRecord: WatchRecord.ID?
     @Environment(WatchModel.self) private var watch
@@ -64,6 +65,7 @@ struct ContentView: View {
                 case .quarantine: QuarantinePane(selection: $selectedQuarantine)
                 case .watch: WatchPane(selection: $selectedRecord)
                 case .queue: QueuePane(selection: $selectedQueueItem)
+                case .history: HistoryPane()
                 case .all, .orphans, .category:
                     InventoryTable(selectedKey: $store.selectedKey, sortOrder: $sortOrder)
                         .searchable(text: $store.search, placement: .toolbar, prompt: "Name, Label, Pfad, Team …")
@@ -151,6 +153,7 @@ struct ContentView: View {
         case .quarantine: return quarantine.entries.contains { $0.name == selectedQuarantine }
         case .watch: return watch.records.contains { $0.id == selectedRecord }
         case .queue: return queue.items.contains { $0.id == selectedQueueItem }
+        case .history: return history.records.contains { $0.id == history.selection }
         }
     }
 
@@ -183,6 +186,13 @@ struct ContentView: View {
         case .queue:
             if let item = queue.items.first(where: { $0.id == selectedQueueItem }) {
                 QueueItemDetail(item: item)
+            } else { nothingSelected }
+        case .history:
+            if let record = history.records.first(where: { $0.id == history.selection }) {
+                HistoryDetail(record: record) { name in
+                    selectedQuarantine = name
+                    store.selection = .quarantine
+                }.id(record.id)
             } else { nothingSelected }
         }
     }
@@ -242,6 +252,8 @@ struct SidebarView: View {
                     .badge(queue.items.filter { !$0.isFinished }.count)
                     .tourSpot(.queueRow, tour: tour, window: window, openHelp: openHelp)
                     .tag(SidebarSelection.queue).id(SidebarSelection.queue)
+                Label("Verlauf", systemImage: "clock.arrow.circlepath")
+                    .tag(SidebarSelection.history).id(SidebarSelection.history)
             }
         }
         .listStyle(.sidebar)

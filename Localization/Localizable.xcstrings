@@ -209,6 +209,22 @@
         }
       }
     },
+    "%lld Monate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Monate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld months"
+          }
+        }
+      }
+    },
     "%lld Ordner/Dateien, %@": {
       "localizations": {
         "de": {
@@ -221,6 +237,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld folders/files, %@"
+          }
+        }
+      }
+    },
+    "%lld Zeilen im Verlauf waren nicht lesbar und sind übersprungen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Zeilen im Verlauf waren nicht lesbar und sind übersprungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lines in the history could not be read and were skipped."
           }
         }
       }
@@ -497,6 +529,86 @@
         }
       }
     },
+    "1 Monat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 month"
+          }
+        }
+      }
+    },
+    "12 Monate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 Monate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 months"
+          }
+        }
+      }
+    },
+    "30 Tage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        }
+      }
+    },
+    "7 Tage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
+          }
+        }
+      }
+    },
+    "90 Tage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 days"
+          }
+        }
+      }
+    },
     "Abbrechen": {
       "localizations": {
         "de": {
@@ -625,6 +737,22 @@
         }
       }
     },
+    "Alle Aktionen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Aktionen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All actions"
+          }
+        }
+      }
+    },
     "Alle Details anzeigen": {
       "localizations": {
         "de": {
@@ -653,6 +781,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "All entries"
+          }
+        }
+      }
+    },
+    "Alle Ergebnisse": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Ergebnisse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All results"
           }
         }
       }
@@ -733,6 +877,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A full comparison every ten minutes. Without the helper, LaunchKeeper asks Background Task Management for fresh data at most every six hours, because macOS requires Touch ID for that."
+          }
+        }
+      }
+    },
+    "Alles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything"
           }
         }
       }
@@ -1329,6 +1489,22 @@
         }
       }
     },
+    "Aufbewahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufbewahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        }
+      }
+    },
     "Aus": {
       "localizations": {
         "de": {
@@ -1505,6 +1681,22 @@
         }
       }
     },
+    "Ausgeführt von": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeführt von"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run by"
+          }
+        }
+      }
+    },
     "Automatisch nach Updates suchen": {
       "localizations": {
         "de": {
@@ -1645,6 +1837,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Launch at login"
+          }
+        }
+      }
+    },
+    "Bei einer Ablehnung wurde nichts geändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei einer Ablehnung wurde nichts geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a refusal nothing was changed."
           }
         }
       }
@@ -2321,6 +2529,22 @@
         }
       }
     },
+    "Der Verlauf hält fest, was LaunchKeeper ausgeführt hat — in der App und im Terminal. Ältere Monate werden als Ganzes gelöscht; die Quarantäne und ihre Einträge bleiben davon unberührt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Verlauf hält fest, was LaunchKeeper ausgeführt hat — in der App und im Terminal. Ältere Monate werden als Ganzes gelöscht; die Quarantäne und ihre Einträge bleiben davon unberührt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The history records what LaunchKeeper ran — in the app and in the Terminal. Older months are deleted as a whole; the quarantine and its entries are not affected."
+          }
+        }
+      }
+    },
     "Deren Schalter verwaltet macOS selbst. In der Warteschlange steht unter „Von Hand“, wo es geht; „Jetzt prüfen“ dort hakt ab, was erledigt ist.": {
       "localizations": {
         "de": {
@@ -2593,18 +2817,18 @@
         }
       }
     },
-    "Die Warteschlange bleibt über einen Neustart der App erhalten.": {
+    "Die Warteschlange bleibt über einen Neustart der App erhalten. Wie ein Lauf ausging, zeigt danach der **Verlauf**.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Warteschlange bleibt über einen Neustart der App erhalten."
+            "value": "Die Warteschlange bleibt über einen Neustart der App erhalten. Wie ein Lauf ausging, zeigt danach der **Verlauf**."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The queue survives a restart of the app."
+            "value": "The queue is kept across a restart of the app. How a run ended is then shown in the **History**."
           }
         }
       }
@@ -2749,6 +2973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "This help"
+          }
+        }
+      }
+    },
+    "Diesen Eintrag gibt es nicht mehr — er wurde endgültig gelöscht oder war leer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Eintrag gibt es nicht mehr — er wurde endgültig gelöscht oder war leer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry no longer exists — it was deleted for good or was empty."
           }
         }
       }
@@ -3153,6 +3393,22 @@
         }
       }
     },
+    "Eintrag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintrag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry"
+          }
+        }
+      }
+    },
     "Eintrag der Hintergrundaufgaben-Verwaltung": {
       "localizations": {
         "de": {
@@ -3405,6 +3661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Result"
+          }
+        }
+      }
+    },
+    "Ergebnis laut Verlauf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis laut Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result according to the history"
           }
         }
       }
@@ -4449,6 +4721,22 @@
         }
       }
     },
+    "Hintergrundaufgaben zurücksetzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrundaufgaben zurücksetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset background tasks"
+          }
+        }
+      }
+    },
     "Hintergrunddienst einer App": {
       "localizations": {
         "de": {
@@ -4641,6 +4929,38 @@
         }
       }
     },
+    "Im Verlauf zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Verlauf zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in History"
+          }
+        }
+      }
+    },
+    "Im gewählten Zeitraum gibt es Einträge, aber keinen mit dieser Aktion und diesem Ergebnis.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im gewählten Zeitraum gibt es Einträge, aber keinen mit dieser Aktion und diesem Ergebnis."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are entries in the chosen period, but none with this action and this result."
+          }
+        }
+      }
+    },
     "In den Systemeinstellungen erlauben": {
       "localizations": {
         "de": {
@@ -4717,6 +5037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "In the quarantine"
+          }
+        }
+      }
+    },
+    "In der Quarantäne zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Quarantäne zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Quarantine"
           }
         }
       }
@@ -5361,6 +5697,38 @@
         }
       }
     },
+    "LaunchKeeper (App)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper (App)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper (app)"
+          }
+        }
+      }
+    },
+    "LaunchKeeper (Hilfsprogramm, mit Administratorrechten)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper (Hilfsprogramm, mit Administratorrechten)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper (helper, with administrator rights)"
+          }
+        }
+      }
+    },
     "LaunchKeeper beenden": {
       "localizations": {
         "de": {
@@ -5793,6 +6161,22 @@
         }
       }
     },
+    "Löschen und %@ aufbewahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen und %@ aufbewahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete and keep %@"
+          }
+        }
+      }
+    },
     "Löscht die verwaiste Startdatei; vorher wird eine Sicherung angelegt.": {
       "localizations": {
         "de": {
@@ -5981,6 +6365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Packages installed with the Installer app, and their files. Here you can uninstall a package completely, or just remove its receipt if the files are long gone."
+          }
+        }
+      }
+    },
+    "Mit dieser Einstellung wird der Verlauf von %@ bis %@ sofort und endgültig gelöscht. Die Quarantäne bleibt unberührt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dieser Einstellung wird der Verlauf von %@ bis %@ sofort und endgültig gelöscht. Die Quarantäne bleibt unberührt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With this setting the history from %@ to %@ is deleted at once and for good. The quarantine is not affected."
           }
         }
       }
@@ -6465,6 +6865,22 @@
         }
       }
     },
+    "Nichts passt zum Filter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts passt zum Filter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches the filter"
+          }
+        }
+      }
+    },
     "Nichts registriert": {
       "localizations": {
         "de": {
@@ -6525,6 +6941,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No inventory yet"
+          }
+        }
+      }
+    },
+    "Noch kein Verlauf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history yet"
           }
         }
       }
@@ -7265,6 +7697,22 @@
         }
       }
     },
+    "Quarantäne-Eintrag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarantäne-Eintrag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarantine entry"
+          }
+        }
+      }
+    },
     "Quelle": {
       "localizations": {
         "de": {
@@ -7729,6 +8177,22 @@
         }
       }
     },
+    "Sicherung zurückspielen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung zurückspielen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore backup"
+          }
+        }
+      }
+    },
     "Siegel": {
       "localizations": {
         "de": {
@@ -7853,6 +8317,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is how macOS sees background items — the same list as in System Settings › General › Login Items & Extensions. Select a row to see what is behind it and jump to the individual components."
+          }
+        }
+      }
+    },
+    "Sobald LaunchKeeper etwas ausführt — hier oder im Terminal —, steht es in dieser Liste. Der Verlauf beginnt mit Version 1.4.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobald LaunchKeeper etwas ausführt — hier oder im Terminal —, steht es in dieser Liste. Der Verlauf beginnt mit Version 1.4."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As soon as LaunchKeeper runs something — here or in the Terminal — it appears in this list. The history begins with version 1.4."
           }
         }
       }
@@ -8241,6 +8721,22 @@
         }
       }
     },
+    "Terminal (launchkeeper)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal (launchkeeper)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal (launchkeeper)"
+          }
+        }
+      }
+    },
     "Test-Mitteilung senden": {
       "localizations": {
         "de": {
@@ -8509,6 +9005,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prevents the automatic start; enabling undoes it."
+          }
+        }
+      }
+    },
+    "Verlauf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "Verlauf neu laden — liest die Verlaufsdateien erneut, z. B. nach einem Lauf im Terminal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf neu laden — liest die Verlaufsdateien erneut, z. B. nach einem Lauf im Terminal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload history — reads the history files again, e.g. after a run in the Terminal."
           }
         }
       }
@@ -8977,6 +9505,22 @@
         }
       }
     },
+    "Was LaunchKeeper wirklich ausgeführt hat — in der App, über das Hilfsprogramm und im Terminal —, nach Tagen, mit Ergebnis und dem Weg zum Quarantäne-Eintrag. Pläne ohne Ausführung stehen dort nicht. Wie lange der Verlauf bleibt, stellst du in den Einstellungen ein.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was LaunchKeeper wirklich ausgeführt hat — in der App, über das Hilfsprogramm und im Terminal —, nach Tagen, mit Ergebnis und dem Weg zum Quarantäne-Eintrag. Pläne ohne Ausführung stehen dort nicht. Wie lange der Verlauf bleibt, stellst du in den Einstellungen ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What LaunchKeeper really ran — in the app, through the helper and in the Terminal — by day, with the result and the way to the quarantine entry. Plans that were not run are not listed there. How long the history is kept is set in Settings."
+          }
+        }
+      }
+    },
     "Was heißt „Verwaist“?": {
       "localizations": {
         "de": {
@@ -9005,6 +9549,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "What's newly appeared or changed since Watch has been running (see its own chapter)."
+          }
+        }
+      }
+    },
+    "Was wirklich ausgeführt wurde — von der App, vom Hilfsprogramm und im Terminal. Pläne ohne Ausführung stehen hier nicht. Wähle eine Zeile: rechts stehen Ergebnis, Meldung und der Weg zum Quarantäne-Eintrag.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was wirklich ausgeführt wurde — von der App, vom Hilfsprogramm und im Terminal. Pläne ohne Ausführung stehen hier nicht. Wähle eine Zeile: rechts stehen Ergebnis, Meldung und der Weg zum Quarantäne-Eintrag."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What was really run — by the app, by the helper and in the Terminal. Plans that were not run are not listed here. Select a row: on the right are the result, the message and the way to the quarantine entry."
           }
         }
       }
@@ -9181,6 +9741,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shows the plan first — nothing changes before a second click."
+          }
+        }
+      }
+    },
+    "Zeit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Zeitraum": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        }
+      }
+    },
+    "Ziel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target"
           }
         }
       }
@@ -9453,6 +10061,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "from the App Store"
+          }
+        }
+      }
+    },
+    "ausgeführt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeführt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
           }
         }
       }
@@ -9757,6 +10381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "granted"
+          }
+        }
+      }
+    },
+    "fehlgeschlagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fehlgeschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failed"
           }
         }
       }
@@ -10609,6 +11249,22 @@
         }
       }
     },
+    "unbegrenzt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unbegrenzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlimited"
+          }
+        }
+      }
+    },
     "unbekannt": {
       "localizations": {
         "de": {
@@ -10637,6 +11293,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "unknown (noticed before the app last started)"
+          }
+        }
+      }
+    },
+    "verweigert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verweigert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "refused"
           }
         }
       }
@@ -10781,6 +11453,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "· %@"
+          }
+        }
+      }
+    },
+    "Älteren Verlauf löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älteren Verlauf löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete older history?"
           }
         }
       }

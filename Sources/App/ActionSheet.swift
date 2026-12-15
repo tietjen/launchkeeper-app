@@ -60,8 +60,8 @@ struct ActionSheet: View {
             helper.refresh()
             await model.plan()
         }
-        .onChange(of: helperUsable) { _, usable in model.privileged = usable ? PrivilegedPerformer() : nil }
-        .onAppear { model.privileged = helperUsable ? PrivilegedPerformer() : nil }
+        .onChange(of: helperUsable) { _, usable in model.privileged = usable ? Performer.privileged() : nil }
+        .onAppear { model.privileged = helperUsable ? Performer.privileged() : nil }
     }
 
     /// The helper can take requests: registered, allowed and running this
@@ -354,6 +354,12 @@ struct ActionSheet: View {
 enum Performer {
     static func make(store: InventoryStore) -> ActionPerforming {
         EnginePerformer(btmCache: store.btmDumpCache, presence: { LivePresence.sources() },
-                        quietBTM: { HelperClient.readBTM() })
+                        quietBTM: { HelperClient.readBTM() }, history: HistoryStore(tool: "app"))
+    }
+
+    /// The helper's performer; what it executes is written to the history
+    /// by the app (root keeps no bookkeeping in a home — kit 0.15).
+    static func privileged() -> ActionPerforming {
+        RecordingPerformer(PrivilegedPerformer(), store: HistoryStore(tool: "helper"))
     }
 }

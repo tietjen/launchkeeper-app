@@ -188,6 +188,7 @@ reported as “removed”. `Ctrl-C` ends the watch.
 | **Watch** | Both append their findings to `~/Library/Logs/launchkeeper/watch.log`, in the same format. After launch, the app also shows what `launchkeeper watch` has recorded. |
 | **Log** | Actions without administrator rights — from the app as well as from the Terminal — are recorded in `~/Library/Logs/launchkeeper/operations.log`; the helper's in `/Library/Logs/launchkeeper/operations.log`. |
 | **Backups** | `launchkeeper restore` finds yours and the helper's. |
+| **History** (since 1.4, kit 0.15) | What was really run is in `~/Library/Application Support/launchkeeper/history/` — from the app, from the helper (the app records it) and from the Terminal. `launchkeeper history` lists it, `--days`, `--action`, `--outcome` and `--json` narrow it down; `launchkeeper history --keep-months 6` changes the retention, the same one as in the app's Settings. |
 
 In the queue, under **Command**, each entry shows the matching command line for you to select —
 with `--apply`, so it runs. Where the detail column does not run a step itself, it offers **Copy

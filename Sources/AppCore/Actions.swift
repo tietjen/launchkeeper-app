@@ -146,6 +146,10 @@ public struct ActionOutcome: Equatable, Sendable {
     /// `true` when the helper refused because the user cancelled or failed
     /// the authentication — the queue then runs nothing else (review S2).
     public var authorizationDenied = false
+    /// `true` when the run could not even be handed to the helper (no
+    /// authorization could be set up) — certainly nothing ran. The history
+    /// then says "refused", not "failed".
+    public var neverStarted = false
 
     /// `true` when any step needs administrator rights — the app does not execute those (yet).
     public var needsAdmin: Bool { steps.contains(where: \.needsAdmin) }
@@ -269,6 +273,9 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
     private let btmCache: BTMDumpCache?
     private let presence: @Sendable () -> AppPresenceSources
     private let quietBTM: (@Sendable () -> QuietBTMRead)?
+    /// Where the engines record what they really executed (kit 0.15);
+    /// `nil` records nothing — the default, so no test writes a history.
+    private let history: HistoryStore?
 
     /// Creates the performer.
     /// - Parameters:
@@ -278,9 +285,12 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
     ///   - quietBTM: Reads Background Task Management through the helper
     ///     (no Touch ID) — asked only when the cache holds no dump yet.
     ///   - runner: Executes commands; wrapped so `sudo` is always refused.
+    ///   - history: The history the engines write executions to; the app
+    ///     passes the user's (`HistoryStore(tool: "app")`).
     public init(btmCache: BTMDumpCache?, presence: @escaping @Sendable () -> AppPresenceSources,
                 quietBTM: (@Sendable () -> QuietBTMRead)? = nil,
-                runner: CommandRunner = SystemCommandRunner()) {
+                runner: CommandRunner = SystemCommandRunner(), history: HistoryStore? = nil) {
+        self.history = history
         self.runner = NoSudoRunner(inner: runner)
         self.btmCache = btmCache
         self.presence = presence
@@ -332,25 +342,25 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
                 return ActionOutcome(state: .refused("unknown operation \(name)"), steps: [], messages: [], undo: nil)
             }
             let cache = actionCache()
-            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache))
+            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache), history: history)
             let result = engine.run(operation: operation, target: key, apply: apply, allowWorking: working)
             keep(cache)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
                          preflight: result.preflight)
         case .leftovers(let id):
-            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner))
+            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner), history: history)
                 .removeAppLeftovers(bundleIdentifier: id, sources: presence(), apply: apply)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
                          preflight: result.preflight)
         case .restore(let name):
-            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner)).restore(name: name, apply: apply)
+            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner), history: history).restore(name: name, apply: apply)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
                          preflight: result.preflight)
         case .purge(let name, _):
             // Both stores: the kit finds the entry, and plans `rm` as the user
             // only for an entry of the user's own quarantine that is theirs
             // through and through (kit 0.13); everything else is `sudo` → helper.
-            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner)).purge(name: name, apply: apply)
+            let result = CleanupEngine(environment: CleanupEnvironment(runner: runner), history: history).purge(name: name, apply: apply)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
                          preflight: result.preflight)
         case .manual:
@@ -360,7 +370,8 @@ public struct EnginePerformer: ActionPerforming, @unchecked Sendable {
             // Uninstalls always need root and run in the helper, which keeps its
             // entries in the root-owned tree — the plan names that place (kit 0.12).
             let result = CleanupEngine(environment: CleanupEnvironment(runner: runner,
-                                                                       quarantineRoot: LaunchKeeperPaths.systemQuarantine))
+                                                                       quarantineRoot: LaunchKeeperPaths.systemQuarantine),
+                                       history: history)
                 .uninstall(packageIdentifier: id, apply: apply)
             return .from(status: result.status, plan: result.plan, messages: result.messages, undo: result.undoHint,
                          preflight: result.preflight)
@@ -411,7 +422,7 @@ extension EnginePerformer: BatchPerforming {
         if !remediation.isEmpty {
             let cache = actionCache()
             defer { keep(cache) }
-            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache))
+            let engine = RemediationEngine(environment: RemediationEnvironment(runner: runner, btmCache: cache), history: history)
             _ = engine.runBatch(remediation.map(\.request), apply: apply, shouldContinue: shouldContinue,
                                 progress: { position, result in
                 let outcome = ActionOutcome.from(status: result.status, plan: result.plan,

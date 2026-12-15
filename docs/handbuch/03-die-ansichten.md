@@ -2,7 +2,7 @@
 
 Die Liste aller Einträge beantwortet die Frage „Was startet hier?“. Für andere Fragen hat
 LaunchKeeper eigene **Ansichten** — in der Seitenleiste unter **Ansichten** und, ganz unten, die
-**Warteschlange**. Jede beginnt mit einem grauen Satz, der sagt, was sie zeigt und was du dort
+**Warteschlange** und den **Verlauf**. Jede beginnt mit einem grauen Satz, der sagt, was sie zeigt und was du dort
 tun kannst.
 
 | Ansicht | Die Frage dahinter |
@@ -13,6 +13,7 @@ tun kannst.
 | **Quarantäne** | Was hat LaunchKeeper weggenommen, und wie kommt es zurück? |
 | **Beobachtung** | Was ist neu dazugekommen oder hat sich geändert? |
 | **Warteschlange** | Was soll in einem Rutsch erledigt werden? |
+| **Verlauf** (seit 1.4) | Was hat LaunchKeeper wirklich ausgeführt — und wie ging es aus? |
 
 ## Hintergrund
 
@@ -242,6 +243,53 @@ passenden Aktionen; **Markierung aufheben** nimmt die Häkchen wieder weg. In de
 rechnest du alles mit **Plan prüfen** durch und führst es mit **Alle ausführen** aus — mit einer einzigen Touch-ID-Abfrage für den ganzen Lauf. Die
 Zahl hinter **Warteschlange** zählt die offenen Einträge. Alles Weitere in
 [Kapitel 6](06-die-warteschlange.md).
+
+## Verlauf
+
+Seit 1.4. Der Verlauf führt auf, was LaunchKeeper wirklich ausgeführt hat: jede Aktion aus der
+App, jede über das Hilfsprogramm und jede, die du im Terminal mit `--apply` gestartet hast. Pläne
+ohne Ausführung stehen nicht darin. Der Verlauf beginnt mit dem Update auf 1.4 — was davor lief,
+steht nur im Protokoll ([Kapitel 10](10-kommandozeile.md#was-app-und-kommandozeile-teilen)).
+
+Die Liste ist nach Tagen gegliedert, der jüngste oben. Jede Zeile zeigt ein Symbol für das
+Ergebnis, die Aktion, das Ziel und die Uhrzeit:
+
+| Symbol | Ergebnis | Bedeutung |
+|---|---|---|
+| grüner Haken | **ausgeführt** | gelaufen und danach überprüft |
+| rotes Achteck | **fehlgeschlagen** | gestartet, aber ein Schritt oder die Überprüfung schlug fehl |
+| orange Hand | **verweigert** | nichts geändert — eine Sperre, die Vorab-Prüfung oder du selbst hast es angehalten |
+
+Über der Liste stehen drei Auswahlfelder: der **Zeitraum** (7 Tage, 30 Tage, 90 Tage, 12 Monate,
+Alles — Standard 30 Tage), die **Aktion** und das **Ergebnis**. **Neu laden** in der
+Symbolleiste liest die Dateien erneut, etwa nach einem Lauf im Terminal.
+
+Die Detailspalte einer Zeile nennt Ziel, Ergebnis, Zeit und **Ausgeführt von** (App,
+Hilfsprogramm oder Terminal). Bei einem Fehlschlag oder einer Ablehnung steht dort die Meldung
+und, wo LaunchKeeper die Ursache kennt, was du tun kannst. Hat die Aktion etwas in die Quarantäne
+gelegt oder einen Quarantäne-Eintrag betroffen, führt **In der Quarantäne zeigen** dorthin; gibt
+es den Eintrag nicht mehr, steht das da. **Im Inventar zeigen** erscheint, solange der Eintrag
+noch im Inventar ist.
+
+Eine abgebrochene Touch-ID-Abfrage ist kein Lauf und steht nicht im Verlauf — ebenso wenig ein
+Eintrag, vor dem du die Warteschlange angehalten hast. Aktionen, die du im Terminal als root
+startest (`sudo launchkeeper …`), werden nicht eingetragen; die Kommandozeile sagt das dann.
+
+### Wo der Verlauf liegt und wie lange er bleibt
+
+```
+~/Library/Application Support/launchkeeper/history/
+```
+
+Dort liegt je Monat eine Datei (`2026-12.jsonl`), eine Zeile je Aktion, nur für dich lesbar. App
+und Kommandozeile schreiben in dieselben Dateien. Das Hilfsprogramm schreibt nicht in deinen
+Benutzerordner; was es ausgeführt hat, trägt die App ein.
+
+Aufbewahrt werden **12 Monate**. Unter Einstellungen › **Verlauf** › **Aufbewahren** stellst du
+3, 6, 12 oder 24 Monate oder **unbegrenzt** ein. Ältere Monate werden als Ganzes gelöscht — beim
+Ändern der Einstellung sofort, sonst zum Monatswechsel. Würde eine kürzere Einstellung Monate
+löschen, fragt LaunchKeeper vorher und nennt den Zeitraum. Die Quarantäne und ihre Einträge bleiben
+davon unberührt.
 
 ## Weiter
 

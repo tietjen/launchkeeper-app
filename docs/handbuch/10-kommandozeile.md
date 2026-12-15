@@ -185,6 +185,7 @@ werden übersprungen, nie als „entfernt“ gemeldet. `Ctrl-C` beendet die Beob
 | **Beobachtung** | Beide hängen ihre Funde an `~/Library/Logs/launchkeeper/watch.log`, im selben Format. Die App zeigt nach dem Start auch, was `launchkeeper watch` notiert hat. |
 | **Protokoll** | Aktionen ohne Administratorrechte — aus der App wie aus dem Terminal — stehen in `~/Library/Logs/launchkeeper/operations.log`; die des Hilfsprogramms in `/Library/Logs/launchkeeper/operations.log`. |
 | **Sicherungen** | `launchkeeper restore` findet deine und die des Hilfsprogramms. |
+| **Verlauf** (seit 1.4, Kit 0.15) | Was wirklich ausgeführt wurde, steht in `~/Library/Application Support/launchkeeper/history/` — aus der App, vom Hilfsprogramm (die App trägt es ein) und aus dem Terminal. `launchkeeper history` listet es, `--days`, `--action`, `--outcome` und `--json` grenzen ein; `launchkeeper history --keep-months 6` stellt die Aufbewahrung um, dieselbe wie in den Einstellungen der App. |
 
 In der Warteschlange steht zu jedem Eintrag unter **Befehl** die passende Befehlszeile zum
 Markieren — mit `--apply`, sie führt also aus. Wo die Detailspalte einen Schritt nicht selbst ausführt, bietet sie **Befehl

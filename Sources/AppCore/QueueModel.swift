@@ -90,6 +90,11 @@ public struct QueueItem: Identifiable, Codable, Equatable, Sendable {
     /// By hand: whether the entry was enabled when queued — "done" once a
     /// scan shows it gone or switched off. `nil` for automatic items.
     public var manualBaseline: Bool?
+    /// When the last run ended for this item (1.4) — lets the history find
+    /// the record of exactly that run after a restart. `nil` before a run,
+    /// for a refusal that never reached an engine (planning, missing helper,
+    /// cancelled authentication), and in queues saved by older versions.
+    public var finishedAt: Date?
 
     /// Creates a pending item (or an open manual one for `.manual` actions).
     public init(target: QueueTarget, title: String, origin: String, action: ActionRequest,
@@ -179,6 +184,8 @@ public final class QueueModel {
     /// JSON file the queue is kept in; `nil` = memory only (tests).
     private let storeURL: URL?
     private let stopSignal = StopSignal()
+    /// The clock for `QueueItem.finishedAt`; tests set it.
+    var now: () -> Date = { Date() }
     /// The items of the run in progress (the progress counts only these).
     private var runIDs: Set<QueueItem.ID> = []
     /// Items that ran in THIS session. Only they get a way back: a status
@@ -338,6 +345,7 @@ public final class QueueModel {
         guard !items[index].isManual, !{ if case .manual = action { return true }; return false }() else { return }
         items[index].action = action
         items[index].status = .pending
+        items[index].finishedAt = nil
         outcomes[id] = nil
         save()
     }
@@ -371,6 +379,7 @@ public final class QueueModel {
         // Items with nothing left to do would only be refused again.
         for index in items.indices where items[index].isProblem && QueueFailureHint.explain(items[index])?.obsolete != true {
             items[index].status = .pending
+            items[index].finishedAt = nil
             outcomes[items[index].id] = nil
         }
         save()
@@ -380,6 +389,7 @@ public final class QueueModel {
     public func setPending(_ id: QueueItem.ID) {
         guard phase == .idle, let index = items.firstIndex(where: { $0.id == id }), items[index].isProblem else { return }
         items[index].status = .pending
+        items[index].finishedAt = nil
         outcomes[id] = nil
         save()
     }
@@ -493,7 +503,10 @@ public final class QueueModel {
                 finished += indices.count
                 continue
             }
-            for index in indices { items[index].status = .running }
+            for index in indices {
+                items[index].status = .running
+                items[index].finishedAt = nil
+            }
             let requests = indices.map { items[$0].action }
             let ids = indices.map { items[$0].id }
             ranThisSession.formUnion(ids)
@@ -524,12 +537,16 @@ public final class QueueModel {
     private func record(_ outcome: ActionOutcome, for id: QueueItem.ID) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }
         outcomes[id] = outcome
+        // The first report of a running item is the moment its run ended; the
+        // batch's final answer may arrive much later and must not move it.
+        let wasRunning = items[index].status == .running
         switch outcome.state {
         case .done: items[index].status = .done
         case .failed(let detail): items[index].status = .failed(detail)
         case .refused(let reason): items[index].status = .refused(reason)
         case .planned: items[index].status = .planned(needsAdmin: outcome.needsAdmin)
         }
+        if wasRunning, items[index].isFinished { items[index].finishedAt = now() }
         if case .running(_, let total) = phase {
             let done = items.filter { runIDs.contains($0.id) && $0.isFinished }.count
             phase = .running(done: min(done, total), total: total)
