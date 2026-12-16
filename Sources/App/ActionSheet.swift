@@ -362,4 +362,16 @@ enum Performer {
     static func privileged() -> ActionPerforming {
         RecordingPerformer(PrivilegedPerformer(), store: HistoryStore(tool: "helper"))
     }
+
+    /// The helper as one batch for deleting quarantine entries for good:
+    /// one authentication for all of them, with a dialog line that says so
+    /// (the default line speaks of startup items). Recorded in the history.
+    static func purgeBatch() -> BatchPerforming {
+        var helper = PrivilegedBatchPerformer()
+        helper.prompt = { count in
+            count == 1 ? String(localized: "LaunchKeeper möchte einen Eintrag der Quarantäne endgültig löschen.")
+                       : String(localized: "LaunchKeeper möchte \(count) Einträge der Quarantäne endgültig löschen.")
+        }
+        return RecordingBatchPerformer(helper, store: HistoryStore(tool: "helper"))
+    }
 }

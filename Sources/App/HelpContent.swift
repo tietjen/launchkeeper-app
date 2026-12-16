@@ -101,7 +101,7 @@ enum HelpContent {
                 .item(symbol: "leaf", color: .accentColor, title: String(localized: "App-Reste"),
                       text: String(localized: "Einstellungen, Caches und Hintergrunddienste von Apps, die nicht mehr installiert sind — mit Urteil und Begründung, warum etwas als Rest gilt.")),
                 .item(symbol: "archivebox", color: .accentColor, title: String(localized: "Quarantäne"),
-                      text: String(localized: "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg.")),
+                      text: String(localized: "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Jeder Eintrag zeigt, wie viel Platz er belegt. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg. Was älter ist als die Frist aus den Einstellungen, steht unter **Fällig**; gelöscht wird auch das nur, wenn du es sagst.")),
                 .item(symbol: "eye", color: .accentColor, title: String(localized: "Beobachtung"),
                       text: String(localized: "Was neu hinzukam oder sich geändert hat, seit die Beobachtung läuft (siehe eigenes Kapitel).")),
                 .item(symbol: "tray.full", color: .accentColor, title: String(localized: "Warteschlange"),
@@ -122,7 +122,7 @@ enum HelpContent {
             ]),
             HelpSection(title: String(localized: "Nichts geht verloren"), blocks: [
                 .item(symbol: "archivebox", color: .accentColor, title: String(localized: "Entfernen hat immer einen Rückweg"),
-                      text: String(localized: "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…**, einzeln je Eintrag.")),
+                      text: String(localized: "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…** je Eintrag oder mit **Fällige löschen…** für alles, was älter ist als die Frist — beides erst nach Rückfrage.")),
                 .item(symbol: "arrow.uturn.backward", color: .accentColor, title: String(localized: "Deaktivieren lässt sich umkehren"),
                       text: String(localized: "Aktivieren stellt den vorherigen Zustand wieder her.")),
                 .item(symbol: "doc.text", color: .accentColor, title: String(localized: "Protokoll"),

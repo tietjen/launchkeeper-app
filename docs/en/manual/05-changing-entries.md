@@ -258,7 +258,9 @@ back with **Restore…** ([chapter 3](03-the-views.md), [chapter 8](08-quarantin
 The only exception is the orphaned launch file on **Remove** — and that is backed up first.
 Deleting from the quarantine for good happens only explicitly, one entry at a time: in the
 **Quarantine** view with **Delete for good…** or in Terminal with
-`launchkeeper quarantine purge`.
+`launchkeeper quarantine purge`. Since 1.5 the view suggests old entries for deletion and deletes
+them with **Delete Due Entries…** in one go after a confirmation — never on its own
+([chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go)).
 
 ## Backups
 

@@ -83,6 +83,10 @@ system-level startup item.”
   beforehand. The dialog states the number: “LaunchKeeper wants to change N startup items.”, for
   a single entry “LaunchKeeper wants to change one startup item.”
   ([chapter 6](06-the-queue.md#run-all)).
+- **Delete Due Entries…** (since 1.5) asks once for all due entries of the system quarantine —
+  after the confirmation that states their number and the space: “LaunchKeeper wants to delete N
+  quarantine entries for good.”
+  ([chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go)).
 
 If you cancel the dialog, the helper changes nothing.
 
@@ -104,7 +108,10 @@ That is why:
   its origin, no origin in your home folder or under `/System`.
 - **Deleting for good** (since 1.2) only entries of this tree: the helper first checks that the
   entry is one of its own — owned by root, writable for nobody else — and asks for Touch ID every time. Entries
-  of your own quarantine it does not delete.
+  of your own quarantine it does not delete. With **Delete Due Entries…** (since 1.5) the due
+  entries of this tree arrive as one batch: one prompt for all, each entry checked as usual. At
+  most what was due when you clicked the button is deleted; what is no longer due or no longer
+  there when you confirm stays.
 - Backups never follow links, copy only regular files, and no copy is readable by more people
   than its original.
 
@@ -127,6 +134,17 @@ other users of this Mac.
 > **A deliberate trade-off:** On a Mac with several users, this means that a user **without**
 > administrator rights also sees the system-wide background items — without a prompt — as long
 > as the helper is set up. Most of them are readable in `/Library` anyway.
+
+### Measuring the size of the quarantine
+
+Since version 0.3.0 (app 1.5) there is a second read-only call: the helper reports what each
+entry of its own quarantine takes up on disk. A file keeps its owner and permissions in the
+quarantine; without the helper the app could show only a lower bound there (“at least 3 MB”).
+
+For this, too, it does not ask for Touch ID, because it changes nothing and only numbers leave
+the helper: the entry's name, the bytes, the number of files and whether the measurement is
+complete — no paths, no file names. The app cannot name a path here: the helper measures only
+its own quarantine folder and follows no link. It spends at most 30 seconds on one measurement.
 
 ## Full Disk Access
 

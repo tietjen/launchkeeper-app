@@ -56,7 +56,7 @@ If something fails, the message from macOS appears in red below.
 
 ## Versions and updates
 
-The helper has its own version number (currently **0.2.0**), which is built into the app.
+The helper has its own version number (currently **0.3.0**), which is built into the app.
 LaunchKeeper compares it with the running helper and **never sends anything** to a helper of a
 **different version** — an old one might check authentication differently and fail after you
 have confirmed with Touch ID.
@@ -93,6 +93,8 @@ The helper accepts **no commands**. It understands only “what with which entry
 | disable, enable, remove, move into quarantine | an inventory entry |
 | restore, delete for good (since 1.2) | an entry of its own quarantine |
 | uninstall | a package, by its exact package ID |
+| read the background tasks (since 0.2.0) | none — read-only, without Touch ID |
+| report the size of its quarantine entries (since 0.3.0, app 1.5) | none — read-only, without Touch ID; it measures only its own quarantine |
 
 The app sends delete for good (`purge`) only for entries the helper keeps itself; before
 deleting, the helper checks that the entry belongs to root and was writable for nobody else. Entries of your own
@@ -151,6 +153,25 @@ If the helper doesn't answer at some point, LaunchKeeper uses the list from last
 surprising you with a prompt — provided there already is one from this session; otherwise macOS
 asks.
 
+## Measuring the size of the quarantine without Touch ID
+
+Since version 0.3.0 (app 1.5) the helper reports what each entry of **its own** quarantine takes
+up on disk. The app needs this because a file keeps its owner and permissions in the quarantine:
+what only root may read, the app cannot count, and it could only show “at least 3 MB”
+([chapter 8](08-quarantine-and-undo.md#the-size)).
+
+This, too, is pure reading, so nobody is asked for Touch ID:
+
+- It changes nothing.
+- Only **numbers** leave the helper: per entry, the entry's name, the bytes, the number of files
+  and whether the measurement is complete — no paths, no file names.
+- The app cannot name a path. The helper measures only its own quarantine folder and follows no
+  link.
+
+The helper spends at most 30 seconds on one measurement; what it does not reach in that time
+stays “at least”. If the helper is not set up or outdated, the **Quarantine** view stays with the
+lower bound.
+
 ## What still asks for Touch ID
 
 The helper only saves the prompts for **reading**. For **changes**, it always asks:
@@ -161,6 +182,10 @@ The helper only saves the prompts for **reading**. For **changes**, it always as
 - **A queue run** asks once for all steps with administrator rights, and the dialog says how many
   there are: “LaunchKeeper wants to change 7 startup items.” — for a single one, “LaunchKeeper
   wants to change one startup item.” ([chapter 6](06-the-queue.md)).
+- **Delete Due Entries…** in the **Quarantine** view (since 1.5) asks once for all due entries of
+  the system quarantine: “LaunchKeeper wants to delete N quarantine entries for good.” If the
+  helper is not set up or not up to date, these entries are not tried at all
+  ([chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go)).
 
 This needs an administrator's credentials — Touch ID or password.
 

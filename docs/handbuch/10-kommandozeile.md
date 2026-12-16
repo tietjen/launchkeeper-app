@@ -21,7 +21,7 @@ Homebrew installiert das fertige, von Apple beglaubigte Programm für Apple-Chip
 Neue Versionen holst du mit `brew upgrade launchkeeper`. Ob alles stimmt:
 
 ```bash
-launchkeeper --version     # 0.12.2
+launchkeeper --version     # 0.16.0
 launchkeeper doctor        # welche Quellen antworten
 ```
 
@@ -139,6 +139,8 @@ davon. Verschoben wird nur, was nachweislich noch so ist, wie das Paket es insta
 
 ```bash
 launchkeeper quarantine                          # = quarantine list: beide Ablagen
+launchkeeper quarantine list --due               # nur die fälligen Einträge (seit Kit 0.16)
+launchkeeper quarantine list --suggest-after-days 60   # Frist setzen (0 = nie) und beenden
 launchkeeper quarantine restore <Name>           # Plan
 launchkeeper quarantine restore <Name> --apply   # zurücklegen — überschreibt nie
 launchkeeper quarantine purge <Name>             # Plan
@@ -150,6 +152,12 @@ Ansicht **Quarantäne** (**Endgültig löschen…**). Einen Eintrag deiner Ablag
 dir gehört, löscht `purge` ohne `sudo`; sonst fragt `sudo` nach deinem Passwort. Was die beiden
 Ablagen sind und wann Zurücklegen oder Löschen nur im Terminal geht, steht in
 [Kapitel 8](08-quarantaene-und-rueckwege.md).
+
+Seit Kit 0.16 zeigt `quarantine list` je Eintrag die Größe, das Alter in Tagen und die Marke
+`[due]` für fällige Einträge, dazu die Summe. Eine Größe mit „≥“ ist eine Untergrenze: die
+Quarantäne des Systems, als Benutzer gelesen — mit `sudo` ist sie vollständig. Gesammelt löscht
+die Kommandozeile nicht; fällige Einträge löschst du einzeln mit `quarantine purge <Name> --apply`
+oder in der App. Mehr unter [Was App und Kommandozeile teilen](#was-app-und-kommandozeile-teilen).
 
 ## Sicherungen der Startordner
 
@@ -181,6 +189,7 @@ werden übersprungen, nie als „entfernt“ gemeldet. `Ctrl-C` beendet die Beob
 
 | | Gemeinsam |
 |---|---|
+| **Größe und Fälligkeit** (seit 1.5, Kit 0.16) | `launchkeeper quarantine list` zeigt je Eintrag die Größe, das Alter in Tagen und die Marke `[due]` für fällige Einträge, dazu die Summe. `--due` listet nur die fälligen; `--suggest-after-days N` stellt die Frist um (0 = nie) und beendet sich — dieselbe Einstellung wie **Zum Löschen vorschlagen** in den Einstellungen der App, abgelegt in `~/Library/Application Support/launchkeeper/quarantine-settings.json`. `--json` trägt neben den Schlüsseln des Manifests zusätzlich `size` (`bytes`, `files`, `complete`), `ageDays`, `due` und `system`. Eine Größe mit „≥“ ist eine Untergrenze: die Quarantäne des Systems, als Benutzer gelesen — mit `sudo` ist sie vollständig. Gesammelt löscht die Kommandozeile nicht: Fällige Einträge löschst du einzeln mit `launchkeeper quarantine purge <Name> --apply` oder in der App mit **Fällige löschen…**. |
 | **Quarantäne** | Beide sehen beide Ablagen. Die Kommandozeile schreibt in deine (`~/Library/Application Support/launchkeeper/quarantine`), das Hilfsprogramm der App in die des Systems. In die des Systems wird nur als root geschrieben — vom Hilfsprogramm oder über `sudo` von der Kommandozeile (`quarantine restore/purge --apply`); ohne `sudo` liest die Kommandozeile sie nur. |
 | **Beobachtung** | Beide hängen ihre Funde an `~/Library/Logs/launchkeeper/watch.log`, im selben Format. Die App zeigt nach dem Start auch, was `launchkeeper watch` notiert hat. |
 | **Protokoll** | Aktionen ohne Administratorrechte — aus der App wie aus dem Terminal — stehen in `~/Library/Logs/launchkeeper/operations.log`; die des Hilfsprogramms in `/Library/Logs/launchkeeper/operations.log`. |
@@ -200,6 +209,7 @@ kopieren** an — ohne `--apply` zeigt der Befehl im Terminal erst den Plan.
 | Beobachten mit Mitteilungen, auch mit geschlossenem Fenster | die App |
 | Skripte, nächtliche Vergleiche, JSON, CSV | die Kommandozeile |
 | Aus der Quarantäne endgültig löschen | die App (**Endgültig löschen…**), einzeln |
+| Fällige Einträge der Quarantäne in einem Zug löschen (seit 1.5) | **nur** die App (**Fällige löschen…**) |
 | Einträge deiner Ablage endgültig löschen, die Dateien enthalten, die nur root löschen darf | **nur** die Kommandozeile |
 | Einträge deiner Ablage zurücklegen, die Pfade außerhalb deines Benutzerordners haben | **nur** die Kommandozeile |
 | Sicherungen der Startordner anlegen und zurückkopieren | die Kommandozeile |

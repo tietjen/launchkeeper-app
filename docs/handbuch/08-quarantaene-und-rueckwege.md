@@ -60,7 +60,33 @@ Jede Zeile zeigt
 - den **Titel**: das Paket, die Bundle-ID der App oder den Eintrag (seit 1.2.2 mit der Art in
   Worten, etwa „Hilfsprogramm com.example.tool“ statt `helper:com.example.tool`), darunter klein die **Art**:
   „App-Reste“, „Paket deinstalliert“ oder „Eintrag entfernt“,
-- rechts den **Zustand** und das **Datum**.
+- rechts den **Zustand**, die **Größe** (seit 1.5) und das **Datum**.
+
+### Die Größe
+
+Seit 1.5 zeigt die Ansicht, was jeder Eintrag auf der Festplatte belegt:
+
+- in jeder Zeile zwischen Zustand und Datum, etwa „4 MB“. Solange gemessen wird, steht dort „…“;
+  leere und wiederhergestellte Einträge zeigen keine Größe;
+- in der Einleitung über der Liste die Summe: „N Einträge belegen“ (oder „1 Eintrag belegt“) und
+  der Platz;
+- in der Detailspalte in der Zeile **Größe**.
+
+Gemeint ist der Platz, der auf der Festplatte für den **ganzen Ordner** des Eintrags belegt ist —
+verschobene Dateien, Kopien von Paketbelegen und das Manifest. Das ist das, was **Endgültig
+löschen** höchstens freigibt: Dateien, die sich Blöcke teilen, zählen voll.
+
+**„mind. 3 MB“** ist eine Untergrenze: Ein Teil des Eintrags ließ sich nicht lesen. Das kommt nur
+in der Quarantäne des Systems vor, denn eine Datei behält in der Quarantäne Besitzer und Rechte —
+was vorher nur root lesen durfte, darf auch dort nur root lesen. Für diese Einträge fragt die App
+das Hilfsprogramm nach der genauen Größe ([Kapitel 4](04-das-hilfsprogramm.md#die-größe-der-quarantäne-messen-ohne-touch-id)).
+Ist es nicht eingerichtet oder veraltet, bleibt es bei der Untergrenze.
+
+Gemessen wird im Hintergrund: jedes Mal, wenn sich die Liste ändert, wenn sich der Zustand eines
+Eintrags ändert (etwa nach dem Wiederherstellen), nach einem Lauf der Warteschlange und bei
+**Neu laden**. Verweisen folgt die Messung nie. Das Hilfsprogramm nimmt sich für eine Messung
+seiner Quarantäne höchstens 30 Sekunden; was es in dieser Zeit nicht erreicht, bleibt bei
+„mind.“. Ist seine Antwort selbst nur eine Untergrenze, ersetzt sie die Zählung der App nicht.
 
 ### Gruppiert nach dem, was wirklich dort liegt
 
@@ -71,6 +97,7 @@ Eintrag, der nichts enthält, als auch für einen, dem nur ein Pfad fehlt):
 
 | Abschnitt | Zustand in der Zeile | Bedeutung |
 |---|---|---|
+| **Fällig — älter als N Tage (Größe)** (seit 1.5) | wie sonst: „in der Quarantäne“ oder „N von M Pfaden“ | älter als die eingestellte Frist und noch mit Dateien — zum Löschen **vorgeschlagen**, siehe [unten](#fällig--ein-vorschlag-mehr-nicht) |
 | **In der Quarantäne** | „in der Quarantäne“ (grün) | alle Pfade liegen dort und lassen sich wiederherstellen |
 | **Unvollständig — nur ein Teil kam an** | „N von M Pfaden“ (orange) | ein Teil kam an, der Rest blieb an seinem Ort — meist, weil macOS das Verschieben verweigert hat ([Festplattenvollzugriff](05-eintraege-aendern.md#app-reste-und-der-festplattenvollzugriff)) |
 | **Leer — nichts verschoben** | „leer“ | Versuche, bei denen macOS schon den ersten Schritt verweigert hat; sie enthalten keine Dateien |
@@ -78,13 +105,46 @@ Eintrag, der nichts enthält, als auch für einen, dem nur ein Pfad fehlt):
 
 Leere Abschnitte fehlen. Innerhalb eines Abschnitts stehen die neuesten Einträge oben.
 
+### Fällig — ein Vorschlag, mehr nicht
+
+Seit 1.5 steht ein Eintrag, der älter ist als eine Frist und noch Dateien enthält, in einem
+eigenen Abschnitt ganz oben: **Fällig — älter als N Tage (Größe)** — in Klammern, was diese
+Einträge zusammen belegen. Ein fälliger Eintrag steht nur dort, in keinem anderen Abschnitt.
+Unter dem Abschnitt steht: „Ein Vorschlag, mehr nicht: LaunchKeeper löscht nichts von selbst. …“
+— und, wenn fällige Einträge dabei sind, die nur root löschen darf, wie viele es sind
+([unten](#was-nicht-dabei-ist)).
+
+> **Wegen seines Alters wird nie etwas von selbst gelöscht.** „Fällig“ heißt nur: LaunchKeeper
+> schlägt dir vor, den Eintrag zu löschen. Ob und wann, entscheidest du.
+
+Nicht fällig werden
+
+- Einträge, die noch als laufender Vorgang markiert sind (Stand `planned` im Manifest),
+- wiederhergestellte Einträge,
+- leere Einträge — für die gibt es **Leere Einträge entfernen**,
+- Einträge, deren Datum sich nicht lesen lässt.
+
+Die Frist stellst du in den Einstellungen (**⌘,**) im Abschnitt **Quarantäne** ein, mit dem
+Auswahlfeld **Zum Löschen vorschlagen**: „nach 30 Tagen“, „nach 60 Tagen“, „nach 90 Tagen“
+(Standard), „nach 180 Tagen“, „nach 365 Tagen“ oder „nie“. „nie“ schaltet den Vorschlag ab —
+dann gibt es weder den Abschnitt noch den Knopf **Fällige löschen…**. Die Einstellung teilt sich
+die App mit der Kommandozeile (`launchkeeper quarantine list --suggest-after-days N`, 0 = nie,
+siehe [Kapitel 10](10-kommandozeile.md#die-quarantäne)); sie steht in
+`~/Library/Application Support/launchkeeper/quarantine-settings.json`.
+
+Wie du fällige Einträge löschst, steht
+[unten](#fällige-einträge-in-einem-zug-löschen).
+
 ### Die Detailspalte
 
 Zum gewählten Eintrag stehen rechts:
 
-- der Titel, **Art**, **Zustand**, **Angelegt** (Datum und Uhrzeit) und **Ablage** — „deine
+- der Titel, **Art**, **Zustand**, **Angelegt** (Datum und Uhrzeit, seit 1.5 mit dem Alter:
+  „· 104 Tage alt“), **Größe** (seit 1.5, siehe [oben](#die-größe)) und **Ablage** — „deine
   Quarantäne“ oder „Quarantäne des Systems (Hilfsprogramm)“, siehe [oben](#zwei-ablagen) —,
   darunter ein Satz, was der Zustand bedeutet;
+- bei einem fälligen Eintrag (seit 1.5) in Orange: „Älter als N Tage — zum Löschen vorgeschlagen.
+  Von selbst wird nichts gelöscht.“;
 - **Pfade**: jeder ursprüngliche Pfad, davor ein Symbol, ob er in der Quarantäne liegt oder nicht;
   bei Paketen zusätzlich „Paketbeleg vergessen — Kopie liegt in der Quarantäne“;
 - **Begründung**: die Belege, die zur Aktion geführt haben — bei App-Resten etwa, warum die App
@@ -100,6 +160,11 @@ Zum gewählten Eintrag stehen rechts:
 
 ### Symbolleiste
 
+- **Fällige löschen… (N)** (seit 1.5) erscheint nur, wenn etwas fällig ist; N ist die Zahl der
+  fälligen Einträge, die sich so löschen lassen — die, die nur root löschen darf, zählen nicht
+  mit. Solange die Warteschlange läuft, ist der Knopf gesperrt. Er fragt erst nach
+  und löscht dann alle fälligen Einträge endgültig — siehe
+  [Fällige Einträge in einem Zug löschen](#fällige-einträge-in-einem-zug-löschen).
 - **Leere Einträge entfernen (N)** (seit 1.2.1) erscheint nur, wenn **deine** Quarantäne leere
   Einträge hat. Nach einer Rückfrage („N leere Einträge entfernen?“) löscht es genau die Einträge,
   in denen keine Datei liegt — gescheiterte Versuche —, unter deinem Namen, ohne Touch ID.
@@ -107,7 +172,8 @@ Zum gewählten Eintrag stehen rechts:
   steht unter der Einleitung „N leere Einträge entfernt.“ Leere Einträge der Ablage **des
   Systems** räumt der Knopf nicht mit weg — sie bleiben eine Entscheidung je Eintrag mit
   **Endgültig löschen…** und Touch ID.
-- **Neu laden** liest die Quarantäne erneut, etwa nachdem du im Terminal etwas geändert hast.
+- **Neu laden** liest die Quarantäne erneut und misst die Größen neu, etwa nachdem du im
+  Terminal etwas geändert hast.
 
 Seit LaunchKeeperKit 0.13.1 entstehen keine neuen leeren Einträge mehr: Verschiebt ein Lauf
 nichts, behält der Kern auch keinen Eintrag. Vorher legte jeder erneute Versuch einen leeren
@@ -164,7 +230,9 @@ restore <Name>` im Terminal.
 
 Einen Eintrag der Quarantäne endgültig zu löschen ist die einzige echte Löschung in LaunchKeeper.
 Danach gibt es keinen Rückweg mehr. Deshalb geschieht es nur ausdrücklich und einen Eintrag nach
-dem anderen — in der App oder im Terminal.
+dem anderen — in der App oder im Terminal. Die eine Ausnahme (seit 1.5): Einträge, die
+[fällig](#fällig--ein-vorschlag-mehr-nicht) sind, kannst du in der App nach einer Rückfrage
+[in einem Zug löschen](#fällige-einträge-in-einem-zug-löschen).
 
 ### In der App
 
@@ -188,7 +256,7 @@ Einträge lassen sich löschen; dann verschwindet, was von ihnen noch übrig ist
 
 | Eintrag | Endgültig löschen |
 |---|---|
-| in der Ablage **des Systems** | das Hilfsprogramm, nach Touch ID oder Passwort — jedes Mal |
+| in der Ablage **des Systems** | das Hilfsprogramm, nach Touch ID oder Passwort — jedes Mal (bei **Fällige löschen…** einmal für alle) |
 | in **deiner** Ablage, durch und durch deiner | die App selbst, ohne Administratorrechte und ohne Touch ID |
 | in **deiner** Ablage, mit Dateien, die nur root löschen darf | **nur im Terminal** |
 
@@ -206,10 +274,78 @@ Einträge lassen sich löschen; dann verschwindet, was von ihnen noch übrig ist
   `chflags -R nouchg` entsperren). Es ist dieselbe Regel wie beim
   [Wiederherstellen](#wer-was-wiederherstellt) solcher Einträge.
 
+### Fällige Einträge in einem Zug löschen
+
+Seit 1.5 steht in der Symbolleiste **Fällige löschen… (N)**, sobald etwas
+[fällig](#fällig--ein-vorschlag-mehr-nicht) ist. Der Knopf löscht nicht sofort, er fragt:
+
+- **„N fällige Einträge endgültig löschen?“** (bei einem einzigen „1 fälligen Eintrag endgültig
+  löschen?“), darunter, was zutrifft:
+  - „Das gibt bis zu X frei.“ — fehlt, solange die Größen noch nicht gemessen sind;
+  - „Die Dateien sind danach weg — ohne Rückweg.“;
+  - „Für die Quarantäne des Systems (N) fragt macOS einmal nach Touch ID oder Passwort.“;
+  - „Nicht dabei (N): Einträge in der Quarantäne des Systems — das Hilfsprogramm ist nicht
+    eingerichtet oder nicht aktuell.“;
+  - „Nicht dabei (N): Einträge, die nur root löschen darf — die gehen einzeln im Terminal.“
+- Erst **Endgültig löschen** führt aus.
+
+**„Bis zu“**, weil die Größe der belegte Platz ist: Teilen sich Dateien Blöcke, wird weniger
+frei, als dort steht.
+
+**Die Rückfrage gilt für genau die Einträge, die beim Klick auf den Knopf fällig waren.** Ändert
+sich die Liste, die Frist oder das Datum, während sie offen ist, wird nichts gelöscht, was nicht
+dazugehörte. Was beim Bestätigen nicht mehr fällig oder nicht mehr da ist, wird übersprungen —
+die Menge kann nur kleiner werden.
+
+Danach geschieht für jeden Eintrag dasselbe wie bei **Endgültig löschen…** am einzelnen Eintrag —
+mit denselben Prüfungen, einer Zeile im Protokoll und einem Eintrag im
+[Verlauf](03-die-ansichten.md#verlauf) je Eintrag:
+
+| Eintrag | Wer löscht |
+|---|---|
+| in **deiner** Ablage, durch und durch deiner | die App selbst, einen nach dem anderen, ohne Touch ID |
+| in der Ablage **des Systems** | das Hilfsprogramm, alle als **ein** Stapel — eine einzige Abfrage nach Touch ID oder Passwort mit dem Text „LaunchKeeper möchte N Einträge der Quarantäne endgültig löschen.“ |
+| in **deiner** Ablage, mit Dateien, die nur root löschen darf | **nicht dabei** — einzeln im Terminal |
+
+#### Was nicht dabei ist
+
+- **Einträge deiner Ablage, die nur root löschen darf.** Sie stehen weiter unter **Fällig**,
+  gehören aber nicht zum gesammelten Löschen und zählen nicht in der Zahl am Knopf. Unter dem
+  Abschnitt steht dann: „N davon darf nur root löschen: Diese gehen einzeln im Terminal —
+  „Endgültig löschen…“ in der Detailspalte nennt den Befehl.“ Das weiß LaunchKeeper erst, wenn
+  die Größen gemessen sind. Der Weg ist der von [oben](#wer-was-löscht).
+- **Einträge des Systems ohne brauchbares Hilfsprogramm.** Ist das Hilfsprogramm nicht
+  eingerichtet oder nach einem Update veraltet und noch nicht neu gestartet
+  ([Kapitel 4](04-das-hilfsprogramm.md#versionen-und-updates)), versucht LaunchKeeper diese
+  Einträge gar nicht erst; die Rückfrage sagt es („Nicht dabei …“). Sind **nur** Einträge des
+  Systems fällig, öffnet sich keine Rückfrage; unter der Einleitung steht dann: „Die fälligen
+  Einträge liegen in der Quarantäne des Systems. Dafür muss das Hilfsprogramm eingerichtet und
+  aktuell sein (Einstellungen › Hilfsprogramm).“
+
+#### Das Ergebnis
+
+Unter der Einleitung steht danach, was geschehen ist:
+
+- „N Einträge endgültig gelöscht. Bis zu X frei.“ (oder „1 Eintrag endgültig gelöscht. …“) —
+  alles ging;
+- „N von M Einträgen endgültig gelöscht.“ — ein Teil blieb. Darunter steht **jeder** Eintrag, der
+  geblieben ist, mit der Begründung des Kerns. Ist eine Löschung mittendrin stehen geblieben,
+  steht dort auch der Hinweis des Kerns, wo der Rest liegt — dieser Rest steht nicht mehr in der
+  Ansicht;
+- „N waren inzwischen nicht mehr fällig oder nicht mehr da und sind geblieben.“ — ein Teil wurde
+  übersprungen; war es alles: „Nichts gelöscht — die Einträge sind inzwischen nicht mehr fällig
+  oder nicht mehr da.“;
+- „Die Anmeldung wurde abgebrochen — die Einträge des Systems sind geblieben.“ — du hast die
+  Abfrage von macOS abgebrochen.
+
+Die Kommandozeile löscht nicht gesammelt: `launchkeeper quarantine list --due` zeigt die fälligen
+Einträge, gelöscht wird dort einer nach dem anderen.
+
 ### Im Terminal
 
 ```bash
-launchkeeper quarantine list                     # was liegt dort, mit Namen
+launchkeeper quarantine list                     # was liegt dort, mit Namen, Größe und Alter
+launchkeeper quarantine list --due               # nur die fälligen Einträge (seit Kit 0.16)
 launchkeeper quarantine purge <Name>             # nur der Plan, nichts wird gelöscht
 launchkeeper quarantine purge <Name> --apply     # endgültig löschen — NICHT wiederherstellbar
 ```

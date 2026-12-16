@@ -161,6 +161,38 @@
         }
       }
     },
+    "%lld Einträge belegen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einträge belegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entries take up"
+          }
+        }
+      }
+    },
+    "%lld Einträge endgültig gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einträge endgültig gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entries deleted for good."
+          }
+        }
+      }
+    },
     "%lld Einträge · %lld offen · %lld erledigt · %lld abgelehnt oder fehlgeschlagen": {
       "localizations": {
         "de": {
@@ -241,6 +273,22 @@
         }
       }
     },
+    "%lld Tage alt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage alt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days old"
+          }
+        }
+      }
+    },
     "%lld Zeilen im Verlauf waren nicht lesbar und sind übersprungen.": {
       "localizations": {
         "de": {
@@ -253,6 +301,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld lines in the history could not be read and were skipped."
+          }
+        }
+      }
+    },
+    "%lld davon darf nur root löschen: Diese gehen einzeln im Terminal — „Endgültig löschen…“ in der Detailspalte nennt den Befehl.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld davon darf nur root löschen: Diese gehen einzeln im Terminal — „Endgültig löschen…“ in der Detailspalte nennt den Befehl."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of them can only be deleted by root: those go one by one in Terminal — “Delete for good…” in the detail column gives the command."
+          }
+        }
+      }
+    },
+    "%lld fällige Einträge endgültig löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fällige Einträge endgültig löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld due entries for good?"
           }
         }
       }
@@ -337,6 +417,22 @@
         }
       }
     },
+    "%lld von %lld Einträgen endgültig gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld Einträgen endgültig gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld entries deleted for good."
+          }
+        }
+      }
+    },
     "%lld von %lld Pfaden": {
       "localizations": {
         "de": {
@@ -413,6 +509,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld of %lld empty entries removed."
+          }
+        }
+      }
+    },
+    "%lld waren inzwischen nicht mehr fällig oder nicht mehr da und sind geblieben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld waren inzwischen nicht mehr fällig oder nicht mehr da und sind geblieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld were no longer due or no longer there in the meantime and were kept."
           }
         }
       }
@@ -529,6 +641,38 @@
         }
       }
     },
+    "1 Eintrag belegt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Eintrag belegt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 entry takes up"
+          }
+        }
+      }
+    },
+    "1 Eintrag endgültig gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Eintrag endgültig gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 entry deleted for good."
+          }
+        }
+      }
+    },
     "1 Monat": {
       "localizations": {
         "de": {
@@ -541,6 +685,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 month"
+          }
+        }
+      }
+    },
+    "1 Tag alt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag alt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 day old"
+          }
+        }
+      }
+    },
+    "1 fälligen Eintrag endgültig löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fälligen Eintrag endgültig löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete 1 due entry for good?"
           }
         }
       }
@@ -945,18 +1121,18 @@
         }
       }
     },
-    "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg.": {
+    "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Jeder Eintrag zeigt, wie viel Platz er belegt. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg. Was älter ist als die Frist aus den Einstellungen, steht unter **Fällig**; gelöscht wird auch das nur, wenn du es sagst.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg."
+            "value": "Alles, was LaunchKeeper in die Quarantäne verschoben hat, mit dem Ort, von dem es kam. Jeder Eintrag zeigt, wie viel Platz er belegt. Von hier aus wiederherstellen oder endgültig löschen — Löschen zeigt erst den Plan und hat danach keinen Rückweg. Was älter ist als die Frist aus den Einstellungen, steht unter **Fällig**; gelöscht wird auch das nur, wenn du es sagst."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything LaunchKeeper moved to the Quarantine, with the place it came from. Restore or delete for good from here — deleting shows the plan first and has no way back afterwards."
+            "value": "Everything LaunchKeeper moved into the quarantine, with the place it came from. Each entry shows how much space it takes up. Restore or delete for good from here — deleting shows the plan first and has no way back afterwards. What is older than the threshold from Settings is listed under **Due**; that, too, is deleted only when you say so."
           }
         }
       }
@@ -2049,6 +2225,22 @@
         }
       }
     },
+    "Bis zu %@ frei.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis zu %@ frei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %@ freed."
+          }
+        }
+      }
+    },
     "Braucht Administratorrechte": {
       "localizations": {
         "de": {
@@ -2253,6 +2445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "You take care of these yourself at the place named. “Check now” reads everything afresh — including the System Settings switches that ⌘R takes from the cache — and ticks off what is gone or switched off."
+          }
+        }
+      }
+    },
+    "Das gibt bis zu %@ frei.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das gibt bis zu %@ frei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This frees up to %@."
           }
         }
       }
@@ -2529,6 +2737,38 @@
         }
       }
     },
+    "Der Platz, den die Quarantäne auf der Festplatte belegt — das, was endgültiges Löschen höchstens freigibt. „mind.“ heißt: ein Teil ließ sich nicht lesen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Platz, den die Quarantäne auf der Festplatte belegt — das, was endgültiges Löschen höchstens freigibt. „mind.“ heißt: ein Teil ließ sich nicht lesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The space the quarantine takes up on disk — the most that deleting for good can free. “at least” means: part of it could not be read."
+          }
+        }
+      }
+    },
+    "Der Platz, den dieser Eintrag auf der Festplatte belegt. „mind.“ heißt: ein Teil ließ sich nicht lesen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Platz, den dieser Eintrag auf der Festplatte belegt. „mind.“ heißt: ein Teil ließ sich nicht lesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The space this entry takes up on disk. “at least” means: part of it could not be read."
+          }
+        }
+      }
+    },
     "Der Verlauf hält fest, was LaunchKeeper ausgeführt hat — in der App und im Terminal. Ältere Monate werden als Ganzes gelöscht; die Quarantäne und ihre Einträge bleiben davon unberührt.": {
       "localizations": {
         "de": {
@@ -2573,6 +2813,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Details"
+          }
+        }
+      }
+    },
+    "Die Anmeldung wurde abgebrochen — die Einträge des Systems sind geblieben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung wurde abgebrochen — die Einträge des Systems sind geblieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The authentication was cancelled — the system’s entries were kept."
           }
         }
       }
@@ -2669,6 +2925,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The file is kept unchanged next to it as %@."
+          }
+        }
+      }
+    },
+    "Die Dateien sind danach weg — ohne Rückweg.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Dateien sind danach weg — ohne Rückweg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The files are gone afterwards — there is no way back."
           }
         }
       }
@@ -2877,6 +3149,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The first line is needed once from Homebrew 7 on, which otherwise does not trust third-party taps."
+          }
+        }
+      }
+    },
+    "Die fälligen Einträge liegen in der Quarantäne des Systems. Dafür muss das Hilfsprogramm eingerichtet und aktuell sein (Einstellungen › Hilfsprogramm).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die fälligen Einträge liegen in der Quarantäne des Systems. Dafür muss das Hilfsprogramm eingerichtet und aktuell sein (Einstellungen › Hilfsprogramm)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The due entries are in the system’s quarantine. For those the helper must be set up and up to date (Settings › Helper)."
           }
         }
       }
@@ -3165,6 +3453,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Part of it reached the quarantine, the rest stayed in place — usually because macOS refused the move (another app’s data without Full Disk Access). Restoring brings back what is here."
+          }
+        }
+      }
+    },
+    "Ein Vorschlag, mehr nicht: LaunchKeeper löscht nichts von selbst. „Fällige löschen…“ entfernt diese Einträge nach Rückfrage endgültig. Die Frist steht in den Einstellungen unter „Quarantäne“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Vorschlag, mehr nicht: LaunchKeeper löscht nichts von selbst. „Fällige löschen…“ entfernt diese Einträge nach Rückfrage endgültig. Die Frist steht in den Einstellungen unter „Quarantäne“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A suggestion, nothing more: LaunchKeeper deletes nothing on its own. “Delete Due Entries…” removes these entries for good after asking. The threshold is in Settings under “Quarantine”."
           }
         }
       }
@@ -4113,6 +4417,70 @@
         }
       }
     },
+    "Fällig — älter als %lld Tage (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fällig — älter als %lld Tage (%@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due — older than %lld days (%@)"
+          }
+        }
+      }
+    },
+    "Fällige löschen — fragt erst nach und löscht dann die Einträge endgültig, die älter sind als die eingestellte Frist. Ohne Rückweg.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fällige löschen — fragt erst nach und löscht dann die Einträge endgültig, die älter sind als die eingestellte Frist. Ohne Rückweg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete due entries — asks first, then deletes for good the entries that are older than the threshold you set. There is no way back."
+          }
+        }
+      }
+    },
+    "Fällige löschen… (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fällige löschen… (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Due Entries… (%lld)"
+          }
+        }
+      }
+    },
+    "Für die Quarantäne des Systems (%lld) fragt macOS einmal nach Touch ID oder Passwort.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die Quarantäne des Systems (%lld) fragt macOS einmal nach Touch ID oder Passwort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For the system’s quarantine (%lld), macOS asks once for Touch ID or your password."
+          }
+        }
+      }
+    },
     "Für die Stapelverarbeitung markieren": {
       "localizations": {
         "de": {
@@ -4349,6 +4717,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changed: %@"
+          }
+        }
+      }
+    },
+    "Größe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
           }
         }
       }
@@ -4685,6 +5069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restart helper"
+          }
+        }
+      }
+    },
+    "Hilfsprogramm nicht verfügbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfsprogramm nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "helper not available"
           }
         }
       }
@@ -5793,6 +6193,22 @@
         }
       }
     },
+    "LaunchKeeper möchte %lld Einträge der Quarantäne endgültig löschen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper möchte %lld Einträge der Quarantäne endgültig löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper wants to delete %lld quarantine entries for good."
+          }
+        }
+      }
+    },
     "LaunchKeeper möchte einen Autostart-Eintrag ändern.": {
       "localizations": {
         "de": {
@@ -5805,6 +6221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LaunchKeeper wants to change one startup item."
+          }
+        }
+      }
+    },
+    "LaunchKeeper möchte einen Eintrag der Quarantäne endgültig löschen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper möchte einen Eintrag der Quarantäne endgültig löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper wants to delete a quarantine entry for good."
           }
         }
       }
@@ -6273,18 +6705,18 @@
         }
       }
     },
-    "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…**, einzeln je Eintrag.": {
+    "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…** je Eintrag oder mit **Fällige löschen…** für alles, was älter ist als die Frist — beides erst nach Rückfrage.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…**, einzeln je Eintrag."
+            "value": "Meist wandern die Dateien in die **Quarantäne** und lassen sich dort wiederherstellen. Nur verwaiste Autostart-Einträge, deren Programm fehlt, werden gelöscht — erst nachdem LaunchKeeper den ganzen Ordner gesichert hat; der Plan nennt unter **Rückweg** den Befehl zum Zurückholen. Aus der Quarantäne endgültig gelöscht wird nur auf ausdrücklichen Wunsch: in der Ansicht **Quarantäne** mit **Endgültig löschen…** je Eintrag oder mit **Fällige löschen…** für alles, was älter ist als die Frist — beides erst nach Rückfrage."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usually the files move to the **Quarantine** and can be restored from there. Only orphaned autostart entries whose program is missing are deleted — after LaunchKeeper has backed up the whole folder; the plan names the command to bring them back under **Way back**. Deleting from the Quarantine for good happens only when you explicitly ask: in the **Quarantine** view with **Delete for good…**, one entry at a time."
+            "value": "Usually the files move to the **Quarantine** and can be restored from there. Only orphaned autostart entries whose program is missing are deleted — after LaunchKeeper has backed up the whole folder; the plan names the command to bring them back under **Way back**. Deleting from the Quarantine for good happens only when you explicitly ask: in the **Quarantine** view with **Delete for good…** per entry, or with **Delete Due Entries…** for everything older than the threshold — both only after asking."
           }
         }
       }
@@ -6753,6 +7185,38 @@
         }
       }
     },
+    "Nicht dabei (%lld): Einträge in der Quarantäne des Systems — das Hilfsprogramm ist nicht eingerichtet oder nicht aktuell.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht dabei (%lld): Einträge in der Quarantäne des Systems — das Hilfsprogramm ist nicht eingerichtet oder nicht aktuell."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not included (%lld): entries in the system’s quarantine — the helper is not set up or not up to date."
+          }
+        }
+      }
+    },
+    "Nicht dabei (%lld): Einträge, die nur root löschen darf — die gehen einzeln im Terminal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht dabei (%lld): Einträge, die nur root löschen darf — die gehen einzeln im Terminal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not included (%lld): entries only root may delete — those go one by one in Terminal."
+          }
+        }
+      }
+    },
     "Nicht lesbare Einträge in der gespeicherten Warteschlange: %lld (vermutlich von einer neueren Version).": {
       "localizations": {
         "de": {
@@ -6845,6 +7309,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing gets lost"
+          }
+        }
+      }
+    },
+    "Nichts gelöscht — die Einträge sind inzwischen nicht mehr fällig oder nicht mehr da.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts gelöscht — die Einträge sind inzwischen nicht mehr fällig oder nicht mehr da."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing deleted — the entries are no longer due or no longer there."
           }
         }
       }
@@ -7681,18 +8161,18 @@
         }
       }
     },
-    "Quarantäne neu laden — liest die Einträge der Quarantäne erneut, z. B. nach Änderungen im Terminal.": {
+    "Quarantäne neu laden — liest die Einträge der Quarantäne erneut und misst ihre Größe, z. B. nach Änderungen im Terminal.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quarantäne neu laden — liest die Einträge der Quarantäne erneut, z. B. nach Änderungen im Terminal."
+            "value": "Quarantäne neu laden — liest die Einträge der Quarantäne erneut und misst ihre Größe, z. B. nach Änderungen im Terminal."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reload quarantine — reads the quarantine entries again, e.g. after changes made in Terminal."
+            "value": "Reload quarantine — reads the quarantine entries again and measures their size, e.g. after changes in Terminal."
           }
         }
       }
@@ -9809,6 +10289,22 @@
         }
       }
     },
+    "Zum Löschen vorschlagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Löschen vorschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest for deletion"
+          }
+        }
+      }
+    },
     "Zur Warteschlange hinzufügen": {
       "localizations": {
         "de": {
@@ -10849,6 +11345,22 @@
         }
       }
     },
+    "mind. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mind. %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at least %@"
+          }
+        }
+      }
+    },
     "mindestens eine Komponente hat keine Quelle mehr": {
       "localizations": {
         "de": {
@@ -10861,6 +11373,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "at least one component has lost its source"
+          }
+        }
+      }
+    },
+    "nach %lld Tagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach %lld Tagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after %lld days"
           }
         }
       }
@@ -11085,6 +11613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "nothing left to do"
+          }
+        }
+      }
+    },
+    "nie": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "never"
           }
         }
       }
@@ -11345,6 +11889,22 @@
         }
       }
     },
+    "von heute": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von heute"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from today"
+          }
+        }
+      }
+    },
     "von macOS abgelehnt: %@": {
       "localizations": {
         "de": {
@@ -11441,6 +12001,22 @@
         }
       }
     },
+    "zu viele Einträge für einen Lauf — bitte noch einmal ausführen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zu viele Einträge für einen Lauf — bitte noch einmal ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many entries for one run — please run it again"
+          }
+        }
+      }
+    },
     "· %@": {
       "localizations": {
         "de": {
@@ -11453,6 +12029,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "· %@"
+          }
+        }
+      }
+    },
+    "Älter als %lld Tage — zum Löschen vorgeschlagen. Von selbst wird nichts gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älter als %lld Tage — zum Löschen vorgeschlagen. Von selbst wird nichts gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older than %lld days — suggested for deletion. Nothing is deleted on its own."
+          }
+        }
+      }
+    },
+    "Ältere Einträge stehen in der Quarantäne unter „Fällig“ und lassen sich dort gesammelt löschen — nach Rückfrage. LaunchKeeper löscht nichts von selbst; „nie“ schaltet den Vorschlag ab.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Einträge stehen in der Quarantäne unter „Fällig“ und lassen sich dort gesammelt löschen — nach Rückfrage. LaunchKeeper löscht nichts von selbst; „nie“ schaltet den Vorschlag ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older entries are listed in the quarantine under “Due” and can be deleted there in one go — after asking. LaunchKeeper deletes nothing on its own; “never” turns the suggestion off."
           }
         }
       }

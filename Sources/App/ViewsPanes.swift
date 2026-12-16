@@ -266,8 +266,33 @@ struct QuarantinePane: View {
     @Binding var selection: String?
     @State private var confirmRemoveEmpty = false
     @State private var removingEmpty = false
-    /// What the last "remove empty entries" did, for one line under the intro.
+    /// What the last "remove empty entries" or "delete due entries" did, for one line under the intro.
     @State private var removalNote: String?
+    /// What "Fällige löschen…" showed when it was clicked — the dialog asks
+    /// about exactly this, and nothing beyond it is deleted afterwards.
+    @State private var sweepPlan: SweepPlan?
+    @State private var sweeping = false
+    @Environment(HelperStatus.self) private var helper
+
+    /// The due entries as they stood when the dialog opened. The list, the
+    /// threshold and the clock can all move while it is open (Settings, the
+    /// Terminal, midnight): the confirmation covers this set and no other
+    /// (review 2026-12-15, B1).
+    struct SweepPlan: Identifiable {
+        let id = UUID()
+        /// What will be deleted, with the store of each entry.
+        let targets: [QuarantineSweep.Target]
+        /// Their size together, in words; `nil` while not measured.
+        let size: String?
+        /// Whether the helper can take the system's entries right now.
+        let helperUsable: Bool
+        /// Due entries of the system's quarantine that stay without a usable helper.
+        let leftForHelper: Int
+        /// Due entries only the Terminal can delete.
+        let leftForTerminal: Int
+
+        var systemCount: Int { targets.filter(\.system).count }
+    }
 
     var body: some View {
         Group {
@@ -279,7 +304,29 @@ struct QuarantinePane: View {
                 List(selection: $selection) {
                     Section {
                         PaneIntro(text: "Was LaunchKeeper weggenommen hat, mit dem Ort, von dem es kam. Wähle einen Eintrag: rechts stehen die Pfade, das Wiederherstellen und das endgültige Löschen.")
-                        if let removalNote { Text(removalNote).font(.callout).foregroundStyle(.secondary) }
+                        LabeledContent(model.entries.count == 1 ? String(localized: "1 Eintrag belegt")
+                                                                : String(localized: "\(model.entries.count) Einträge belegen"),
+                                       value: QuarantineText.size(model.totalSize(of: model.entries)))
+                            .help("Der Platz, den die Quarantäne auf der Festplatte belegt — das, was endgültiges Löschen höchstens freigibt. „mind.“ heißt: ein Teil ließ sich nicht lesen.")
+                        if let removalNote {
+                            Text(removalNote).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                        }
+                    }
+                    if !groups.due.isEmpty {
+                        Section {
+                            ForEach(groups.due, id: \.name) { row($0) }
+                        } header: {
+                            Text("Fällig — älter als \(model.suggestAfterDays) Tage (\(QuarantineText.size(model.totalSize(of: groups.due))))")
+                        } footer: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Ein Vorschlag, mehr nicht: LaunchKeeper löscht nichts von selbst. „Fällige löschen…“ entfernt diese Einträge nach Rückfrage endgültig. Die Frist steht in den Einstellungen unter „Quarantäne“.")
+                                let terminal = groups.due.filter { model.needsTerminal.contains($0.name) && !model.isSystemEntry($0) }.count
+                                if terminal > 0 {
+                                    Text("\(terminal) davon darf nur root löschen: Diese gehen einzeln im Terminal — „Endgültig löschen…“ in der Detailspalte nennt den Befehl.")
+                                }
+                            }
+                            .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     section("In der Quarantäne", groups.held)
                     section("Unvollständig — nur ein Teil kam an", groups.partial)
@@ -298,16 +345,31 @@ struct QuarantinePane: View {
             }
         }
         .toolbar {
+            let due = model.sweepableEntries
+            if !due.isEmpty {
+                Button { sweepPlan = makeSweepPlan() } label: {
+                    Label("Fällige löschen… (\(due.count))", systemImage: "clock.badge.xmark")
+                }
+                .disabled(sweeping || removingEmpty || queue.phase != .idle)
+                .help("Fällige löschen — fragt erst nach und löscht dann die Einträge endgültig, die älter sind als die eingestellte Frist. Ohne Rückweg.")
+            }
             let empty = model.emptyOwnEntries
             if !empty.isEmpty {
                 Button { confirmRemoveEmpty = true } label: {
                     Label("Leere Einträge entfernen (\(empty.count))", systemImage: "trash")
                 }
-                .disabled(removingEmpty || queue.phase != .idle)
+                .disabled(removingEmpty || sweeping || queue.phase != .idle)
                 .help("Leere Einträge entfernen — löscht die Einträge deiner Quarantäne, in denen keine Datei liegt (gescheiterte Versuche). Einträge mit Dateien bleiben.")
             }
-            Button { model.reload() } label: { Label("Neu laden", systemImage: "arrow.clockwise") }
-                .help("Quarantäne neu laden — liest die Einträge der Quarantäne erneut, z. B. nach Änderungen im Terminal.")
+            Button { model.reload(); Task { await model.measure() } } label: { Label("Neu laden", systemImage: "arrow.clockwise") }
+                .help("Quarantäne neu laden — liest die Einträge der Quarantäne erneut und misst ihre Größe, z. B. nach Änderungen im Terminal.")
+        }
+        .confirmationDialog(sweepPlan.map(Self.sweepTitle) ?? "",
+                            isPresented: Binding(get: { sweepPlan != nil }, set: { if !$0 { sweepPlan = nil } }),
+                            presenting: sweepPlan) { plan in
+            Button("Endgültig löschen", role: .destructive) { Task { await sweepDue(plan) } }
+        } message: { plan in
+            Text(Self.sweepQuestion(plan))
         }
         .confirmationDialog("\(model.emptyOwnEntries.count) leere Einträge entfernen?", isPresented: $confirmRemoveEmpty) {
             Button("Leere Einträge entfernen", role: .destructive) { Task { await removeEmpty() } }
@@ -315,14 +377,115 @@ struct QuarantinePane: View {
             Text("In diesen Einträgen liegt keine Datei — bei den Versuchen wurde nichts verschoben. Es geht nichts verloren, was sich wiederherstellen ließe.")
         }
         .onAppear { model.reload() }
+        // Sizes are measured off the main actor, again whenever the list changes.
+        // (name and status: a restore empties an entry without renaming it).
+        .task(id: model.entries.map { $0.name + "|" + $0.status }) { await model.measure() }
+        .onChange(of: queue.phase) { _, phase in if phase == .idle { Task { await model.measure() } } }
     }
 
-    /// The entries by what they hold, newest first within each group.
-    private var grouped: (held: [QuarantineManifest], partial: [QuarantineManifest],
+    /// Fixes what the dialog is about: the entries the app can delete now.
+    private func makeSweepPlan() -> SweepPlan? {
+        helper.refresh()
+        let helperUsable = helper.isReady && !helper.isOutdated
+        let due = model.dueEntries
+        let sweepable = model.sweepableEntries
+        // Without a usable helper the system's entries are not even tried —
+        // no Touch ID is announced that cannot come.
+        let chosen = sweepable.filter { helperUsable || !model.isSystemEntry($0) }
+        guard !chosen.isEmpty else {
+            removalNote = String(localized: "Die fälligen Einträge liegen in der Quarantäne des Systems. Dafür muss das Hilfsprogramm eingerichtet und aktuell sein (Einstellungen › Hilfsprogramm).")
+            return nil
+        }
+        return SweepPlan(targets: chosen.map { .init(name: $0.name, system: model.isSystemEntry($0)) },
+                         size: model.totalSize(of: chosen).map { QuarantineText.size($0) },
+                         helperUsable: helperUsable,
+                         leftForHelper: sweepable.count - chosen.count,
+                         leftForTerminal: due.count - sweepable.count)
+    }
+
+    /// "3 fällige Einträge endgültig löschen?"
+    static func sweepTitle(_ plan: SweepPlan) -> String {
+        plan.targets.count == 1 ? String(localized: "1 fälligen Eintrag endgültig löschen?")
+                                : String(localized: "\(plan.targets.count) fällige Einträge endgültig löschen?")
+    }
+
+    /// What the confirmation says: how much goes at most, that it is final,
+    /// what macOS will ask for — and what stays and why.
+    static func sweepQuestion(_ plan: SweepPlan) -> String {
+        var parts: [String] = []
+        if let size = plan.size {
+            parts.append(String(localized: "Das gibt bis zu \(size) frei."))
+        }
+        parts.append(String(localized: "Die Dateien sind danach weg — ohne Rückweg."))
+        if plan.systemCount > 0 {
+            parts.append(String(localized: "Für die Quarantäne des Systems (\(plan.systemCount)) fragt macOS einmal nach Touch ID oder Passwort."))
+        }
+        if plan.leftForHelper > 0 {
+            parts.append(String(localized: "Nicht dabei (\(plan.leftForHelper)): Einträge in der Quarantäne des Systems — das Hilfsprogramm ist nicht eingerichtet oder nicht aktuell."))
+        }
+        if plan.leftForTerminal > 0 {
+            parts.append(String(localized: "Nicht dabei (\(plan.leftForTerminal)): Einträge, die nur root löschen darf — die gehen einzeln im Terminal."))
+        }
+        return parts.joined(separator: " ")
+    }
+
+    /// Deletes the confirmed entries for good — each through the engine's
+    /// purge (kit), the system's entries as one helper batch with one Touch ID.
+    ///
+    /// Only what the dialog showed AND is still due now is deleted: the set
+    /// can shrink between the click and the confirmation (an entry restored
+    /// or deleted meanwhile, a longer threshold), never grow.
+    private func sweepDue(_ plan: SweepPlan) async {
+        sweeping = true
+        defer { sweeping = false }
+        model.reload()
+        let stillDue = Dictionary(model.sweepableEntries.map { ($0.name, model.isSystemEntry($0)) },
+                                  uniquingKeysWith: { first, _ in first })
+        let targets = plan.targets.filter { stillDue[$0.name] == $0.system }
+        guard !targets.isEmpty else {
+            removalNote = String(localized: "Nichts gelöscht — die Einträge sind inzwischen nicht mehr fällig oder nicht mehr da.")
+            return
+        }
+        let sizes = Dictionary(uniqueKeysWithValues: targets.map { ($0.name, model.sizes[$0.name]) })
+        let sweep = QuarantineSweep(local: Performer.make(store: store),
+                                    privileged: plan.helperUsable ? Performer.purgeBatch() : nil)
+        let result = await Task.detached(priority: .userInitiated) { sweep.run(targets) }.value
+        model.reload()
+        if let selected = selection, !model.entries.contains(where: { $0.name == selected }) { selection = nil }
+        var freed: EntrySize? = .zero
+        for name in result.deleted { freed = freed.flatMap { sum in sizes[name].flatMap { $0 }.map { sum + $0 } } }
+        var lines: [String] = []
+        if result.deleted.count == targets.count {
+            let done = targets.count == 1 ? String(localized: "1 Eintrag endgültig gelöscht.")
+                                          : String(localized: "\(targets.count) Einträge endgültig gelöscht.")
+            lines.append(freed.map { done + " " + String(localized: "Bis zu \(QuarantineText.size($0)) frei.") } ?? done)
+        } else {
+            lines.append(String(localized: "\(result.deleted.count) von \(targets.count) Einträgen endgültig gelöscht."))
+        }
+        if targets.count < plan.targets.count {
+            lines.append(String(localized: "\(plan.targets.count - targets.count) waren inzwischen nicht mehr fällig oder nicht mehr da und sind geblieben."))
+        }
+        if result.authorizationDenied {
+            lines.append(String(localized: "Die Anmeldung wurde abgebrochen — die Einträge des Systems sind geblieben."))
+        }
+        // Every entry that stayed, with the engine's reason — and where a
+        // deletion stopped halfway, where the rest lies (it is no longer listed).
+        for problem in result.problems {
+            lines.append(String(localized: "\(QuarantineDetail.shortName(problem.name)): \(problem.reason)"))
+            lines += problem.notes
+        }
+        removalNote = lines.joined(separator: "\n")
+        await model.measure()
+    }
+
+    /// The entries by what they hold, newest first within each group; what
+    /// is due stands in its own group and in no other.
+    private var grouped: (due: [QuarantineManifest], held: [QuarantineManifest], partial: [QuarantineManifest],
                           empty: [QuarantineManifest], restored: [QuarantineManifest]) {
-        var result: (held: [QuarantineManifest], partial: [QuarantineManifest],
-                     empty: [QuarantineManifest], restored: [QuarantineManifest]) = ([], [], [], [])
+        var result: (due: [QuarantineManifest], held: [QuarantineManifest], partial: [QuarantineManifest],
+                     empty: [QuarantineManifest], restored: [QuarantineManifest]) = ([], [], [], [], [])
         for entry in model.entries {
+            if model.isDue(entry) { result.due.append(entry); continue }
             switch model.holding(of: entry) {
             case .complete: result.held.append(entry)
             case .partial: result.partial.append(entry)
@@ -341,7 +504,7 @@ struct QuarantinePane: View {
     }
 
     private func row(_ entry: QuarantineManifest) -> some View {
-        QuarantineRow(entry: entry, holding: model.holding(of: entry),
+        QuarantineRow(entry: entry, holding: model.holding(of: entry), size: model.size(of: entry),
                       markable: model.holding(of: entry) != .restored && model.holding(of: entry) != .empty
                           && !QuarantineDetail.terminalOnly(entry, system: model.isSystemEntry(entry)),
                       marks: marks, queue: queue)
@@ -388,6 +551,8 @@ struct QuarantinePane: View {
 struct QuarantineRow: View {
     let entry: QuarantineManifest
     let holding: QuarantineModel.Holding
+    /// What the entry takes up; `nil` while it is being measured.
+    let size: EntrySize?
     let markable: Bool
     let marks: Marks
     let queue: QueueModel
@@ -404,6 +569,10 @@ struct QuarantineRow: View {
             Spacer()
             Text(QuarantineDetail.holdingLabel(holding)).font(.caption)
                 .foregroundStyle(holding == .complete ? .green : holding == .empty || holding == .restored ? .secondary : .orange)
+            if holding != .empty && holding != .restored {
+                Text(QuarantineText.size(size)).font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                    .frame(minWidth: 64, alignment: .trailing)
+            }
             Text(String(entry.createdAt.prefix(10))).font(.caption).foregroundStyle(.secondary)
         }
     }
@@ -509,10 +678,17 @@ struct QuarantineDetail: View {
                 Text(Self.title(of: entry)).font(.title3).bold()
                 LabeledContent("Art", value: Self.kindLabel(entry.kind))
                 LabeledContent("Zustand", value: Self.holdingLabel(holding))
-                LabeledContent("Angelegt", value: String(entry.createdAt.prefix(16)).replacingOccurrences(of: "T", with: " "))
+                LabeledContent("Angelegt", value: String(entry.createdAt.prefix(16)).replacingOccurrences(of: "T", with: " ")
+                               + (model.age(of: entry).map { " · " + QuarantineText.age($0) } ?? ""))
+                LabeledContent("Größe", value: QuarantineText.size(model.size(of: entry)))
+                    .help("Der Platz, den dieser Eintrag auf der Festplatte belegt. „mind.“ heißt: ein Teil ließ sich nicht lesen.")
                 LabeledContent("Ablage", value: system ? String(localized: "Quarantäne des Systems (Hilfsprogramm)")
                                                        : String(localized: "deine Quarantäne"))
                 Text(Self.holdingExplanation(holding)).font(.callout).foregroundStyle(.secondary)
+                if model.isDue(entry) {
+                    Label("Älter als \(model.suggestAfterDays) Tage — zum Löschen vorgeschlagen. Von selbst wird nichts gelöscht.",
+                          systemImage: "clock").font(.callout).foregroundStyle(.orange)
+                }
             }
             Section("Pfade") {
                 ForEach(entry.moves, id: \.original) { move in
@@ -563,7 +739,10 @@ struct QuarantineDetail: View {
             ActionSheet(request: target.request, performer: Performer.make(store: store)) {
                 // After the sheet is gone: a purged entry takes this detail
                 // (and its sheet) out of the hierarchy (review 2026-11-01).
-                DispatchQueue.main.async { model.reload() }
+                DispatchQueue.main.async {
+                    model.reload()
+                    Task { await model.measure() }
+                }
                 Task { await store.refresh(reuseBTM: true, reason: .action) }
             }
             .environment(helper)
@@ -582,6 +761,12 @@ struct QuarantineDetail: View {
     /// What the entry was about: the package, the app's bundle id, or the entry.
     static func title(of entry: QuarantineManifest) -> String {
         QuarantineModel.title(of: entry)
+    }
+
+    /// An entry's name without its timestamp — short enough for one line of a note.
+    static func shortName(_ name: String) -> String {
+        guard let marker = name.range(of: "Z-") else { return name }
+        return String(name[marker.upperBound...])
     }
 
     /// The kind of cleanup that made the entry, in words.
@@ -617,6 +802,33 @@ struct QuarantineDetail: View {
         case .restored:
             return String(localized: "Die Dateien sind zurück an ihrem Ort. Der Eintrag ist nur noch das Protokoll davon.")
         }
+    }
+}
+
+/// Settings › Quarantäne: after how many days an entry is suggested for
+/// deletion. The setting is the kit's, shared with the Terminal
+/// (`launchkeeper quarantine list --suggest-after-days`).
+struct QuarantineSettingsSection: View {
+    @Environment(QuarantineModel.self) private var model
+    @State private var failure: String?
+
+    /// The choices offered; a value set in the Terminal is added when it is another one.
+    private var choices: [Int] {
+        let standard = [30, 60, 90, 180, 365, 0]
+        return standard.contains(model.suggestAfterDays) ? standard : [model.suggestAfterDays] + standard
+    }
+
+    var body: some View {
+        Section("Quarantäne") {
+            Picker("Zum Löschen vorschlagen", selection: Binding(get: { model.suggestAfterDays },
+                                                                set: { failure = model.setSuggestAfterDays($0) })) {
+                ForEach(choices, id: \.self) { Text(QuarantineText.threshold($0)).tag($0) }
+            }
+            Text("Ältere Einträge stehen in der Quarantäne unter „Fällig“ und lassen sich dort gesammelt löschen — nach Rückfrage. LaunchKeeper löscht nichts von selbst; „nie“ schaltet den Vorschlag ab.")
+                .font(.callout).foregroundStyle(.secondary)
+            if let failure { Text(failure).font(.callout).foregroundStyle(.red) }
+        }
+        .onAppear { model.reload() }
     }
 }
 

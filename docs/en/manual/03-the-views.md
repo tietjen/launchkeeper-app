@@ -152,20 +152,31 @@ individual path is listed with **Show … in Finder**.
 Everything LaunchKeeper takes away lands here — **moved, not deleted**. Since 1.2.1 the view is
 a list with selection like the others: each row is a quarantine **entry** with a checkbox (only
 for entries that can be restored in the app), the title — package, the app's bundle ID or entry
-—, the kind below it (“App leftovers”, “Package uninstalled”, “Entry removed”), and the state and
-date on the right.
+—, the kind below it (“App leftovers”, “Package uninstalled”, “Entry removed”), and the state,
+the size (since 1.5) and the date on the right.
+
+The **size** (since 1.5) is the space the entry takes up on disk, such as “4 MB” — the most that
+**Delete for good** can free. While it is being measured the row shows “…”; empty and restored
+entries show no size. “at least 3 MB” means: part of the entry could not be read. That happens
+only in the system quarantine, and only as long as the helper does not step in. The introduction
+above the list gives the total: “N entries take up” and the space.
 
 The sections follow what an entry holds **right now** — LaunchKeeper checks on disk, not the
 manifest's state:
 
+- **Due — older than N days (size)** (since 1.5) — entries that are older than the threshold you
+  set and still hold files; they are listed only here. A suggestion, nothing more: LaunchKeeper
+  deletes nothing on its own.
 - **In the quarantine** — all paths are there.
 - **Incomplete — only part arrived** — “N of M paths”; the rest stayed in place.
 - **Empty — nothing moved** — attempts where macOS refused the very first step.
 - **Restored** — the files are back.
 
 Clicking a row shows the detail column on the right: the title, **Kind**, **State**,
-**Created**, **Store** (“your quarantine” or “System quarantine (helper)”), a sentence on what the
-state means, under **Paths** every original path with an icon showing whether it is in the
+**Created** (since 1.5 with the age, such as “· 104 days old”), **Size** (since 1.5),
+**Store** (“your quarantine” or “System quarantine (helper)”), a sentence on what the
+state means, for due entries in orange “Older than N days — suggested for deletion. Nothing is
+deleted on its own.”, under **Paths** every original path with an icon showing whether it is in the
 quarantine, where applicable “Package receipt forgotten — a copy is in the quarantine”, under
 **Reasons** the evidence (for app leftovers, for example, why the app counts as deleted), and the
 buttons:
@@ -179,11 +190,15 @@ buttons:
 
 In the toolbar:
 
+- **Delete Due Entries… (N)** (since 1.5) — only when something is due. After asking, and
+  saying how much space that frees at most, it deletes the due entries for good — with no way back.
+  More on this below.
 - **Remove empty entries (N)** (since 1.2.1) — only when **your** quarantine has empty entries.
   After asking, it deletes the entries that hold no file, as you and without Touch ID; afterwards
   it says “N empty entries removed.” Empty entries of the system quarantine stay — you delete
   those one at a time.
-- **Reload** — reads the quarantine again, for example after you changed something in Terminal.
+- **Reload** — reads the quarantine again and measures the sizes anew, for example after you
+  changed something in Terminal.
 
 More in [chapter 8](08-quarantine-and-undo.md#the-quarantine-view).
 
@@ -208,7 +223,8 @@ for Touch ID.
 ### Deleting for good
 
 **Delete for good…** is the only real deletion in the app — one entry at a time, never through
-checkboxes or the queue. The sheet shows the plan first: one step that deletes the entry's
+checkboxes or the queue; only due entries can, since 1.5, be deleted in one go after a
+confirmation (see below). The sheet shows the plan first: one step that deletes the entry's
 folder, and how many paths go with it. Above the buttons it says in red “Cannot be restored: the
 files of this entry are deleted, not moved to the Trash. There is no way back afterwards.” It
 runs only with a click on **Delete for good**; Return does not trigger it.
@@ -224,6 +240,34 @@ launchkeeper quarantine purge <name> --apply  # really deletes
 
 Which entry goes where is in [chapter 8](08-quarantine-and-undo.md#deleting-for-good), about the
 command line in [chapter 10](10-command-line.md).
+
+### Due entries
+
+Since 1.5 LaunchKeeper suggests old entries for deletion. An entry is **due** when it is older
+than the threshold you set and still holds files. Due entries are at the very top in the section
+**Due — older than N days (size)** and in no other.
+
+> **A suggestion, nothing more.** LaunchKeeper deletes nothing on its own — no matter how old an
+> entry is.
+
+**Delete Due Entries… (N)** in the toolbar asks first: “Delete N due entries for good?”, with
+“This frees up to X.” and “The files are gone afterwards — there is no way back.” Only a click
+on **Delete for good** runs it. The confirmation covers exactly the entries that were due when
+you clicked the button; what is no longer due or no longer there when you confirm is skipped.
+Your own entries the app deletes itself, without Touch ID; for the entries of the system
+quarantine macOS asks **once** for Touch ID or your password — for all of them together.
+Afterwards a line below the introduction says what happened, such as “N entries deleted for
+good. Up to X freed.”
+
+Not included are entries of your quarantine that only root may delete — they stay listed under
+**Due**, but do not count on the button and go one by one in Terminal — and system entries as
+long as the helper is not set up or not up to date. The confirmation names both
+(“Not included (N): …”).
+
+You set the threshold under Settings › **Quarantine** › **Suggest for deletion**: after 30, 60,
+90 (default), 180 or 365 days, or **never**. “never” turns the suggestion off. The setting also
+applies to the command line. Details in
+[chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go).
 
 ## Watch
 

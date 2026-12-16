@@ -55,7 +55,7 @@ Schlägt etwas fehl, steht die Meldung von macOS rot darunter.
 
 ## Versionen und Updates
 
-Das Hilfsprogramm hat eine eigene Versionsnummer (derzeit **0.2.0**), die in die App
+Das Hilfsprogramm hat eine eigene Versionsnummer (derzeit **0.3.0**), die in die App
 eingebaut ist. LaunchKeeper vergleicht sie mit dem laufenden Hilfsprogramm und schickt einem
 Hilfsprogramm **anderer Version nie etwas** — ein altes könnte die Anmeldung anders prüfen und nach
 deiner Touch-ID-Bestätigung scheitern.
@@ -93,6 +93,8 @@ Das Hilfsprogramm nimmt **keine Befehle** entgegen. Es versteht nur „was mit w
 | deaktivieren, aktivieren, entfernen, in die Quarantäne verschieben | ein Eintrag des Inventars |
 | wiederherstellen, endgültig löschen (seit 1.2) | ein Eintrag seiner eigenen Quarantäne |
 | deinstallieren | ein Paket, über seine genaue Paket-ID |
+| die Hintergrundaufgaben lesen (seit 0.2.0) | keines — nur lesend, ohne Touch ID |
+| die Größe seiner Quarantäne-Einträge melden (seit 0.3.0, App 1.5) | keines — nur lesend, ohne Touch ID; es misst nur seine eigene Quarantäne |
 
 Endgültig löschen (`purge`) schickt die App nur für Einträge, die das Hilfsprogramm selbst
 verwahrt; vor dem Löschen prüft es, dass der Eintrag root gehört und für niemand sonst schreibbar war. Einträge
@@ -155,6 +157,25 @@ Antwortet das Hilfsprogramm einmal nicht, nimmt LaunchKeeper die Liste vom letzt
 dich mit einer Abfrage zu überraschen — sofern es in dieser Sitzung schon eine gibt; sonst fragt
 macOS.
 
+## Die Größe der Quarantäne messen, ohne Touch ID
+
+Seit Version 0.3.0 (App 1.5) meldet das Hilfsprogramm, was jeder Eintrag **seiner eigenen**
+Quarantäne auf der Festplatte belegt. Die App braucht das, weil eine Datei in der Quarantäne
+Besitzer und Rechte behält: Was nur root lesen darf, kann die App nicht zählen, und sie könnte
+nur „mind. 3 MB“ zeigen ([Kapitel 8](08-quarantaene-und-rueckwege.md#die-größe)).
+
+Auch das ist reines Lesen, deshalb fragt niemand nach Touch ID:
+
+- Es ändert nichts.
+- Es verlassen nur **Zahlen** das Hilfsprogramm: je Eintrag der Name des Eintrags, die Bytes, die
+  Zahl der Dateien und ob die Messung vollständig ist — keine Pfade, keine Dateinamen.
+- Die App kann keinen Pfad nennen. Das Hilfsprogramm misst nur seinen eigenen Quarantäne-Ordner
+  und folgt keinem Verweis.
+
+Für eine Messung nimmt sich das Hilfsprogramm höchstens 30 Sekunden; was es in dieser Zeit nicht
+erreicht, bleibt bei „mind.“. Ist das Hilfsprogramm nicht eingerichtet oder veraltet, bleibt es in
+der Ansicht **Quarantäne** bei der Untergrenze.
+
 ## Was trotzdem nach Touch ID fragt
 
 Das Hilfsprogramm spart nur die Abfragen beim **Lesen**. Für **Änderungen** fragt es immer:
@@ -166,6 +187,10 @@ Das Hilfsprogramm spart nur die Abfragen beim **Lesen**. Für **Änderungen** fr
   Dialog nennt, wie viele es sind: „LaunchKeeper möchte 7 Autostart-Einträge ändern.“ — bei einem
   einzigen „LaunchKeeper möchte einen Autostart-Eintrag ändern.“
   ([Kapitel 6](06-die-warteschlange.md)).
+- **Fällige löschen…** in der Ansicht **Quarantäne** (seit 1.5) fragt einmal für alle fälligen
+  Einträge der Quarantäne des Systems: „LaunchKeeper möchte N Einträge der Quarantäne endgültig
+  löschen.“ Ist das Hilfsprogramm nicht eingerichtet oder nicht aktuell, werden diese Einträge
+  gar nicht erst versucht ([Kapitel 8](08-quarantaene-und-rueckwege.md#fällige-einträge-in-einem-zug-löschen)).
 
 Dafür sind die Anmeldedaten eines Administrators nötig — Touch ID oder Passwort.
 

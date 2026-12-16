@@ -37,7 +37,13 @@ struct LaunchKeeperApp: App {
     /// App leftovers; LaunchServices via AppKit comes from `LivePresence`.
     @State private var leftovers = LeftoversModel(sources: { LivePresence.sources() })
     /// Quarantine entries shared with the CLI.
-    @State private var quarantine = QuarantineModel()
+    @State private var quarantine: QuarantineModel = {
+        let model = QuarantineModel()
+        // Sizes of the root-owned quarantine come from the helper (0.3.0) —
+        // set before the first measurement, not after the window is up.
+        model.systemSizeReader = { HelperClient.quarantineSizes() }
+        return model
+    }()
     /// What was really executed — shared with the CLI (v2 Phase 2).
     @State private var history = HistoryModel()
     /// The privileged helper's registration state (Settings, action sheets).
@@ -121,7 +127,7 @@ struct LaunchKeeperApp: App {
         }
         // ⌘, — the privileged helper's state and controls.
         Settings {
-            HelperSettingsView(updater: updater.updater).environment(helper).environment(history).environment(loginItem).environment(notifier)
+            HelperSettingsView(updater: updater.updater).environment(helper).environment(history).environment(quarantine).environment(loginItem).environment(notifier)
                 .environment(tour).environment(helpRouter)
         }
         // While the watch is on: an eye in the menu bar, also with no window open.

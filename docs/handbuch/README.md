@@ -37,7 +37,8 @@ Wenn LaunchKeeper sich einmal anders verhält als erwartet, liegt es fast immer 
 3. **Entfernen heißt Quarantäne — es gibt immer einen Rückweg.** Dateien werden verschoben oder
    vorher gesichert, nicht einfach gelöscht. Endgültig löschen geht nur ausdrücklich, einen
    Eintrag nach dem anderen: in der Ansicht **Quarantäne** mit **Endgültig löschen…** (oder im
-   Terminal mit `launchkeeper quarantine purge`). Bis zu diesem Schritt gibt es immer einen
+   Terminal mit `launchkeeper quarantine purge`) — seit 1.5 auch alle fälligen Einträge nach
+   einer Rückfrage mit **Fällige löschen…**; von selbst wird nie etwas gelöscht. Bis zu diesem Schritt gibt es immer einen
    Rückweg.
 4. **Root nur über das Hilfsprogramm — und das nimmt nur „was mit welchem Eintrag“, nie
    Befehle.** Jede Ausführung fragt neu nach Touch ID oder Passwort; das Hilfsprogramm sucht

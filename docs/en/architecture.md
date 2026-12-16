@@ -208,7 +208,7 @@ sequenceDiagram
 | Protection | How |
 |---|---|
 | **Only the real app** | The listener **and** every connection require `anchor apple generic`, identifier `de.paranoidsecurity.LaunchKeeper` and the team `Y2LTPLFG6D`. Every other process is rejected, even one of the same user. |
-| **Only the real helper** | The app requires the same in reverse (identifier `de.paranoidsecurity.LaunchKeeper.Helper`) and never talks to a helper of a different version (`0.2.0` is built into both). |
+| **Only the real helper** | The app requires the same in reverse (identifier `de.paranoidsecurity.LaunchKeeper.Helper`) and never talks to a helper of a different version (`0.3.0` is built into both). |
 | **A right of its own** | `de.paranoidsecurity.LaunchKeeper.modify`: administrator, not shared, timeout 0, three attempts, its own dialog text in German and English. If the right is missing, the helper creates it at launch; an existing rule it leaves as it is, apart from the dialog text — an administrator might have tightened it. |
 | **The prompt where the action happens** | The app sends an **empty** authorization; only the helper requests the right with interaction allowed, right before the action. A grant the app obtained itself would already be used up at timeout 0 before the helper checks it (live 2026-09-26). |
 | **No commands** | A request is `kind` (disable, enable, remove, remove-working, restore, purge, uninstall — the app sends `purge` only for entries of the helper's quarantine, since 1.2) plus `target` (key, quarantine name or package ID). Empty, longer than 1,024 bytes, with control characters or with a leading “-” is rejected before any engine sees it. |
@@ -376,6 +376,34 @@ cancelled dialog also counts as an attempt, otherwise it would come back every t
 helper is there but fails, the app uses the old dump instead of falling back to asking — provided
 there already is one in this session; otherwise macOS asks. After that it also waits six hours, so
 that a broken helper does not hold up the watch for minutes every ten minutes.
+
+### The size of the quarantine
+
+Since helper 0.3.0 (app 1.5) there is a second read-only call, `quarantineSizes`. The Quarantine
+view shows what each entry takes up on disk: the space allocated for the entry's whole folder;
+the measurement never follows links. Sizes are measured in the background when the list or an
+entry's state changes (for example after a restore) and after a queue run. The app measures your own quarantine itself. In the system quarantine every file keeps
+its owner and permissions — as the user, the app only gets a lower bound there (“at least”). The
+exact sizes come from the helper.
+
+**No authorization, but numbers only.** `quarantineSizes` does not ask for Touch ID: it changes
+nothing, and what comes back is only entry name → bytes, number of files, whether complete — no
+paths, no file names. The call has no payload: the helper measures its own quarantine folder,
+never a path a client names. It spends at most 30 seconds on one measurement; what it does not
+reach stays “at least”. An answer that is itself only a lower bound does not replace the app's
+own count. Without a usable helper (not set up, different version) the lower bound stays.
+
+**Delete due entries** (since 1.5) is not a new helper call: the due entries of the system
+quarantine go to the helper as one batch of `purge` requests — one authorization for all, each
+entry with the same checks as on its own. Your own the app deletes itself, one after the other.
+Each entry gets a line in the log and a record in the history.
+
+**The set is fixed at the click.** The confirmation holds exactly the entries that were due when
+the button was clicked (`SweepPlan`). If the list, the threshold or the date changes in the
+meantime, nothing beyond that is deleted; on confirming, everything is checked again, and what is
+no longer due or no longer there is skipped — the set can only shrink. Not in the set: entries of
+your own that only root may delete, and system entries as long as the helper is not set up or
+not up to date — those are not tried at all.
 
 ## Delivery
 

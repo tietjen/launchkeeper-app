@@ -155,19 +155,31 @@ Alles, was LaunchKeeper wegnimmt, landet hier — **verschoben, nicht gelöscht*
 die Ansicht eine Liste mit Auswahl wie die anderen: Jede Zeile ist ein **Eintrag** der Quarantäne
 mit einem Häkchen (nur bei Einträgen, die sich in der App wiederherstellen lassen), dem Titel —
 Paket, Bundle-ID der App oder Eintrag —, darunter der Art („App-Reste“, „Paket deinstalliert“,
-„Eintrag entfernt“), rechts dem Zustand und dem Datum.
+„Eintrag entfernt“), rechts dem Zustand, der Größe (seit 1.5) und dem Datum.
+
+Die **Größe** (seit 1.5) ist der Platz, den der Eintrag auf der Festplatte belegt, etwa „4 MB“ —
+das, was **Endgültig löschen** höchstens freigibt. Solange gemessen wird, steht dort „…“; leere
+und wiederhergestellte Einträge zeigen keine Größe. „mind. 3 MB“ heißt: Ein Teil des Eintrags
+ließ sich nicht lesen. Das kommt nur in der Quarantäne des Systems vor und nur, solange das
+Hilfsprogramm nicht aushilft. In der Einleitung über der Liste steht die Summe: „N Einträge
+belegen“ und der Platz.
 
 Die Abschnitte richten sich danach, was ein Eintrag **jetzt** enthält — LaunchKeeper sieht auf der
 Festplatte nach, nicht im Stand des Manifests:
 
+- **Fällig — älter als N Tage (Größe)** (seit 1.5) — Einträge, die älter sind als die
+  eingestellte Frist und noch Dateien enthalten; sie stehen nur hier. Ein Vorschlag, mehr nicht:
+  LaunchKeeper löscht nichts von selbst.
 - **In der Quarantäne** — alle Pfade liegen dort.
 - **Unvollständig — nur ein Teil kam an** — „N von M Pfaden“; der Rest blieb an seinem Ort.
 - **Leer — nichts verschoben** — Versuche, bei denen macOS schon den ersten Schritt verweigert hat.
 - **Wiederhergestellt** — die Dateien sind zurück.
 
-Ein Klick auf eine Zeile zeigt rechts die Detailspalte: Titel, **Art**, **Zustand**, **Angelegt**,
+Ein Klick auf eine Zeile zeigt rechts die Detailspalte: Titel, **Art**, **Zustand**, **Angelegt**
+(seit 1.5 mit dem Alter, etwa „· 104 Tage alt“), **Größe** (seit 1.5),
 **Ablage** („deine Quarantäne“ oder „Quarantäne des Systems (Hilfsprogramm)“), einen Satz, was der
-Zustand bedeutet, unter **Pfade** jeden ursprünglichen Pfad mit einem Symbol, ob er in der
+Zustand bedeutet, bei fälligen Einträgen in Orange „Älter als N Tage — zum Löschen vorgeschlagen.
+Von selbst wird nichts gelöscht.“, unter **Pfade** jeden ursprünglichen Pfad mit einem Symbol, ob er in der
 Quarantäne liegt, gegebenenfalls „Paketbeleg vergessen — Kopie liegt in der Quarantäne“, unter
 **Begründung** die Belege (bei App-Resten etwa, warum die App als gelöscht gilt), und die Knöpfe:
 
@@ -181,11 +193,15 @@ Quarantäne liegt, gegebenenfalls „Paketbeleg vergessen — Kopie liegt in der
 
 In der Symbolleiste:
 
+- **Fällige löschen… (N)** (seit 1.5) — nur, wenn etwas fällig ist. Nach einer Rückfrage, die
+  nennt, wie viel Platz höchstens frei wird, löscht es die fälligen Einträge endgültig — ohne
+  Rückweg. Mehr dazu unten.
 - **Leere Einträge entfernen (N)** (seit 1.2.1) — nur, wenn **deine** Quarantäne leere Einträge
   hat. Nach einer Rückfrage löscht es die Einträge, in denen keine Datei liegt, unter deinem Namen
   und ohne Touch ID; danach steht dort „N leere Einträge entfernt.“ Leere Einträge der Quarantäne
   des Systems bleiben stehen — die löschst du einzeln.
-- **Neu laden** — liest die Quarantäne neu, etwa nachdem du im Terminal etwas geändert hast.
+- **Neu laden** — liest die Quarantäne neu und misst die Größen erneut, etwa nachdem du im
+  Terminal etwas geändert hast.
 
 Mehr in [Kapitel 8](08-quarantaene-und-rueckwege.md#die-ansicht-quarantäne).
 
@@ -210,7 +226,8 @@ und fragt nach Touch ID.
 ### Endgültig löschen
 
 **Endgültig löschen…** ist die einzige echte Löschung in der App — ein Eintrag nach dem anderen,
-nie über Häkchen oder die Warteschlange. Das Blatt zeigt erst den Plan: einen Schritt, der den
+nie über Häkchen oder die Warteschlange; nur fällige Einträge lassen sich seit 1.5 nach einer
+Rückfrage in einem Zug löschen (siehe unten). Das Blatt zeigt erst den Plan: einen Schritt, der den
 Ordner des Eintrags löscht, und wie viele Pfade dabei verschwinden. Darüber steht rot
 „Nicht wiederherstellbar: Die Dateien dieses Eintrags werden gelöscht, nicht in den Papierkorb
 gelegt. Es gibt danach keinen Rückweg.“ Ausgeführt wird nur mit einem Klick auf **Endgültig
@@ -227,6 +244,34 @@ launchkeeper quarantine purge <name> --apply  # löscht wirklich
 
 Welcher Eintrag wohin gehört, steht in [Kapitel 8](08-quarantaene-und-rueckwege.md#endgültig-löschen),
 zur Kommandozeile in [Kapitel 10](10-kommandozeile.md).
+
+### Fällige Einträge
+
+Seit 1.5 schlägt LaunchKeeper alte Einträge zum Löschen vor. Ein Eintrag ist **fällig**, wenn er
+älter ist als die eingestellte Frist und noch Dateien enthält. Fällige Einträge stehen ganz oben
+im Abschnitt **Fällig — älter als N Tage (Größe)** und in keinem anderen.
+
+> **Ein Vorschlag, mehr nicht.** LaunchKeeper löscht nichts von selbst — auch nicht, wenn ein
+> Eintrag noch so alt ist.
+
+**Fällige löschen… (N)** in der Symbolleiste fragt erst nach: „N fällige Einträge endgültig
+löschen?“, dazu „Das gibt bis zu X frei.“ und „Die Dateien sind danach weg — ohne Rückweg.“
+Erst ein Klick auf **Endgültig löschen** führt aus. Die Rückfrage gilt für genau die Einträge,
+die beim Klick auf den Knopf fällig waren; was beim Bestätigen nicht mehr fällig oder nicht mehr
+da ist, wird übersprungen. Deine eigenen Einträge löscht die App selbst, ohne Touch ID; für die
+Einträge der Quarantäne des Systems fragt macOS **einmal** nach Touch ID oder Passwort — für
+alle zusammen. Danach steht unter der Einleitung, was geschehen ist, etwa „N Einträge endgültig
+gelöscht. Bis zu X frei.“
+
+Nicht dabei sind Einträge deiner Quarantäne, die nur root löschen darf — sie bleiben unter
+**Fällig** stehen, zählen aber nicht am Knopf und gehen einzeln im Terminal — und Einträge des
+Systems, solange das Hilfsprogramm nicht eingerichtet oder nicht aktuell ist. Die Rückfrage nennt
+beides („Nicht dabei (N): …“).
+
+Die Frist stellst du unter Einstellungen › **Quarantäne** › **Zum Löschen vorschlagen** ein: nach
+30, 60, 90 (Standard), 180 oder 365 Tagen oder **nie**. „nie“ schaltet den Vorschlag ab. Die
+Einstellung gilt auch für die Kommandozeile. Einzelheiten in
+[Kapitel 8](08-quarantaene-und-rueckwege.md#fällige-einträge-in-einem-zug-löschen).
 
 ## Beobachtung
 

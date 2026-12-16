@@ -212,7 +212,7 @@ sequenceDiagram
 | Schutz | Wie |
 |---|---|
 | **Nur die echte App** | Listener **und** jede Verbindung verlangen `anchor apple generic`, Kennung `de.paranoidsecurity.LaunchKeeper` und das Team `Y2LTPLFG6D`. Jeder andere Prozess wird abgewiesen, auch einer desselben Benutzers. |
-| **Nur das echte Hilfsprogramm** | Die App verlangt dasselbe umgekehrt (Kennung `de.paranoidsecurity.LaunchKeeper.Helper`) und spricht nie mit einem Hilfsprogramm einer anderen Version (`0.2.0` ist in beide eingebaut). |
+| **Nur das echte Hilfsprogramm** | Die App verlangt dasselbe umgekehrt (Kennung `de.paranoidsecurity.LaunchKeeper.Helper`) und spricht nie mit einem Hilfsprogramm einer anderen Version (`0.3.0` ist in beide eingebaut). |
 | **Ein eigenes Recht** | `de.paranoidsecurity.LaunchKeeper.modify`: Administrator, nicht geteilt, Zeitfenster 0, drei Versuche, eigener Dialogtext auf Deutsch und Englisch. Fehlt das Recht, legt das Hilfsprogramm es beim Start an; eine bestehende Regel lässt es bis auf den Dialogtext, wie sie ist — ein Administrator könnte sie verschärft haben. |
 | **Die Abfrage am Ort der Tat** | Die App schickt eine **leere** Autorisierung; erst das Hilfsprogramm fordert das Recht mit erlaubter Interaktion an, direkt vor der Aktion. Eine Freigabe, die die App selbst einholt, wäre bei Zeitfenster 0 schon verbraucht, bevor das Hilfsprogramm sie prüft (live 2026-09-26). |
 | **Keine Befehle** | Eine Anfrage ist `kind` (disable, enable, remove, remove-working, restore, purge, uninstall — `purge` schickt die App nur für Einträge der Quarantäne des Hilfsprogramms, seit 1.2) plus `target` (Schlüssel, Quarantäne-Name oder Paket-ID). Leer, länger als 1 024 Byte, mit Steuerzeichen oder mit führendem „-“ wird abgelehnt, bevor eine Engine sie sieht. |
@@ -387,6 +387,36 @@ Ist das Hilfsprogramm da, schlägt aber fehl, nimmt die App den alten Abzug, sta
 fragen — sofern es in dieser Sitzung schon einen gibt; sonst fragt macOS. Danach wartet sie
 ebenfalls sechs Stunden, damit ein kaputtes Hilfsprogramm die Beobachtung
 nicht alle zehn Minuten minutenlang aufhält.
+
+### Die Größe der Quarantäne
+
+Seit Hilfsprogramm 0.3.0 (App 1.5) gibt es einen zweiten nur lesenden Aufruf, `quarantineSizes`.
+Die Ansicht „Quarantäne“ zeigt, was jeder Eintrag auf der Festplatte belegt: den Platz, der für
+den ganzen Ordner des Eintrags belegt ist; Verweisen folgt die Messung nie. Gemessen wird im
+Hintergrund: wenn sich die Liste oder der Zustand eines Eintrags ändert (etwa nach dem
+Wiederherstellen) und nach einem Lauf der Warteschlange. Die eigene Quarantäne misst die App selbst.
+In der Quarantäne des Systems behält jede Datei Besitzer und Rechte — als Benutzer kommt die App
+dort nur auf eine Untergrenze („mind.“). Die genauen Größen liefert das Hilfsprogramm.
+
+**Ohne Autorisierung, dafür nur Zahlen.** `quarantineSizes` fragt nicht nach Touch ID: Es ändert
+nichts, und zurück kommt nur Name des Eintrags → Bytes, Zahl der Dateien, ob vollständig — keine
+Pfade, keine Dateinamen. Der Aufruf hat keine Nutzdaten: Das Hilfsprogramm misst seinen eigenen
+Quarantäne-Ordner, nie einen Pfad, den ein Client nennt. Für eine Messung nimmt es sich
+höchstens 30 Sekunden; was es nicht erreicht, bleibt „mind.“. Eine Antwort, die selbst nur eine
+Untergrenze ist, ersetzt die Zählung der App nicht. Ohne brauchbares Hilfsprogramm
+(nicht eingerichtet, andere Version) bleibt die Untergrenze stehen.
+
+**Fällige löschen** (seit 1.5) ist kein neuer Aufruf des Hilfsprogramms: Die fälligen Einträge
+der Quarantäne des Systems gehen als ein Stapel von `purge`-Anfragen an das Hilfsprogramm — eine
+Autorisierung für alle, jeder Eintrag mit denselben Prüfungen wie einzeln. Die eigenen löscht die
+App nacheinander selbst. Je Eintrag entstehen eine Zeile im Protokoll und ein Eintrag im Verlauf.
+
+**Die Menge steht beim Klick fest.** Die Rückfrage hält genau die Einträge fest, die beim Klick
+auf den Knopf fällig waren (`SweepPlan`). Ändert sich währenddessen die Liste, die Frist oder das
+Datum, wird nichts darüber hinaus gelöscht; beim Bestätigen wird neu geprüft, und was nicht mehr
+fällig oder nicht mehr da ist, wird übersprungen — die Menge kann nur kleiner werden. Nicht in
+der Menge: eigene Einträge, die nur root löschen darf, und Einträge des Systems, solange das
+Hilfsprogramm nicht eingerichtet oder nicht aktuell ist — die werden gar nicht erst versucht.
 
 ## Auslieferung
 

@@ -82,6 +82,10 @@ Autostart-Eintrag auf Systemebene ändern.“
   vorher gesehen hast. Der Dialog nennt die Anzahl: „LaunchKeeper möchte N Autostart-Einträge
   ändern.“, bei einem einzigen Eintrag „LaunchKeeper möchte einen Autostart-Eintrag ändern.“
   ([Kapitel 6](06-die-warteschlange.md#alle-ausführen)).
+- **Fällige löschen…** (seit 1.5) fragt einmal für alle fälligen Einträge der Quarantäne des
+  Systems — nach der Rückfrage, die ihre Zahl und den Platz nennt: „LaunchKeeper möchte N
+  Einträge der Quarantäne endgültig löschen.“
+  ([Kapitel 8](08-quarantaene-und-rueckwege.md#fällige-einträge-in-einem-zug-löschen)).
 
 Brichst du den Dialog ab, ändert das Hilfsprogramm nichts.
 
@@ -106,7 +110,10 @@ Deshalb gilt:
   unter `/System`.
 - **Endgültig löschen** (seit 1.2) nur Einträge dieses Baums: Das Hilfsprogramm prüft vorher,
   dass der Eintrag einer seiner eigenen ist — gehört root, für niemand sonst schreibbar — und fragt jedes Mal nach
-  Touch ID. Einträge deiner eigenen Quarantäne löscht es nicht.
+  Touch ID. Einträge deiner eigenen Quarantäne löscht es nicht. Bei **Fällige löschen…** (seit
+  1.5) kommen die fälligen Einträge dieses Baums als ein Stapel: eine Abfrage für alle, jeder
+  Eintrag wird wie sonst geprüft. Gelöscht wird höchstens, was beim Klick auf den Knopf fällig
+  war; was beim Bestätigen nicht mehr fällig oder nicht mehr da ist, bleibt.
 - Sicherungen folgen nie Verweisen, kopieren nur gewöhnliche Dateien, und keine Kopie ist für
   mehr Leute lesbar als ihr Original.
 
@@ -129,6 +136,19 @@ dieses Macs bekommst du nicht zu sehen.
 > **Eine bewusste Abwägung:** Auf einem Mac mit mehreren Benutzern sieht damit auch ein Benutzer
 > **ohne** Administratorrechte, sofern das Hilfsprogramm eingerichtet ist, die systemweiten
 > Hintergrundeinträge — ohne Rückfrage. Die meisten davon sind ohnehin in `/Library` lesbar.
+
+### Die Größe der Quarantäne messen
+
+Seit Version 0.3.0 (App 1.5) gibt es einen zweiten nur lesenden Aufruf: Das Hilfsprogramm meldet,
+was jeder Eintrag seiner eigenen Quarantäne auf der Festplatte belegt. Eine Datei behält in der
+Quarantäne Besitzer und Rechte; ohne das Hilfsprogramm könnte die App dort nur eine Untergrenze
+zeigen („mind. 3 MB“).
+
+Auch dafür fragt es nicht nach Touch ID, denn es ändert nichts, und es verlassen nur Zahlen das
+Hilfsprogramm: Name des Eintrags, Bytes, Zahl der Dateien und ob die Messung vollständig ist —
+keine Pfade, keine Dateinamen. Die App kann dabei keinen Pfad nennen: Das Hilfsprogramm misst
+nur seinen eigenen Quarantäne-Ordner und folgt keinem Verweis. Für eine Messung nimmt es sich
+höchstens 30 Sekunden.
 
 ## Festplattenvollzugriff
 

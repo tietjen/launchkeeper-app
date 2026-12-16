@@ -9,6 +9,7 @@
 import Foundation
 import Observation
 import LaunchKeeperKit
+import HelperShared
 
 /// Carries a value from a detached task to the main actor.
 ///
@@ -87,18 +88,140 @@ public final class QuarantineModel {
     /// The user's quarantine and the root-owned one (kit 0.12): entries whose
     /// moves need root live under /Library/Application Support/launchkeeper.
     private let stores: [QuarantineStore]
+    /// The same directories, for the measurement off the main actor.
+    private let roots: [String]
+    /// What each entry takes up on disk, by name (kit 0.16) — filled by
+    /// `measure()`; an entry not measured yet has no value.
+    public private(set) var sizes: [String: EntrySize] = [:]
+    /// `true` while a measurement runs.
+    public private(set) var measuring = false
+    /// Entries of the user's own quarantine that hold something only root
+    /// may delete (kit `CleanupEngine.userCanDelete`): the app cannot delete
+    /// them, only the Terminal can. Found by `measure()`, off the main actor.
+    public private(set) var needsTerminal: Set<String> = []
+    /// After how many days an entry is suggested for deletion; `0` = never.
+    /// Shared with the CLI (`launchkeeper quarantine list --suggest-after-days`).
+    public private(set) var suggestAfterDays: Int
+    /// Reads the sizes of the root-owned quarantine through the helper —
+    /// asked only when the user could not read all of an entry there. Set by
+    /// the app; called off the main actor.
+    public var systemSizeReader: (@Sendable () -> [String: EntrySize]?)?
+    /// The clock — a seam for tests.
+    public var now: () -> Date = { Date() }
+    private let expiry: QuarantineExpiry
+    /// A measurement was asked for while one ran: measure once more after it.
+    private var measureAgain = false
 
     /// Creates the model.
-    /// - Parameter roots: The quarantine directories; default: the user's
-    ///   (`~/Library/Application Support/launchkeeper/quarantine`, shared with
-    ///   the CLI) and the root-owned system quarantine.
-    public init(roots: [String] = [LaunchKeeperPaths.quarantine(home: NSHomeDirectory()), LaunchKeeperPaths.systemQuarantine]) {
+    /// - Parameters:
+    ///   - roots: The quarantine directories; default: the user's
+    ///     (`~/Library/Application Support/launchkeeper/quarantine`, shared with
+    ///     the CLI) and the root-owned system quarantine.
+    ///   - expiry: Where the "suggest after N days" setting is kept.
+    public init(roots: [String] = [LaunchKeeperPaths.quarantine(home: NSHomeDirectory()), LaunchKeeperPaths.systemQuarantine],
+                expiry: QuarantineExpiry = QuarantineExpiry()) {
+        self.roots = roots
         stores = roots.map { QuarantineStore(root: $0) }
+        self.expiry = expiry
+        suggestAfterDays = expiry.suggestAfterDays
     }
 
     /// Reads the manifests again. Cheap (one JSON file per entry), so it runs on the main actor.
     public func reload() {
         entries = stores.flatMap { $0.list() }.sorted { $0.name > $1.name }
+        suggestAfterDays = expiry.suggestAfterDays
+        // A size belongs to an entry that is listed; what is gone takes nothing up.
+        let listed = Set(entries.map(\.name))
+        sizes = sizes.filter { listed.contains($0.key) }
+    }
+
+    /// Measures every entry off the main actor (kit 0.16 `DiskUsage`): a
+    /// large uninstalled package is tens of thousands of files.
+    ///
+    /// The root-owned quarantine is measured as the user first. Only when
+    /// that left an entry at "at least" is the helper asked (`systemSizeReader`),
+    /// and only its answers for entries of that store are taken.
+    public func measure() async {
+        // One walk at a time: a second request while one runs only notes that
+        // the result will be stale, and the running one goes round again.
+        guard !measuring else { measureAgain = true; return }
+        measuring = true
+        defer { measuring = false }
+        repeat {
+            measureAgain = false
+            let roots = self.roots
+            let reader = systemSizeReader
+            let result = await Task.detached(priority: .utility) { () -> (sizes: [String: EntrySize], terminal: Set<String>) in
+                var sizes: [String: EntrySize] = [:]
+                var systemNames = Set<String>()
+                var terminal = Set<String>()
+                for (index, root) in roots.enumerated() {
+                    let store = QuarantineStore(root: root)
+                    for entry in store.list() where sizes[entry.name] == nil {
+                        sizes[entry.name] = store.size(of: entry.name)
+                        if index == 1 {
+                            systemNames.insert(entry.name)
+                        } else if !CleanupEngine.userCanDelete(store.directory(entry.name), root: root) {
+                            terminal.insert(entry.name)
+                        }
+                    }
+                }
+                if systemNames.contains(where: { sizes[$0]?.complete == false }), let exact = reader?() {
+                    // Only a complete answer replaces a lower bound, and only for the helper's own store.
+                    for (name, size) in exact where systemNames.contains(name) && size.complete { sizes[name] = size }
+                }
+                return (sizes, terminal)
+            }.value
+            let listed = Set(entries.map(\.name))
+            sizes = result.sizes.filter { listed.contains($0.key) }
+            needsTerminal = result.terminal.intersection(listed)
+        } while measureAgain
+    }
+
+    /// What one entry takes up, once measured.
+    public func size(of entry: QuarantineManifest) -> EntrySize? { sizes[entry.name] }
+
+    /// What the given entries take up together; `nil` until each is measured.
+    public func totalSize(of entries: [QuarantineManifest]) -> EntrySize? {
+        var total = EntrySize.zero
+        for entry in entries {
+            guard let size = sizes[entry.name] else { return nil }
+            total = total + size
+        }
+        return total
+    }
+
+    /// `true` when the entry is suggested for deletion: older than the
+    /// threshold and still holding files. An empty entry has its own way
+    /// out ("Leere Einträge entfernen"), a restored one holds nothing.
+    public func isDue(_ entry: QuarantineManifest) -> Bool {
+        guard entry.isDue(afterDays: suggestAfterDays, now: now()) else { return false }
+        switch holding(of: entry) {
+        case .complete, .partial: return true
+        case .empty, .restored: return false
+        }
+    }
+
+    /// The entries suggested for deletion, newest first.
+    public var dueEntries: [QuarantineManifest] { entries.filter(isDue) }
+
+    /// The due entries the app can delete in one go: all but those of the
+    /// user's own quarantine that only root may delete — those stay a
+    /// matter for the Terminal and are named apart.
+    public var sweepableEntries: [QuarantineManifest] {
+        dueEntries.filter { isSystemEntry($0) || !needsTerminal.contains($0.name) }
+    }
+
+    /// Whole days since the entry was made; `nil` when its date cannot be read.
+    public func age(of entry: QuarantineManifest) -> Int? { entry.ageInDays(now: now()) }
+
+    /// Saves after how many days an entry is suggested for deletion (`0` = never).
+    /// - Returns: `nil`, or why it was not saved.
+    @discardableResult
+    public func setSuggestAfterDays(_ days: Int) -> String? {
+        let failure = expiry.setSuggestAfterDays(days)
+        suggestAfterDays = expiry.suggestAfterDays
+        return failure
     }
 
     /// The folder of one entry, for "Reveal in Finder".
@@ -209,6 +332,140 @@ public final class QuarantineModel {
     /// crashed): its moves may still come, so it never counts (review B1).
     public var emptyOwnEntries: [QuarantineManifest] {
         entries.filter { !isSystemEntry($0) && $0.status != "planned" && holding(of: $0) == .empty }
+    }
+}
+
+// MARK: - Quarantine in words
+
+/// Sizes, ages and thresholds of the quarantine as the views word them.
+public enum QuarantineText {
+    /// "12,4 MB", "mind. 3 MB" for a lower bound, "…" while not measured.
+    /// - Parameter size: The entry's size, once known.
+    public static func size(_ size: EntrySize?) -> String {
+        guard let size else { return "…" }
+        let text = ByteCountFormatter.string(fromByteCount: size.bytes, countStyle: .file)
+        return size.complete ? text : String(localized: "mind. \(text)")
+    }
+
+    /// "heute", "1 Tag alt", "104 Tage alt"; empty without a readable date.
+    public static func age(_ days: Int?) -> String {
+        guard let days else { return "" }
+        switch days {
+        case 0: return String(localized: "von heute")
+        case 1: return String(localized: "1 Tag alt")
+        default: return String(localized: "\(days) Tage alt")
+        }
+    }
+
+    /// The threshold as a choice: "nach 90 Tagen", "nie".
+    public static func threshold(_ days: Int) -> String {
+        days == 0 ? String(localized: "nie") : String(localized: "nach \(days) Tagen")
+    }
+}
+
+// MARK: - Deleting due entries
+
+/// Deletes several quarantine entries for good, in one go — what the
+/// Quarantine view runs after the user confirmed "Fällige löschen".
+///
+/// Entries of the user's own quarantine go through the app's engines, one
+/// run each; entries of the root-owned quarantine go to the helper as ONE
+/// batch, so macOS asks for Touch ID once. Every deletion is the engine's
+/// `quarantine purge` — with its checks, its audit line and its history
+/// record — never a file operation of the app's own.
+public struct QuarantineSweep: Sendable {
+    /// One entry to delete.
+    public struct Target: Equatable, Sendable {
+        /// The entry's name.
+        public var name: String
+        /// `true` when it sits in the helper's root-owned quarantine.
+        public var system: Bool
+
+        /// Creates a target.
+        public init(name: String, system: Bool) {
+            self.name = name
+            self.system = system
+        }
+    }
+
+    /// What a sweep did.
+    public struct Result: Equatable, Sendable {
+        /// The names that are gone.
+        public var deleted: [String] = []
+        /// What did not work: the entry and the engine's reason.
+        public var problems: [Problem] = []
+        /// `true` when the user cancelled the authentication — the system
+        /// entries were then not touched.
+        public var authorizationDenied = false
+
+        /// One entry that stayed.
+        public struct Problem: Equatable, Sendable {
+            /// The entry's name.
+            public var name: String
+            /// Why it stayed.
+            public var reason: String
+            /// What the engine said beyond the reason that the user must
+            /// know — above all that a deletion stopped halfway and where
+            /// the rest lies (it is no longer listed then).
+            public var notes: [String] = []
+
+            /// Creates a problem.
+            public init(name: String, reason: String, notes: [String] = []) {
+                self.name = name
+                self.reason = reason
+                self.notes = notes
+            }
+        }
+    }
+
+    private let local: ActionPerforming
+    private let privileged: BatchPerforming?
+
+    /// - Parameters:
+    ///   - local: Runs purges of the user's own quarantine (the app's engines).
+    ///   - privileged: Runs purges of the root-owned quarantine (the helper);
+    ///     `nil` leaves those entries with a reason.
+    public init(local: ActionPerforming, privileged: BatchPerforming?) {
+        self.local = local
+        self.privileged = privileged
+    }
+
+    /// Deletes the targets. Blocks; call off the main thread.
+    /// - Parameter targets: What to delete, each named once.
+    /// - Returns: What is gone and what stayed.
+    public func run(_ targets: [Target]) -> Result {
+        var result = Result()
+        func note(_ name: String, _ outcome: ActionOutcome) {
+            switch outcome.state {
+            case .done: result.deleted.append(name)
+            case .failed(let reason), .refused(let reason):
+                result.problems.append(.init(name: name, reason: reason,
+                                             notes: outcome.messages.filter { $0.hasPrefix("partly deleted") }))
+            case .planned: result.problems.append(.init(name: name, reason: "not executed"))
+            }
+        }
+        for target in targets where !target.system {
+            note(target.name, local.perform(.purge(quarantine: target.name, system: false), apply: true))
+        }
+        let system = targets.filter(\.system)
+        guard !system.isEmpty else { return result }
+        guard let privileged else {
+            result.problems += system.map { .init(name: $0.name, reason: String(localized: "Hilfsprogramm nicht verfügbar")) }
+            return result
+        }
+        // One batch, one authentication. The helper's own limit is far above
+        // any real quarantine; what exceeds it stays for the next run.
+        let batch = Array(system.prefix(PrivilegedBatch.maxRequests))
+        let outcomes = privileged.performBatch(batch.map { .purge(quarantine: $0.name, system: true) }, apply: true,
+                                               shouldContinue: { true }, progress: { _, _ in })
+        for (target, outcome) in zip(batch, outcomes) {
+            if outcome.authorizationDenied { result.authorizationDenied = true; continue }
+            note(target.name, outcome)
+        }
+        result.problems += system.dropFirst(batch.count).map {
+            .init(name: $0.name, reason: String(localized: "zu viele Einträge für einen Lauf — bitte noch einmal ausführen"))
+        }
+        return result
     }
 }
 

@@ -49,6 +49,7 @@ struct HelperSettingsView: View {
             AccessSettingsSection()
             WatchSettingsSection()
             HistorySettingsSection()
+            QuarantineSettingsSection()
             HelpSettingsSection()
             UpdateSettingsSection(updater: updater)
         }

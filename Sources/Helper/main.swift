@@ -285,6 +285,41 @@ final class HelperService: NSObject, NSXPCListenerDelegate, LaunchKeeperHelperXP
             reply(Data(BTMDumpFilter.sections(of: result.stdout, visibleTo: Int(uid)).utf8), nil)
         }
     }
+
+    /// One measurement at a time; not on `queue`, so a large entry never holds up an action.
+    private let sizeQueue = DispatchQueue(label: "de.paranoidsecurity.LaunchKeeper.Helper.size")
+    /// Who waits for the measurement in progress — they all get its answer,
+    /// so repeated requests never queue up walk after walk.
+    private var sizeWaiters: [@Sendable (Data?, String?) -> Void] = []
+    private let sizeLock = NSLock()
+    /// Upper bound for one measurement of the whole quarantine. What is not
+    /// reached by then is reported as "at least" — the helper must come back
+    /// to idle (and to a new build after an update) whatever lies in there.
+    private static let sizeBudget: TimeInterval = 30
+
+    func quarantineSizes(reply: @escaping @Sendable (Data?, String?) -> Void) {
+        sizeLock.lock()
+        sizeWaiters.append(reply)
+        let alreadyRunning = sizeWaiters.count > 1
+        sizeLock.unlock()
+        guard !alreadyRunning else { return }
+        queue.async { self.idle.begin() }
+        sizeQueue.async { [self] in
+            defer { queue.async { self.idle.end() } }
+            // The helper's own tree, fixed: no client names a path. The walk
+            // follows no link and enters only what it looked at (kit
+            // `DiskUsage`), so a folder a user still owns inside the
+            // quarantine cannot lead it anywhere else.
+            let sizes = QuarantineStore(root: LaunchKeeperPaths.systemQuarantine)
+                .sizes(deadline: Date(timeIntervalSinceNow: Self.sizeBudget))
+            let data = try? JSONEncoder().encode(sizes)
+            sizeLock.lock()
+            let waiters = sizeWaiters
+            sizeWaiters = []
+            sizeLock.unlock()
+            for waiter in waiters { waiter(data, data == nil ? "cannot encode the sizes" : nil) }
+        }
+    }
 }
 
 ensureRight()

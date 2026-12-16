@@ -11,6 +11,7 @@ import Security
 import ServiceManagement
 import AppCore
 import HelperShared
+import LaunchKeeperKit
 
 /// Registration state of the helper, for the UI.
 @MainActor
@@ -249,6 +250,28 @@ enum HelperClient {
         return .dump(text)
     }
 
+    /// What each entry of the root-owned quarantine takes up, measured by
+    /// the helper as root (0.3.0) — the user cannot read every folder there.
+    /// No Touch ID: the helper hands back numbers only.
+    /// - Parameter timeout: Upper bound for the measurement.
+    /// - Returns: Entry name → size, or `nil` without a usable helper (not
+    ///   set up, not allowed, another build) or when it did not answer.
+    static func quarantineSizes(timeout: TimeInterval = 60) -> [String: EntrySize]? {
+        guard SMAppService.daemon(plistName: HelperIdentity.daemonPlistName).status == .enabled,
+              version() == HelperIdentity.version else { return nil }
+        let connection = connect()
+        defer { connection.invalidate() }
+        let reply = Reply<[String: EntrySize]>()
+        let proxy = connection.remoteObjectProxyWithErrorHandler { _ in reply.done.signal() } as? LaunchKeeperHelperXPC
+        guard let proxy else { return nil }
+        proxy.quarantineSizes { data, _ in
+            reply.value = data.flatMap { try? JSONDecoder().decode([String: EntrySize].self, from: $0) }
+            reply.done.signal()
+        }
+        guard reply.done.wait(timeout: .now() + timeout) == .success else { return nil }
+        return reply.value
+    }
+
     /// The helper's version, or `nil` when it does not answer within a few seconds.
     static func version() -> String? {
         let connection = connect()
@@ -294,6 +317,11 @@ final class ClientAuthorization: @unchecked Sendable {
 /// The queue's administrator batch: one Touch ID for the whole list, the
 /// dialog names how many entries it is about (Phase 10, TJ 2026-09-27).
 struct PrivilegedBatchPerformer: BatchPerforming {
+    /// The line for the authentication dialog, given the number of entries;
+    /// `nil` uses the wording for startup items. It must name the count —
+    /// the helper refuses a prompt that plays a batch down.
+    var prompt: (@Sendable (Int) -> String)?
+
     func performBatch(_ requests: [ActionRequest], apply: Bool, shouldContinue: @escaping @Sendable () -> Bool,
                       progress: @escaping @Sendable (Int, ActionOutcome) -> Void) -> [ActionOutcome] {
         func all(_ state: ActionOutcome.State) -> [ActionOutcome] {
@@ -315,9 +343,9 @@ struct PrivilegedBatchPerformer: BatchPerforming {
                 return outcome
             }
         }
-        let prompt = requests.count == 1
+        let prompt = self.prompt?(requests.count) ?? (requests.count == 1
             ? String(localized: "LaunchKeeper möchte einen Autostart-Eintrag ändern.")
-            : String(localized: "LaunchKeeper möchte \(requests.count) Autostart-Einträge ändern.")
+            : String(localized: "LaunchKeeper möchte \(requests.count) Autostart-Einträge ändern."))
         let outcomes = HelperClient.performBatch(PrivilegedBatch(requests: privileged, prompt: prompt),
                                                  authorization: authorization,
                                                  progress: { index, outcome in progress(index, .from(privileged: outcome)) })

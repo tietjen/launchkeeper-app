@@ -5,6 +5,38 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.5.0] — 2026-12-16
+
+Needs LaunchKeeperKit 0.16.0. The helper is now 0.3.0: after the update the
+app asks once to restart it (Settings › Helper), as after every helper change.
+
+### Added
+- **Size in the quarantine.** Every entry shows what it takes up on disk,
+  the view shows the total, and the detail column has **Size** and the
+  entry's age. “at least” marks a lower bound: part of an entry could not
+  be read. Sizes are measured in the background.
+- **Due entries.** Entries that are older than a threshold and still hold
+  files are listed first, under **Due — older than N days**, with their
+  combined size. It is a suggestion only: LaunchKeeper deletes nothing on
+  its own.
+- **Delete Due Entries…** removes the due entries for good after one
+  confirmation that names how much is freed at most. Exactly the entries
+  shown when the button was clicked are covered — a threshold changed
+  meanwhile never adds to them. Entries of your own quarantine are deleted
+  by the app; entries of the system's quarantine go to the helper as one
+  batch with a single Touch ID prompt, and only when the helper is set up
+  and current. Entries only root may delete stay for the Terminal and are
+  named. Each deletion is the same checked purge as for a single entry and
+  appears in the history; whatever stayed is listed with its reason.
+- **Settings › Quarantine.** After how many days an entry is suggested for
+  deletion: 30, 60, 90 (default), 180 or 365 days, or never. Shared with
+  `launchkeeper quarantine list --suggest-after-days`.
+- **Helper 0.3.0** reads the sizes of its own (root-owned) quarantine, where
+  the app cannot look into every folder. Read-only, numbers only, no
+  Touch ID; the helper measures only its own quarantine and follows no link.
+  One measurement takes at most 30 seconds; what it does not reach stays
+  “at least”.
+
 ## [1.4.0] — 2026-12-15
 
 Needs LaunchKeeperKit 0.15.0. The helper stays at 0.2.0.

@@ -25,7 +25,7 @@ public enum HelperIdentity {
     /// The helper protocol/build version. Compiled into both sides: the app
     /// compares it with what the running helper reports and asks for a
     /// restart of the helper when they differ.
-    public static let version = "0.2.0"
+    public static let version = "0.3.0"
 
     /// What the helper demands of a connecting client: the LaunchKeeper app,
     /// signed by this team with an Apple-issued (Developer ID) certificate.
@@ -123,6 +123,18 @@ public enum HelperRight {
     /// connection), never other users' login items (`BTMDumpFilter`).
     /// - Parameter reply: The filtered dump, or `nil` and the reason.
     func readBTM(reply: @escaping @Sendable (Data?, String?) -> Void)
+
+    /// What each entry of the root-owned quarantine takes up on disk (0.3.0).
+    ///
+    /// A quarantined file keeps its owner and mode, so the app — running as
+    /// the user — cannot look into every folder there and would show "at
+    /// least" sizes. Root can. Read-only and numbers only (no path, no file
+    /// name leaves the helper), so no authorization is requested. No
+    /// payload either: the helper measures its own quarantine, never a path
+    /// a client names.
+    /// - Parameter reply: JSON of `[String: EntrySize]` (entry name → size,
+    ///   as `LaunchKeeperKit.EntrySize` encodes), or `nil` and the reason.
+    func quarantineSizes(reply: @escaping @Sendable (Data?, String?) -> Void)
 }
 
 // MARK: - Request / response
