@@ -2,11 +2,13 @@
 
 Die Liste aller Einträge beantwortet die Frage „Was startet hier?“. Für andere Fragen hat
 LaunchKeeper eigene **Ansichten** — in der Seitenleiste unter **Ansichten** und, ganz unten, die
-**Warteschlange** und den **Verlauf**. Jede beginnt mit einem grauen Satz, der sagt, was sie zeigt und was du dort
-tun kannst.
+**Warteschlange** und den **Verlauf**. Ganz oben in der Seitenleiste steht seit 1.6 die
+**Übersicht**: die Startseite, die sagt, wo es etwas zu tun gibt. Jede beginnt mit einem grauen
+Satz, der sagt, was sie zeigt und was du dort tun kannst.
 
 | Ansicht | Die Frage dahinter |
 |---|---|
+| **Übersicht** (seit 1.6) | Was verdient gerade meine Aufmerksamkeit — und in welchem Zustand ist LaunchKeeper selbst? |
 | **Hintergrund** | Welche App darf was im Hintergrund — und warum ist etwas aus? |
 | **Pakete** | Was hat ein Installationsprogramm hinterlassen? |
 | **App-Reste** | Was blieb von gelöschten Apps übrig? |
@@ -14,6 +16,68 @@ tun kannst.
 | **Beobachtung** | Was ist neu dazugekommen oder hat sich geändert? |
 | **Warteschlange** | Was soll in einem Rutsch erledigt werden? |
 | **Verlauf** (seit 1.4) | Was hat LaunchKeeper wirklich ausgeführt — und wie ging es aus? |
+
+## Übersicht
+
+Seit 1.6. Die **Übersicht** ist der erste Eintrag der Seitenleiste, und das Fenster öffnet sich
+mit ihr. Sie hat zwei Abschnitte, **Zu tun** und **Zustand**. Jede Kachel nennt eine Zahl oder
+ein Wort und darunter in einem Satz, was das bedeutet. **Ein Klick auf eine Kachel öffnet die
+Liste hinter der Zahl.** Die Übersicht selbst ändert nichts.
+
+### Zu tun
+
+Hier steht eine Kachel nur, wenn etwas dahintersteckt — in dieser Reihenfolge:
+
+| Kachel | Was sie sagt | Ein Klick öffnet |
+|---|---|---|
+| **Inventar unvollständig** | welche Quelle beim Einlesen nicht geantwortet hat; ⇧⌘R versucht es erneut ([Kapitel 2](02-das-inventar.md#wenn-das-inventar-unvollständig-ist)) | nichts — die Kachel informiert nur |
+| **Neu seit letztem Blick** | wie viele Einträge dazugekommen sind, seit du das Inventar zuletzt als gesehen markiert hast ([Kapitel 2](02-das-inventar.md#neu-seit-letztem-blick)) | die Liste **Neu seit letztem Blick** im Inventar |
+| **Verwaist** | wie viele Einträge auf ein Programm zeigen, das es nicht mehr gibt | **Verwaist** im Inventar |
+| **Aufträge mit Problem** | was in der Warteschlange fehlgeschlagen ist oder abgelehnt wurde ([Kapitel 6](06-die-warteschlange.md#fehlgeschlagen-oder-abgelehnt)) | die **Warteschlange** |
+| **Aufträge offen** | was in der Warteschlange steht und noch nicht ausgeführt ist — auch, was du von Hand erledigen sollst und noch nicht abgehakt ist | die **Warteschlange** |
+| **Quarantäne: fällig** | wie viele Einträge älter sind als die Frist, die Frist in Tagen und — sobald gemessen — was sie belegen; ein Vorschlag zum Löschen, mehr nicht ([unten](#fällige-einträge)) | die **Quarantäne** |
+| **App-Reste** | wie viele gelöschte Apps Dateien zurückgelassen haben — erst, nachdem die App-Reste geprüft sind (siehe [Zustand](#zustand)) | **App-Reste** |
+| **Hilfsprogramm** | das Hilfsprogramm wartet auf deine Freigabe in den Systemeinstellungen, oder es läuft nach einem Update noch eine alte Version ([Kapitel 4](04-das-hilfsprogramm.md)) | die **Einstellungen** |
+
+Orange Kacheln sind etwas zum Ansehen, rote ein Problem (**Inventar unvollständig**, **Aufträge
+mit Problem**, **Hilfsprogramm**). Ein Hilfsprogramm, das du nie eingerichtet hast, ist kein
+„Zu tun“ — das ist deine Entscheidung und steht nur unter **Zustand**.
+
+Gibt es nichts, steht dort **Nichts zu tun**: „Keine neuen Einträge, nichts Verwaistes, keine
+offenen Aufträge, nichts Fälliges in der Quarantäne.“ Solange das erste Einlesen läuft, steht
+dort „Das Inventar wird eingelesen …“.
+
+### Zustand
+
+Diese Kacheln stehen immer da — die Kachel **App-Reste** nur, solange die App-Reste noch nicht
+geprüft sind:
+
+| Kachel | Was sie sagt | Ein Klick öffnet |
+|---|---|---|
+| **Inventar** | die Zahl der Einträge und wann zuletzt eingelesen wurde; „…“, solange das erste Einlesen läuft | **Alle Einträge** |
+| **Quarantäne** | die Zahl der Einträge und was sie belegen, oder „Die Quarantäne ist leer.“ | die **Quarantäne** |
+| **Beobachtung** | **an** oder **aus**; läuft sie, ob und wie viele Änderungen sie bemerkt hat, die nicht von LaunchKeeper stammen ([Kapitel 7](07-beobachtung.md)) | die **Beobachtung** |
+| **App-Reste** | **?** — „Noch nicht geprüft. Ein Klick öffnet die Ansicht und prüft, welche gelöschten Apps Dateien zurückgelassen haben — das dauert etwa eine halbe Minute.“ | **App-Reste**, und die Prüfung beginnt |
+| **Hilfsprogramm** | **aus** (nicht eingerichtet), **!** (wartet auf deine Freigabe oder muss neu gestartet werden) oder **bereit** mit der Version | die **Einstellungen** |
+| **Festplattenvollzugriff** | **erteilt**, **nicht erteilt** oder **?**, wenn es sich gerade nicht feststellen lässt ([Kapitel 9](09-sicherheit-und-datenschutz.md#festplattenvollzugriff)) | die **Einstellungen** |
+
+Die Zahl der Einträge richtet sich wie in der Seitenleiste nach **Apple ausblenden**.
+
+Die [App-Reste](#app-reste) prüft LaunchKeeper nicht von selbst: Die Prüfung dauert etwa eine
+halbe Minute und sieht in die Ordner anderer Apps, deshalb beginnt sie erst, wenn du die Ansicht
+öffnest. Danach verschwindet die Kachel aus **Zustand**; unter **Zu tun** erscheint **App-Reste**
+nur, wenn gelöschte Apps Dateien zurückgelassen haben.
+
+### Die rechte Spalte
+
+Neben der Übersicht steht rechts **Neu seit letztem Blick**: die neuen Einträge mit Namen und
+Kategorie — höchstens zwölf, darunter **Alle N anzeigen**. Ein Klick auf einen Namen zeigt den
+Eintrag im Inventar. Darunter stehen **Als gesehen markieren** und **Zuletzt als gesehen
+markiert** mit dem Zeitpunkt; ist nichts neu, steht dort „Nichts Neues.“
+
+**Als gesehen markieren** steht auch in der Symbolleiste der Übersicht, solange etwas neu ist.
+Es ändert nichts an den Einträgen — „Neu seit letztem Blick“ beginnt nur wieder bei null
+([Kapitel 2](02-das-inventar.md#neu-seit-letztem-blick)).
 
 ## Hintergrund
 
@@ -105,7 +169,9 @@ Löscht man eine App, bleiben ihre Einstellungen, Caches und Daten in `~/Library
 
 Beim ersten Öffnen prüft LaunchKeeper, welche Apps **wirklich** weg sind — in den
 Programme-Ordnern, bei LaunchServices und bei Spotlight („Prüfe, welche Apps wirklich weg sind —
-LaunchServices, Spotlight, App-Ordner …“). Das dauert etwa eine halbe Minute.
+LaunchServices, Spotlight, App-Ordner …“). Das dauert etwa eine halbe Minute. Bis dahin zeigt die
+[Übersicht](#übersicht) unter **Zustand** die Kachel **App-Reste** mit „?“ (seit 1.6); ein Klick
+darauf öffnet diese Ansicht.
 
 Jede Zeile nennt die Bundle-ID, die Größe und das Urteil. Gezeigt wird zunächst nur, was
 nachweislich zu einer gelöschten App gehört (Urteil `gone`, orange).
@@ -127,6 +193,7 @@ Einstellungen grafischer Apps) gilt ein Ordner nicht als App-Rest.
 
 **Auch vorhandene/unklare zeigen** in der Symbolleiste listet zusätzlich alles, was nicht
 eindeutig weg ist — nützlich, wenn du wissen willst, warum etwas **nicht** angeboten wird.
+**Alle ankreuzen** (seit 1.6, ⇧⌘A) kreuzt auch dann nur die Apps an, die wirklich weg sind.
 
 **Neu prüfen** sucht die App-Reste noch einmal. Das Inventar liest es nicht neu ein; dafür ist
 **Neu einlesen** (⌘R) da.
@@ -193,6 +260,10 @@ Quarantäne liegt, gegebenenfalls „Paketbeleg vergessen — Kopie liegt in der
 
 In der Symbolleiste:
 
+- **Alle ankreuzen (N)** (seit 1.6, ⇧⌘A) — setzt das Häkchen bei allen Einträgen, die eines
+  haben und noch nicht in der Warteschlange stehen. Rechts stehen dann **Aus der Quarantäne
+  wiederherstellen** und **Endgültig löschen**
+  ([Kapitel 8](08-quarantaene-und-rueckwege.md#mehrere-einträge-über-die-warteschlange-löschen)).
 - **Fällige löschen… (N)** (seit 1.5) — nur, wenn etwas fällig ist. Nach einer Rückfrage, die
   nennt, wie viel Platz höchstens frei wird, löscht es die fälligen Einträge endgültig — ohne
   Rückweg. Mehr dazu unten.
@@ -225,9 +296,12 @@ und fragt nach Touch ID.
 
 ### Endgültig löschen
 
-**Endgültig löschen…** ist die einzige echte Löschung in der App — ein Eintrag nach dem anderen,
-nie über Häkchen oder die Warteschlange; nur fällige Einträge lassen sich seit 1.5 nach einer
-Rückfrage in einem Zug löschen (siehe unten). Das Blatt zeigt erst den Plan: einen Schritt, der den
+Endgültig löschen ist die einzige echte Löschung in der App. Am einzelnen Eintrag geht es
+mit **Endgültig löschen…** in der Detailspalte; fällige Einträge lassen sich seit 1.5 nach einer
+Rückfrage in einem Zug löschen (siehe unten), angekreuzte seit 1.6 über die Warteschlange, die
+vor dem Lauf noch einmal nachfragt
+([Kapitel 8](08-quarantaene-und-rueckwege.md#mehrere-einträge-über-die-warteschlange-löschen)).
+Das Blatt des einzelnen Eintrags zeigt erst den Plan: einen Schritt, der den
 Ordner des Eintrags löscht, und wie viele Pfade dabei verschwinden. Darüber steht rot
 „Nicht wiederherstellbar: Die Dateien dieses Eintrags werden gelöscht, nicht in den Papierkorb
 gelegt. Es gibt danach keinen Rückweg.“ Ausgeführt wird nur mit einem Klick auf **Endgültig
@@ -284,7 +358,9 @@ zählt die neuen und geänderten Einträge, die nicht von LaunchKeeper selbst st
 
 In jeder Ansicht haben die Zeilen ein Häkchen. Markierst du welche, steht oben auf der
 Detailspalte das **Auswahlfeld** („N markiert“) mit **Zur Warteschlange hinzufügen** und den
-passenden Aktionen; **Markierung aufheben** nimmt die Häkchen wieder weg. In der Warteschlange
+passenden Aktionen; **Markierung aufheben** nimmt die Häkchen wieder weg. **Alle ankreuzen**
+(seit 1.6, ⇧⌘A) in der Symbolleiste setzt die Häkchen aller Zeilen, die die Ansicht gerade
+zeigt. In der Warteschlange
 rechnest du alles mit **Plan prüfen** durch und führst es mit **Alle ausführen** aus — mit einer einzigen Touch-ID-Abfrage für den ganzen Lauf. Die
 Zahl hinter **Warteschlange** zählt die offenen Einträge. Alles Weitere in
 [Kapitel 6](06-die-warteschlange.md).

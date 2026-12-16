@@ -66,7 +66,8 @@ struct ContentView: View {
                 case .watch: WatchPane(selection: $selectedRecord)
                 case .queue: QueuePane(selection: $selectedQueueItem)
                 case .history: HistoryPane()
-                case .all, .orphans, .category:
+                case .overview: OverviewPane()
+                case .all, .recent, .orphans, .category:
                     InventoryTable(selectedKey: $store.selectedKey, sortOrder: $sortOrder)
                         .searchable(text: $store.search, placement: .toolbar, prompt: "Name, Label, Pfad, Team …")
                 }
@@ -146,7 +147,8 @@ struct ContentView: View {
     /// Whether a row is selected whose detail `singleDetail` can show.
     private var hasSingleDetail: Bool {
         switch store.selection {
-        case .all, .orphans, .category: return store.row(for: store.selectedKey) != nil
+        case .overview: return false
+        case .all, .recent, .orphans, .category: return store.row(for: store.selectedKey) != nil
         case .receipts: return store.receipts?.rows.contains { $0.id == selectedPackage } == true
         case .leftovers: return leftovers.candidates.contains { $0.bundleIdentifier == selectedLeftover }
         case .background: return selectedBackground != nil
@@ -160,7 +162,9 @@ struct ContentView: View {
     /// The detail of the one selected row.
     @ViewBuilder private var singleDetail: some View {
         switch store.selection {
-        case .all, .orphans, .category:
+        case .overview:
+            OverviewAside()
+        case .all, .recent, .orphans, .category:
             if let row = store.row(for: store.selectedKey) { DetailView(row: row) } else { nothingSelected }
         case .receipts:
             if let row = store.receipts?.rows.first(where: { $0.id == selectedPackage }) {
@@ -219,8 +223,15 @@ struct SidebarView: View {
         @Bindable var store = store
         ScrollViewReader { proxy in
         List(selection: $store.selection) {
+            // First (v2 Phase 4): what there is to do, before any list.
+            Label("Übersicht", systemImage: "square.grid.2x2")
+                .tag(SidebarSelection.overview).id(SidebarSelection.overview)
             Section("Inventar") {
                 row(.all, "Alle Einträge", "list.bullet")
+                // Only while something is new — an always-empty row would be noise.
+                if store.recentCount > 0 || store.selection == .recent {
+                    row(.recent, "Neu seit letztem Blick", "sparkles")
+                }
                 row(.orphans, "Verwaist", "exclamationmark.triangle")
             }
             Section("Kategorien") {
@@ -336,7 +347,18 @@ struct InventoryTable: View {
                 Text(row.path).lineLimit(1).truncationMode(.middle).foregroundStyle(.secondary)
             }
         }
+        .toolbar {
+            TickAllButton(ids: store.visibleRows.map(\.id).filter { queue.item(for: .entry(key: $0)) == nil }, set: \.entries, marks: marks)
+            if store.selection == .recent {
+                Button { store.markAllSeen() } label: { Label("Als gesehen markieren", systemImage: "checkmark.circle") }
+                    .help("Als gesehen markieren — „Neu seit letztem Blick“ beginnt wieder bei null. An den Einträgen ändert das nichts.")
+            }
+        }
         .overlay {
+            if store.selection == .recent && store.recentCount == 0 && !store.rows.isEmpty {
+                ContentUnavailableView("Nichts Neues", systemImage: "sparkles",
+                                       description: Text("Seit dem letzten „Als gesehen markieren“ ist kein Autostart-Eintrag dazugekommen."))
+            }
             if store.rows.isEmpty && !store.isScanning {
                 ContentUnavailableView("Noch kein Inventar", systemImage: "tray",
                                        description: Text("⌘R liest ein, was auf diesem Mac automatisch startet."))

@@ -78,7 +78,8 @@ organized by chapter and searchable.
 
 Right after launch, LaunchKeeper reads the **inventory** — everything that starts automatically
 on this Mac. Meanwhile, the **status bar** at the bottom of the window says
-“Reading the inventory …”.
+“Reading the inventory …”; the **Overview**, which the window opens on since 1.6, shows
+“Reading the inventory …” as well until it is there.
 
 > **The very first scan can take minutes.** Part of the inventory comes from macOS's Background
 > Task Management (BTM for short). If the service behind it has been idle for a while, it
@@ -100,13 +101,22 @@ minimized in the Dock.
 
 Three columns:
 
-- **On the left**, the sidebar: under **Inventory**, “All entries” and “Orphaned”, below them the
-  **Categories** that occur on this Mac, then the **Views** (Background, Packages, App leftovers,
-  Quarantine, Watch), and at the very bottom, under **Batch processing**, the **Queue**. The
-  number after a row says how many entries it holds.
-- **In the middle**, the list of entries — or, for a view, its own list.
+- **On the left**, the sidebar: at the very top the **Overview** (since 1.6), under
+  **Inventory** “All entries”, “Orphaned” and — only while something is new — “New since last
+  look”, below them the **Categories** that occur on this Mac, then the **Views** (Background,
+  Packages, App leftovers, Quarantine, Watch), and at the very bottom, under **Batch
+  processing**, the **Queue** and the **History**. The number after a row says how many entries
+  it holds.
+- **In the middle**, the list of entries — or, for a view, its own list; for the Overview, its
+  tiles.
 - **On the right**, the detail column: what the selected entry means and what you can do. With
-  nothing selected, it says “Nothing selected”.
+  nothing selected, it says “Nothing selected”; next to the Overview it lists the new entries.
+
+Since 1.6 the window opens on the **Overview**, no longer on “All entries”. Under **To do** it
+shows what deserves your attention right now — new entries, orphans, items with a problem, due
+quarantine entries, app leftovers — and under **State** how the inventory, the quarantine, the
+watch, the helper and Full Disk Access are doing. A click on a tile opens the list behind it
+([chapter 3](03-the-views.md#overview)).
 
 ### The toolbar
 
@@ -120,7 +130,8 @@ At the top right are three buttons, from the left:
 
 The icons show the **current state**; the tooltip says what a click does. Next to them is the
 **search field**. Some views bring their own buttons — for example **Only with missing files**
-for packages ([chapter 3](03-the-views.md)).
+for packages ([chapter 3](03-the-views.md)) and, since 1.6 in every view with checkboxes,
+**Tick all** (⇧⌘A, [chapter 6](06-the-queue.md#tick-all)).
 
 ### The status bar at the bottom
 

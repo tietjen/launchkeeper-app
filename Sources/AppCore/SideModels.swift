@@ -252,6 +252,16 @@ public final class QuarantineModel {
         case restored
     }
 
+    /// Whether the app can act on an entry from a list of ticked rows: it
+    /// still holds something, and it is not an entry of the user's
+    /// quarantine that moved something outside the home (only root puts
+    /// that back, and the helper restores only its own entries).
+    public func isMarkable(_ entry: QuarantineManifest) -> Bool {
+        let holding = holding(of: entry)
+        guard holding != .restored, holding != .empty else { return false }
+        return isSystemEntry(entry) || !entry.moves.contains { !$0.original.hasPrefix(NSHomeDirectory() + "/") }
+    }
+
     /// What an entry holds right now.
     /// - Parameter entry: A listed entry.
     /// - Returns: Its holding, by the presence of each quarantined path.

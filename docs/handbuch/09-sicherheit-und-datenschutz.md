@@ -183,7 +183,7 @@ in [Kapitel 5](05-eintraege-aendern.md#app-reste-und-der-festplattenvollzugriff)
 
 | | Verlässt den Mac? |
 |---|---|
-| Inventar, Ansichten, Beobachtung, Warteschlange | **nein**, alles lokal |
+| Übersicht, Inventar, „Neu seit letztem Blick“, Ansichten, Beobachtung, Warteschlange | **nein**, alles lokal |
 | Mitteilungen | nein — sie gehen an die Mitteilungszentrale von macOS |
 | Updates suchen | ja: zu GitHub, wo der Update-Katalog der neuesten Version liegt. Ab Werk sucht LaunchKeeper selbst; abschalten unter Einstellungen › **Updates** › **Automatisch nach Updates suchen**. **Nach Updates suchen …** im App-Menü fragt, wenn du es wählst |
 | Hash für VirusTotal | **nein** — **Hash kopieren** legt die SHA-256-Prüfsumme nur in die Zwischenablage. Ob du sie bei VirusTotal einfügst, entscheidest du |
@@ -206,11 +206,12 @@ Die Kommandozeile `launchkeeper` enthält selbst keinen Netzwerkcode.
 | `~/Library/Application Support/launchkeeper/` | deine Quarantäne, Sicherungen, Kopien von Konfigurationsdateien |
 | `/Library/Application Support/launchkeeper/` | dasselbe für das Hilfsprogramm (root) |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | die Warteschlange, nur für dich lesbar |
+| `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | welche Einträge du schon gesehen hast — für „Neu seit letztem Blick“ (seit 1.6): nur die Schlüssel der Einträge und der Zeitpunkt; nur für dich lesbar angelegt (0600, Ordner 0700), wird nie gesendet |
 
 Das Protokoll hält fest, **was** mit **welchem** Eintrag geschah und mit welchem Ergebnis. Das
 Protokoll nennt den Schlüssel des Eintrags — bei crontab-Zeilen enthält der die Befehlszeile (und
-damit, was darin steht). Derselbe Schlüssel steht auch in der Warteschlange (`queue.json`) und in
-`watch.log`.
+damit, was darin steht). Derselbe Schlüssel steht auch in der Warteschlange (`queue.json`), in
+`seen.json` und in `watch.log`.
 
 ## Die Grenzen
 

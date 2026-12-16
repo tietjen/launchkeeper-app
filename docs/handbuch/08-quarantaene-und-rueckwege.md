@@ -160,6 +160,9 @@ Zum gewählten Eintrag stehen rechts:
 
 ### Symbolleiste
 
+- **Alle ankreuzen (N)** (seit 1.6, ⇧⌘A) setzt das Häkchen bei allen Einträgen, die eines haben
+  und noch nicht in der Warteschlange stehen; N zählt, wie viele das noch sind. Ausgeführt wird
+  dabei nichts ([Kapitel 6](06-die-warteschlange.md#alle-ankreuzen)).
 - **Fällige löschen… (N)** (seit 1.5) erscheint nur, wenn etwas fällig ist; N ist die Zahl der
   fälligen Einträge, die sich so löschen lassen — die, die nur root löschen darf, zählen nicht
   mit. Solange die Warteschlange läuft, ist der Knopf gesperrt. Er fragt erst nach
@@ -179,9 +182,11 @@ Seit LaunchKeeperKit 0.13.1 entstehen keine neuen leeren Einträge mehr: Verschi
 nichts, behält der Kern auch keinen Eintrag. Vorher legte jeder erneute Versuch einen leeren
 Eintrag mit dem Stand `applied-fail` an; diese alten räumt **Leere Einträge entfernen** weg.
 
-Mehrere Einträge auf einmal: Häkchen setzen, rechts **Aus der Quarantäne wiederherstellen**,
-dann in der [Warteschlange](06-die-warteschlange.md) ausführen — Einträge des Systems mit einer
-einzigen Touch-ID-Abfrage.
+Mehrere Einträge auf einmal: Häkchen setzen — einzeln oder mit **Alle ankreuzen** —, rechts
+**Aus der Quarantäne wiederherstellen** oder, seit 1.6, **Endgültig löschen** wählen, dann in
+der [Warteschlange](06-die-warteschlange.md) ausführen — Einträge des Systems mit einer einzigen
+Touch-ID-Abfrage. Zum Löschen siehe
+[unten](#mehrere-einträge-über-die-warteschlange-löschen).
 
 ### Wer was wiederherstellt
 
@@ -229,10 +234,14 @@ restore <Name>` im Terminal.
 ## Endgültig löschen
 
 Einen Eintrag der Quarantäne endgültig zu löschen ist die einzige echte Löschung in LaunchKeeper.
-Danach gibt es keinen Rückweg mehr. Deshalb geschieht es nur ausdrücklich und einen Eintrag nach
-dem anderen — in der App oder im Terminal. Die eine Ausnahme (seit 1.5): Einträge, die
-[fällig](#fällig--ein-vorschlag-mehr-nicht) sind, kannst du in der App nach einer Rückfrage
-[in einem Zug löschen](#fällige-einträge-in-einem-zug-löschen).
+Danach gibt es keinen Rückweg mehr. Deshalb geschieht es nur ausdrücklich — in der App oder im
+Terminal. In der App gibt es drei Wege:
+
+- am einzelnen Eintrag mit **Endgültig löschen…** ([unten](#in-der-app)),
+- für alle [fälligen](#fällig--ein-vorschlag-mehr-nicht) Einträge nach einer Rückfrage
+  [in einem Zug](#fällige-einträge-in-einem-zug-löschen) (seit 1.5),
+- für angekreuzte Einträge [über die Warteschlange](#mehrere-einträge-über-die-warteschlange-löschen)
+  (seit 1.6), die vor dem Lauf noch einmal nachfragt.
 
 ### In der App
 
@@ -249,14 +258,16 @@ Detailspalte des gewählten Eintrags. Der Knopf öffnet das gewohnte Blatt:
   Hilfsprogramm geht. Die Eingabetaste löst diesen Knopf nicht aus; es braucht einen bewussten
   Klick.
 
-Es gibt dafür keine Häkchen und keinen Platz in der Warteschlange. Auch wiederhergestellte
-Einträge lassen sich löschen; dann verschwindet, was von ihnen noch übrig ist.
+Auch wiederhergestellte Einträge lassen sich so löschen; dann verschwindet, was von ihnen noch
+übrig ist. Mehrere Einträge auf einmal gehen seit 1.6 über Häkchen und die Warteschlange
+([unten](#mehrere-einträge-über-die-warteschlange-löschen)); bis 1.5 gab es dafür weder Häkchen
+noch einen Platz in der Warteschlange.
 
 ### Wer was löscht
 
 | Eintrag | Endgültig löschen |
 |---|---|
-| in der Ablage **des Systems** | das Hilfsprogramm, nach Touch ID oder Passwort — jedes Mal (bei **Fällige löschen…** einmal für alle) |
+| in der Ablage **des Systems** | das Hilfsprogramm, nach Touch ID oder Passwort — jedes Mal (bei **Fällige löschen…** und in der Warteschlange einmal für alle) |
 | in **deiner** Ablage, durch und durch deiner | die App selbst, ohne Administratorrechte und ohne Touch ID |
 | in **deiner** Ablage, mit Dateien, die nur root löschen darf | **nur im Terminal** |
 
@@ -341,6 +352,38 @@ Unter der Einleitung steht danach, was geschehen ist:
 Die Kommandozeile löscht nicht gesammelt: `launchkeeper quarantine list --due` zeigt die fälligen
 Einträge, gelöscht wird dort einer nach dem anderen.
 
+### Mehrere Einträge über die Warteschlange löschen
+
+Seit 1.6 lassen sich angekreuzte Einträge gesammelt löschen — nicht nur die fälligen:
+
+1. **Häkchen setzen**, einzeln oder mit **Alle ankreuzen (N)** (⇧⌘A) in der Symbolleiste. Ein
+   Häkchen haben dieselben Einträge wie bisher: nicht die leeren, nicht die wiederhergestellten
+   und nicht die, die nur im Terminal zurückgehen.
+2. In der rechten Spalte unter **Zur Warteschlange hinzufügen** **Endgültig löschen** wählen —
+   der Knopf steht dort neben **Aus der Quarantäne wiederherstellen**. Der Zähler („n von m“)
+   zeigt, wie viele der angekreuzten Einträge dabei sind: Einträge, die nur das Terminal löschen
+   kann, bleiben draußen ([oben](#wer-was-löscht)). Gezählt wird nur, was noch ein Häkchen haben
+   kann — ein Eintrag, der inzwischen wiederhergestellt wurde, fällt heraus. Darunter steht: „Endgültig löschen hat keinen
+   Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.“
+3. In der [Warteschlange](06-die-warteschlange.md) **Plan prüfen** und **Alle ausführen**. Vor
+   einem Lauf, der solche Aufträge enthält, fragt sie noch einmal — „Mehrere Aufträge löschen
+   endgültig“ oder „1 Auftrag löscht endgültig“ — und nennt die Einträge beim Namen (bis zu
+   acht, danach „und N weitere“). Erst **Alle ausführen** in dieser Rückfrage startet. Die
+   Eingabetaste auf **Alle ausführen** löscht deshalb nie ungefragt, und gelöscht wird genau
+   das, was du bestätigt hast: Ein nicht bestätigter Auftrag wird abgelehnt („nicht bestätigt —
+   endgültiges Löschen läuft nur nach deiner Bestätigung“)
+   ([Kapitel 6](06-die-warteschlange.md#rückfrage-vor-endgültigem-löschen)).
+
+Wer löscht, ist dasselbe wie am einzelnen Eintrag: Einträge der Ablage des Systems löscht das
+Hilfsprogramm — mit **einer** Touch-ID-Abfrage für den ganzen Lauf, wie in der Warteschlange
+üblich —, deine eigenen die App selbst. Je Eintrag ist es dieselbe geprüfte Löschung wie bei
+**Endgültig löschen…**.
+
+**Und „Fällige löschen…“?** Das bleibt, wie es ist: Es löscht nur die fälligen Einträge, direkt
+aus der Ansicht, nach seiner eigenen Rückfrage. Über Häkchen und Warteschlange wählst du selbst,
+welche Einträge gehen — gleich, wie alt sie sind —, und erledigst das Löschen zusammen mit
+anderen Aufträgen in einem Lauf.
+
 ### Im Terminal
 
 ```bash
@@ -401,7 +444,8 @@ Befehl, der den alten Stand aus dieser Kopie wiederherstellt.
 Nach einem Lauf der Warteschlange legt **Rückwege hinzufügen** für alles, was in dieser Sitzung
 erledigt wurde, den Rückweg als neue Einträge an: **Deaktivieren** ↔ **Wieder aktivieren**, und
 **Aus der Quarantäne wiederherstellen** für alles, was in die Quarantäne ging. Für gelöschte
-verwaiste Startdateien gibt es dort keinen Eintrag — deren Rückweg ist die Sicherung oben.
+verwaiste Startdateien gibt es dort keinen Eintrag — deren Rückweg ist die Sicherung oben. Was
+über die Warteschlange endgültig gelöscht wurde (seit 1.6), hat keinen Rückweg.
 Einzelheiten in [Kapitel 6](06-die-warteschlange.md#aufräumen-und-rückwege).
 
 ## Weiter

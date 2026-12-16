@@ -19,6 +19,23 @@ column: “N selected” and below it **Add to queue**. If you have also clicked
 explanation still appears below; you can move the divider between them. That way you can read up
 on a single entry while the selection stays in place.
 
+### Tick all
+
+Since 1.6 the toolbar of every view with checkboxes — the lists of the inventory,
+**Background**, **Packages**, **App leftovers** and **Quarantine** — has the button **Tick all
+(N)**, shortcut **⇧⌘A**. It ticks every row the view **shows right now** that can be ticked and
+is not in the queue yet. N counts how many those still are; with nothing left to tick, the
+button is grayed out.
+
+- **Filter and search narrow it.** What the search, a category or a button like **Only with
+  missing files** hides is not ticked. In **Orphaned** you tick all orphaned entries this way,
+  after a search only the hits.
+- **Nothing runs.** The button only sets checkboxes. As usual, the selection panel on the right
+  then offers the actions that fit the ticked rows; nothing runs before the queue.
+- **In App leftovers only what is really gone.** Even with **Also show present/unclear** on,
+  the button ticks only apps that are provably deleted.
+- **Clear selection** in the selection panel removes the checkmarks again.
+
 ### What is offered
 
 Under **Add to queue** there is one button per action, with a counter, for example
@@ -31,7 +48,7 @@ same rules.
 | Inventory, categories, Background | **Disable**, **Enable again**, **Remove**, **Move into quarantine** — depending on the entry |
 | Packages | **Uninstall package** |
 | App leftovers | **Move leftovers into quarantine** |
-| Quarantine | **Restore from quarantine** |
+| Quarantine | **Restore from quarantine**, since 1.6 also **Delete for good** |
 
 If there is no automatic action for any of the selected entries, it says “None of the selected
 entries has an automatic action.” Entries whose switch macOS manages itself are collected in the
@@ -41,6 +58,13 @@ anything about those.
 
 A row in **Background** stands for all **Components** of an app. If you select it, its components
 land in the queue individually; the counter then counts components, not rows.
+
+In the **Quarantine**, since 1.6, **Delete for good** is offered next to **Restore from
+quarantine**. That button leaves out entries only the Terminal can delete — the counter shows
+it (“n of m”). Only entries that can still have a checkbox count: an entry that has been
+restored meanwhile drops out. Below it says: “Deleting for good has no way back. The queue asks
+once more before it runs.” More [below](#confirmation-before-deleting-for-good) and in
+[chapter 8](08-quarantine-and-undo.md#deleting-several-entries-through-the-queue).
 
 After the click you see “N added to the queue” with the button **Open queue**. The checkboxes
 used are cleared — in other views too, if the same entry was selected there as well. **Clear
@@ -196,6 +220,26 @@ After the run, LaunchKeeper reads the inventory, the quarantine, and the app lef
 The [watch](07-watch.md) lists everything the run changed as “by LaunchKeeper” and does not report
 it.
 
+### Confirmation before deleting for good
+
+Since 1.6 the queue can hold **Delete for good** items — the only ones with no way back. If a
+run contains such items, the queue asks once more after the click on **Run all** (or **↩**):
+
+- **“Several items delete for good”** (for a single one “1 item deletes for good”).
+- Below it the quarantine entries are listed **by name**: “Deleted from the quarantine for good: … This cannot be restored. The other items run along as usual.”
+  Up to eight names are given, then “and N more”.
+- Only **Run all** in this confirmation starts the run; **Cancel** leaves everything as it is.
+
+Return on **Run all** therefore never deletes unasked. Without such items the run starts as
+before, with no confirmation. Entries of the system quarantine are deleted by the helper — with
+the one Touch ID prompt for the whole run.
+
+**Exactly what you confirmed is deleted.** A **Delete for good** item that was not confirmed for
+this run is refused: “not confirmed — deleting for good only runs after your confirmation”. A
+confirmation holds for one run. An item that was refused or failed in an earlier run is asked
+about again at the next attempt — and so is everything that comes from the saved queue after a
+restart.
+
 ## Cleaning up and ways back
 
 Below the list are three buttons:
@@ -207,7 +251,8 @@ Below the list are three buttons:
   ([above](#failed-or-refused)).
 - **Add ways back (N)** puts the way back into the queue for every action that was done **in this
   session**: **Disable** ↔ **Enable again**, and for everything that went into the quarantine,
-  **Restore from quarantine**. The button only appears when there are such ways back.
+  **Restore from quarantine**. The button only appears when there are such ways back. There is
+  none for **Delete for good**.
 
 > Ways back exist only for runs in this session. A “done” that comes from the saved queue after a
 > restart proves nothing about the state of the Mac — LaunchKeeper offers no way back for it. In

@@ -31,9 +31,13 @@ einer ist, und unter **Geplante Aufgaben**, weil er zeitgesteuert läuft.
 
 ## Die Seitenleiste
 
-Ganz oben unter **Inventar**:
+Ganz oben steht seit 1.6 die **Übersicht** — die Startseite, mit der sich das Fenster öffnet
+([Kapitel 3](03-die-ansichten.md#übersicht)). Darunter unter **Inventar**:
 
 - **Alle Einträge** — alles, was LaunchKeeper gefunden hat.
+- **Neu seit letztem Blick** (seit 1.6) — was dazugekommen ist, seit du das Inventar zuletzt als
+  gesehen markiert hast. Die Zeile erscheint nur, solange etwas neu ist
+  ([unten](#neu-seit-letztem-blick)).
 - **Verwaist** — Einträge, deren Programm oder Datei fehlt. Typische Reste deinstallierter
   Software.
 
@@ -179,6 +183,64 @@ Als Apples Eintrag gilt, was ein Label mit `com.apple.` trägt und als Teil von 
 Springst du von woanders zu einem ausgeblendeten Eintrag — etwa aus der Ansicht **Hintergrund**
 oder über eine Mitteilung —, blendet LaunchKeeper Apples Einträge dafür von selbst ein.
 
+## Neu seit letztem Blick
+
+Seit 1.6 merkt sich LaunchKeeper, welche Autostart-Einträge du schon gesehen hast. Was danach
+dazukommt, zählt als **neu** — bis du **Als gesehen markieren** wählst.
+
+Wo es steht:
+
+- als Kachel **Neu seit letztem Blick** auf der [Übersicht](03-die-ansichten.md#übersicht), mit
+  der Zahl und dem Tag, seit dem gezählt wird,
+- als Zeile **Neu seit letztem Blick** in der Seitenleiste unter **Inventar** — nur solange
+  etwas neu ist,
+- mit Namen in der rechten Spalte neben der Übersicht; ein Klick auf einen Namen zeigt den
+  Eintrag im Inventar.
+
+Die Liste hinter der Zeile ist ein Ausschnitt des Inventars: dieselben Spalten, dieselbe
+Detailspalte, dieselben Häkchen. Die Zahl richtet sich wie alle Zahlen der Seitenleiste nach
+**Apple ausblenden**.
+
+**Als gesehen markieren** steht in der Symbolleiste der Übersicht (solange etwas neu ist) und
+der Liste **Neu seit letztem Blick**, außerdem in der rechten Spalte neben der Übersicht. Danach
+beginnt „Neu seit letztem Blick“ wieder bei null; die Zeile in der Seitenleiste verschwindet, und
+die rechte Spalte nennt unter **Zuletzt als gesehen markiert** den Zeitpunkt.
+
+> **Als gesehen markieren ändert nichts an den Einträgen.** Es wird nichts deaktiviert, nichts
+> entfernt und nichts freigegeben — LaunchKeeper merkt sich nur, dass du hingesehen hast.
+
+Gesehen ist nur, was du sehen konntest: Neue Einträge, die **Apple ausblenden** gerade verbirgt,
+bleiben neu. Blendest du Apples Einträge später ein, stehen sie noch unter „Neu seit letztem
+Blick“.
+
+Was du dazu wissen solltest:
+
+- **Der Anfang.** Das erste Einlesen nach der Installation von 1.6 setzt nur den Ausgangspunkt:
+  Neu ist dann nichts. Sonst wäre beim ersten Start alles „neu“, was auf dem Mac ist.
+- **Ohne Beobachtung.** „Neu seit letztem Blick“ vergleicht jedes Einlesen mit dem, was du
+  gesehen hast. Die [Beobachtung](07-beobachtung.md) muss dafür nicht eingeschaltet sein — ohne
+  sie fällt Neues eben erst beim nächsten Einlesen auf.
+- **Auch Eigenes zählt.** Ein Eintrag, den LaunchKeeper selbst wiederherstellt, ist danach
+  ebenfalls neu — anders als in der Beobachtung, die eigene Änderungen nicht meldet.
+- **Nur Neues.** Geänderte und verschwundene Einträge zählen hier nicht; dafür ist die
+  Beobachtung da.
+- **Netzwerkdienste kommen nicht immer wieder.** Ein Programm, das Verbindungen annimmt, steht
+  nur im Inventar, solange es läuft. Hast du es einmal gesehen, wird es nicht bei jedem Neustart
+  des Programms wieder als neu gemeldet.
+- **Nach einem unvollständigen Einlesen** ([unten](#wenn-das-inventar-unvollständig-ist)) werden
+  die Einträge der Quelle, die nicht geantwortet hat, später nicht als neu gemeldet.
+
+Welche Einträge du gesehen hast, steht in
+
+```
+~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json
+```
+
+Die Datei enthält nur die Schlüssel der Einträge und den Zeitpunkt, wird nur für dich lesbar
+angelegt (0600, der Ordner 0700) und nie irgendwohin gesendet ([Kapitel 9](09-sicherheit-und-datenschutz.md#was-wo-liegt)).
+Fehlt sie oder lässt sie sich nicht lesen, setzt das nächste vollständige Einlesen einen neuen
+Ausgangspunkt.
+
 ## Neu einlesen: ⌘R und ⇧⌘R
 
 | Kürzel | Menü | Was passiert |
@@ -204,7 +266,8 @@ der Netzwerkverbindungen —, fehlt ihr Teil im Inventar. Die Statusleiste unten
 
 Das passiert am häufigsten, wenn du die Touch-ID-Abfrage für die Hintergrundaufgaben abbrichst.
 **⇧⌘R** versucht es noch einmal. Solange die Meldung steht, fehlen der Liste Einträge — „nicht da“
-heißt dann nicht „nicht vorhanden“.
+heißt dann nicht „nicht vorhanden“. Auf der [Übersicht](03-die-ansichten.md#übersicht) steht so
+lange die Kachel **Inventar unvollständig** (seit 1.6).
 
 ## Weiter
 

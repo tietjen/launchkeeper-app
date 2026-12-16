@@ -92,6 +92,11 @@ enum HelpContent {
 
     private static var views: [HelpSection] {
         [
+            HelpSection(title: String(localized: "Übersicht"), blocks: [
+                .text(String(localized: "Ganz oben in der Seitenleiste steht die **Übersicht** — die Startseite. Unter **Zu tun** erscheint nur, was deine Aufmerksamkeit verdient: neue Einträge, Verwaistes, Aufträge mit Problem, Fälliges in der Quarantäne, App-Reste. Ein Klick auf eine Kachel öffnet die Liste dahinter. Steht dort **Nichts zu tun**, ist alles in Ordnung. **Zustand** zeigt Inventar, Quarantäne, Beobachtung, Hilfsprogramm und Festplattenvollzugriff.")),
+                .item(symbol: "sparkles", color: .orange, title: String(localized: "Neu seit letztem Blick"),
+                      text: String(localized: "LaunchKeeper merkt sich, welche Einträge du schon gesehen hast. Was danach dazukommt, zählt als neu — bis du **Als gesehen markieren** wählst. Das ändert nichts an den Einträgen.")),
+            ]),
             HelpSection(blocks: [
                 .text(String(localized: "Unter **Ansichten** in der Seitenleiste ordnen eigene Bereiche das Inventar so, wie man darüber nachdenkt:")),
                 .item(symbol: "switch.2", color: .accentColor, title: String(localized: "Hintergrund"),
@@ -163,6 +168,8 @@ enum HelpContent {
         [
             HelpSection(title: String(localized: "Sammeln"), blocks: [
                 .text(String(localized: "In jeder Ansicht haben die Zeilen ein Häkchen. Sobald eines gesetzt ist, zeigt die rechte Spalte die passenden Aktionen mit einem Zähler wie „3 von 4“ (nicht jede Aktion passt zu jedem Eintrag) und legt sie mit einem Klick in die **Warteschlange**. Eingereihte Zeilen tragen statt des Häkchens ein Warteschlangen-Symbol; ein Klick darauf nimmt sie wieder heraus.")),
+                .item(symbol: "checklist.checked", color: .accentColor, title: String(localized: "Alle ankreuzen (⇧⌘A)"),
+                      text: String(localized: "Setzt das Häkchen bei allen Zeilen, die die Ansicht gerade zeigt — ein Filter oder die Suche grenzt also ein, was angekreuzt wird. In der Quarantäne bietet die rechte Spalte dann **Wiederherstellen** und **Endgültig löschen** an; vor dem endgültigen Löschen fragt die Warteschlange noch einmal nach.")),
             ]),
             HelpSection(title: String(localized: "Ausführen"), blocks: [
                 .item(symbol: "checklist", color: .accentColor, title: String(localized: "Plan prüfen"),
@@ -210,6 +217,7 @@ enum HelpContent {
                 .keys([
                     (keys: "⌘R", meaning: String(localized: "Neu einlesen (schnell)")),
                     (keys: "⇧⌘R", meaning: String(localized: "Vollständig neu einlesen, auch die Hintergrundaufgaben")),
+                    (keys: "⇧⌘A", meaning: String(localized: "Alle Zeilen der Ansicht ankreuzen")),
                     (keys: "⌥⌘E", meaning: String(localized: "Basis- oder Expertenmodus")),
                     (keys: "⌘,", meaning: String(localized: "Einstellungen: Hilfsprogramm, Beobachtung, Updates, Einführung")),
                     (keys: "⌘?", meaning: String(localized: "Diese Hilfe")),

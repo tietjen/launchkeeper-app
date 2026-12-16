@@ -5,6 +5,67 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.6.0] — 2026-12-16
+
+Needs LaunchKeeperKit 0.16.0. The helper stays at 0.3.0.
+
+### Added
+- **Overview.** A start page at the top of the sidebar. **To do** shows a
+  tile only when something is behind it: an incomplete inventory, entries
+  that are new since the last look, orphaned entries, queue items with a
+  problem (failed or refused), open queue items (including those to be done
+  by hand), due quarantine entries with their size and the threshold, app
+  leftovers, and a helper that waits for approval or still runs an old
+  version. A click on a tile opens the list behind the number. With nothing
+  to show it says **Nothing to do**. **State** is always there: inventory
+  (entries, last read), quarantine (entries, size), watch (on or off,
+  noticed foreign changes), helper and Full Disk Access. The right column
+  lists the new entries by name; a click shows the entry in the inventory.
+- **New since last look.** LaunchKeeper remembers which startup entries you
+  have already seen. Whatever appears later counts as new until you choose
+  **Mark as seen** — in the toolbar of the overview and of the list, and in
+  the right column. That changes nothing about the entries. The sidebar row
+  under Inventory appears only while something is new. The first scan after
+  the update only sets the starting point. It works with the watch off, and
+  entries LaunchKeeper restores itself count too. New entries that **Hide
+  Apple** currently hides stay new; network listeners are not reported
+  again each time their program restarts; after an incomplete scan the
+  entries of the source that did not answer are not reported as new later.
+  The seen entries are kept in
+  `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json`
+  — entry keys only, created readable for the user only (0600, folder
+  0700), never sent anywhere.
+- **Tick all (N)**, ⇧⌘A, in the toolbar of every view with tick boxes
+  (inventory lists, Background, Packages, App leftovers, Quarantine): ticks
+  every row the view shows right now that can be ticked and is not in the
+  queue yet — a filter or the search narrows it. In App leftovers it ticks
+  only apps that are really gone, even when present and unclear ones are
+  shown. Nothing runs; the right column offers the fitting actions as
+  before.
+- **Deleting quarantine entries for good as a batch.** With ticked
+  quarantine entries the right column offers **Delete for good** next to
+  **Restore from quarantine**. Entries only the Terminal can delete are
+  left out, and only entries that still have a tick box count. Entries of
+  the system's quarantine go through the helper with the run's single
+  Touch ID prompt. This complements **Delete Due Entries…**, which deletes
+  only due entries directly.
+- **The queue confirms what cannot be undone.** Before a run that contains
+  **Delete for good** items it asks once more and names the quarantine
+  entries that will be deleted (up to eight, then “and N more”), so Return
+  on **Run all** never deletes unasked. Exactly the confirmed items are
+  deleted: one that was not confirmed for this run is refused (“not
+  confirmed — deleting for good only runs after your confirmation”). An
+  item that was refused or failed earlier, and a queue reloaded after a
+  restart, are asked about again.
+
+### Changed
+- The window opens on the overview instead of “Alle Einträge” (All
+  entries).
+- The app leftovers check still runs only when the view is opened. Until
+  then the overview shows a tile **App leftovers** with “?” under
+  **State**; a click opens the view and starts the check (about half a
+  minute).
+
 ## [1.5.0] — 2026-12-16
 
 Needs LaunchKeeperKit 0.16.0. The helper is now 0.3.0: after the update the

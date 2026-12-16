@@ -27,27 +27,33 @@ final class Marks {
     /// Quarantine entries, by name.
     var quarantine: Set<String> = []
 
+    /// Ticks rows of one view — "Alle ankreuzen" passes the rows the view
+    /// shows right now, so a filter or a search narrows what gets ticked.
+    func tick(_ ids: some Sequence<String>, in set: ReferenceWritableKeyPath<Marks, Set<String>>) {
+        self[keyPath: set].formUnion(ids)
+    }
+
     /// Ticked items of the view a sidebar selection shows.
     func count(for selection: SidebarSelection) -> Int {
         switch selection {
-        case .all, .orphans, .category: return entries.count
+        case .all, .recent, .orphans, .category: return entries.count
         case .background: return background.count
         case .receipts: return packages.count
         case .leftovers: return leftovers.count
         case .quarantine: return quarantine.count
-        case .watch, .queue, .history: return 0
+        case .overview, .watch, .queue, .history: return 0
         }
     }
 
     /// Clears the ticks of the view a sidebar selection shows.
     func clear(for selection: SidebarSelection) {
         switch selection {
-        case .all, .orphans, .category: entries.removeAll()
+        case .all, .recent, .orphans, .category: entries.removeAll()
         case .background: background.removeAll()
         case .receipts: packages.removeAll()
         case .leftovers: leftovers.removeAll()
         case .quarantine: quarantine.removeAll()
-        case .watch, .queue, .history: break
+        case .overview, .watch, .queue, .history: break
         }
     }
 }
@@ -182,6 +188,7 @@ enum QueueOptions {
 /// The detail column while items are ticked: how many, which actions are
 /// possible for how many of them, and "add to the queue".
 struct BatchPanel: View {
+    @Environment(QuarantineModel.self) private var quarantine
     let selection: SidebarSelection
     @Environment(Marks.self) private var marks
     @Environment(InventoryStore.self) private var store
@@ -198,7 +205,7 @@ struct BatchPanel: View {
             }
             Section("Zur Warteschlange hinzufügen") {
                 switch selection {
-                case .all, .orphans, .category, .background:
+                case .all, .recent, .orphans, .category, .background:
                     entryButtons(keys: entryKeys, origin: originName)
                 case .receipts:
                     addButton(title: String(localized: "Paket deinstallieren"),
@@ -211,11 +218,26 @@ struct BatchPanel: View {
                                   QueueItem(target: .leftovers(bundleID: $0), title: $0, origin: originName, action: .leftovers(bundleID: $0))
                               }, of: marks.leftovers.count)
                 case .quarantine:
+                    // Only what still has a tick box: a tick outlives its row
+                    // when the entry was restored meanwhile (review S5).
+                    let ticked = quarantine.entries.filter { marks.quarantine.contains($0.name) && quarantine.isMarkable($0) }
+                        .sorted { $0.name < $1.name }
                     addButton(title: String(localized: "Aus der Quarantäne wiederherstellen"),
-                              items: marks.quarantine.sorted().map {
-                                  QueueItem(target: .quarantine(name: $0), title: $0, origin: originName, action: .restore(quarantine: $0))
+                              items: ticked.map {
+                                  QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
+                                            action: .restore(quarantine: $0.name))
                               }, of: marks.quarantine.count)
-                case .watch, .queue, .history:
+                    // Only entries the app can delete: the rest (root-owned
+                    // files in the user's quarantine) is the Terminal's.
+                    addButton(title: String(localized: "Endgültig löschen"),
+                              items: ticked.filter { !quarantine.needsTerminal.contains($0.name) }
+                                  .map {
+                                      QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
+                                                action: .purge(quarantine: $0.name, system: quarantine.isSystemEntry($0)))
+                                  }, of: marks.quarantine.count)
+                    Text("Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.")
+                        .font(.caption).foregroundStyle(.secondary)
+                case .overview, .watch, .queue, .history:
                     EmptyView()
                 }
             }
@@ -247,7 +269,9 @@ struct BatchPanel: View {
     /// The name of the current view, stored with each queue item.
     private var originName: String {
         switch selection {
+        case .overview: return String(localized: "Übersicht")
         case .all: return String(localized: "Alle Einträge")
+        case .recent: return String(localized: "Neu seit letztem Blick")
         case .orphans: return String(localized: "Verwaist")
         case .category(let category): return category.localizedTitle
         case .background: return String(localized: "Hintergrund")
@@ -299,6 +323,28 @@ struct BatchPanel: View {
     }
 }
 
+/// Toolbar button "Alle ankreuzen": ticks every row the view shows right
+/// now that can be ticked (TJ 2026-12-16). The batch panel in the right
+/// column then offers what fits the ticked rows.
+struct TickAllButton: View {
+    /// The tickable rows as shown — filtered, searched, not yet in the queue.
+    let ids: [String]
+    /// The view's set of ticks.
+    let set: ReferenceWritableKeyPath<Marks, Set<String>>
+    /// Passed in, like for `MarkBox`: toolbar content reads no environment of its own.
+    let marks: Marks
+
+    var body: some View {
+        let open = ids.filter { !marks[keyPath: set].contains($0) }
+        Button { marks.tick(open, in: set) } label: {
+            Label("Alle ankreuzen (\(open.count))", systemImage: "checklist.checked")
+        }
+        .keyboardShortcut("a", modifiers: [.command, .shift])
+        .disabled(open.isEmpty)
+        .help("Alle ankreuzen (⇧⌘A) — setzt das Häkchen bei allen Zeilen, die diese Ansicht gerade zeigt. Rechts stehen dann die Aktionen, die zu ihnen passen; ausgeführt wird erst in der Warteschlange.")
+    }
+}
+
 // MARK: - The queue
 
 /// The work queue: every queued action with its switchable choice, the
@@ -312,6 +358,10 @@ struct QueuePane: View {
     @Environment(LeftoversModel.self) private var leftovers
     @Binding var selection: QueueItem.ID?
     @State private var confirmClear = false
+    /// The items that delete for good, as shown in the question before the
+    /// run (Return on "Alle ausführen" must never delete unasked). The run
+    /// gets exactly these ids; the model refuses any other irreversible item.
+    @State private var confirmIrreversible: [QueueItem]?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -392,6 +442,14 @@ struct QueuePane: View {
         .onChange(of: store.lastScan) { _, _ in tickOffManual() }
         .onChange(of: helper.isReady) { _, _ in updatePrivileged() }
         .onChange(of: helper.version) { _, _ in updatePrivileged() }
+        .confirmationDialog(confirmIrreversible?.count == 1 ? String(localized: "1 Auftrag löscht endgültig")
+                                                            : String(localized: "Mehrere Aufträge löschen endgültig"),
+                            isPresented: Binding(get: { confirmIrreversible != nil }, set: { if !$0 { confirmIrreversible = nil } }),
+                            presenting: confirmIrreversible) { final in
+            Button("Alle ausführen", role: .destructive) { Task { await run(confirmed: Set(final.map(\.id))) } }
+        } message: { final in
+            Text(Self.irreversibleQuestion(final))
+        }
         .confirmationDialog("Warteschlange leeren?", isPresented: $confirmClear) {
             Button("Leeren — nichts wird ausgeführt", role: .destructive) { queue.clear() }
         }
@@ -490,7 +548,10 @@ struct QueuePane: View {
                 .help("Plan prüfen — rechnet für alle offenen Einträge in einem Durchgang durch, was geschehen würde, ohne etwas zu ändern. Zeigt, welche Schritte Administratorrechte brauchen und was abgelehnt würde.")
                 .disabled(!queue.items.contains { $0.status != .done && !$0.isManual } || queue.phase != .idle)
                 .fixedSize()
-            Button(needsTouchID ? "Alle ausführen (Touch ID)" : "Alle ausführen") { Task { await run() } }
+            Button(needsTouchID ? "Alle ausführen (Touch ID)" : "Alle ausführen") {
+                let final = queue.irreversibleOpen
+                if final.isEmpty { Task { await run() } } else { confirmIrreversible = final }
+            }
                 .keyboardShortcut(.defaultAction)
                 .help("Alle ausführen — führt alle offenen automatischen Einträge aus. Schritte mit Administratorrechten zuerst, zusammen mit nur einer Touch-ID-Abfrage; ein Fehler hält die übrigen nicht an.")
                 .disabled(!queue.items.contains { !$0.isFinished && !$0.isManual } || queue.phase != .idle)
@@ -526,13 +587,27 @@ struct QueuePane: View {
         queue.stopPrivileged = usable ? { HelperClient.stopBatch() } : nil
     }
 
+    /// What the question before a run with irreversible items says: the
+    /// quarantine entries by the name in the action — that is what gets
+    /// deleted, whatever title the stored queue shows (review 2026-12-16, S6).
+    static func irreversibleQuestion(_ items: [QueueItem]) -> String {
+        let names = items.compactMap { item -> String? in
+            if case .purge(let name, _) = item.action { return QuarantineDetail.shortName(name) }
+            return item.title
+        }
+        let shown = names.prefix(8).joined(separator: ", ")
+        let list = names.count > 8 ? String(localized: "\(shown) und \(names.count - 8) weitere") : shown
+        return String(localized: "Endgültig aus der Quarantäne gelöscht wird: \(list). Das lässt sich nicht wiederherstellen. Die übrigen Aufträge laufen wie gewohnt mit.")
+    }
+
     /// Runs the queue as LaunchKeeper's own action (the watch labels its
     /// changes, no notifications), then reads the views again once.
-    private func run() async {
+    /// - Parameter confirmed: The irreversible items the user confirmed for this run.
+    private func run(confirmed: Set<QueueItem.ID> = []) async {
         helper.refresh()
         updatePrivileged()
         watch.ownActionStarted()
-        await queue.execute()
+        await queue.execute(confirmedIrreversible: confirmed)
         watch.ownActionFinished()   // also rescans the inventory (one scan for the whole run)
         quarantine.reload()
         await leftovers.reload()

@@ -8,6 +8,14 @@ Hintergrundaufgabe einrichtet.
 Die Beobachtung liest nur. Sie verhindert nichts, sondern meldet, was geschehen ist; was du dann
 tust, entscheidest du in der Detailspalte des Eintrags.
 
+> **Nicht dasselbe wie „Neu seit letztem Blick“.** Seit 1.6 führt die Übersicht, was
+> dazugekommen ist, seit du das Inventar zuletzt als gesehen markiert hast — auch ohne
+> eingeschaltete Beobachtung, weil dafür nur Einlesen mit Einlesen verglichen wird
+> ([Kapitel 2](02-das-inventar.md#neu-seit-letztem-blick)). Die Beobachtung meldet dagegen,
+> während es geschieht, auch mit geschlossenem Fenster, und auch Änderungen an vorhandenen
+> Einträgen. Ob sie läuft und was sie bemerkt hat, zeigt die Kachel **Beobachtung** der
+> [Übersicht](03-die-ansichten.md#übersicht).
+
 ## Einschalten
 
 Zwei Wege, beide schalten dasselbe:

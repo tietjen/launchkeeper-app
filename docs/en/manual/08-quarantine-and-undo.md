@@ -161,6 +161,9 @@ For the selected entry, the right-hand side shows:
 
 ### Toolbar
 
+- **Tick all (N)** (since 1.6, ⇧⌘A) ticks every entry that has a checkbox and is not in the
+  queue yet; N counts how many those still are. Nothing runs
+  ([chapter 6](06-the-queue.md#tick-all)).
 - **Delete Due Entries… (N)** (since 1.5) appears only when something is due; N is the number of
   due entries that can be deleted this way — those only root may delete do not count. While the queue is running, the button is disabled. It asks first and then deletes
   all due entries for good — see
@@ -178,8 +181,10 @@ Since LaunchKeeperKit 0.13.1 no new empty entries appear: if a run moves nothing
 no entry either. Before, every retry added an empty entry with the state `applied-fail`;
 **Remove empty entries** clears those old ones away.
 
-Several entries at once: set the checkboxes, on the right choose **Restore from quarantine**, then
-run it in the [queue](06-the-queue.md) — system entries with a single Touch ID prompt.
+Several entries at once: set the checkboxes — one by one or with **Tick all** —, on the right
+choose **Restore from quarantine** or, since 1.6, **Delete for good**, then run it in the
+[queue](06-the-queue.md) — system entries with a single Touch ID prompt. For deleting see
+[below](#deleting-several-entries-through-the-queue).
 
 ### Who restores what
 
@@ -225,10 +230,14 @@ restore <name>` in Terminal.
 ## Deleting for good
 
 Deleting a quarantine entry for good is the only real deletion in LaunchKeeper. Afterwards there
-is no way back. That is why it happens only explicitly and one entry at a time — in the app or in
-Terminal. The one exception (since 1.5): entries that are
-[due](#due--a-suggestion-nothing-more) can be deleted in the app, after a confirmation,
-[in one go](#deleting-due-entries-in-one-go).
+is no way back. That is why it happens only explicitly — in the app or in Terminal. The app has
+three ways:
+
+- for a single entry with **Delete for good…** ([below](#in-the-app)),
+- for all [due](#due--a-suggestion-nothing-more) entries, after a confirmation,
+  [in one go](#deleting-due-entries-in-one-go) (since 1.5),
+- for ticked entries [through the queue](#deleting-several-entries-through-the-queue)
+  (since 1.6), which asks once more before the run.
 
 ### In the app
 
@@ -243,14 +252,16 @@ the selected entry. The button opens the usual sheet:
 - **Delete for good** runs it — “Delete for good (Touch ID)” when it goes through the helper.
   Return does not trigger this button; it takes a deliberate click.
 
-There are no checkboxes for it and no place in the queue. Restored entries can be deleted too;
-then whatever is left of them goes.
+Restored entries can be deleted this way too; then whatever is left of them goes. Several
+entries at once go, since 1.6, through checkboxes and the queue
+([below](#deleting-several-entries-through-the-queue)); up to 1.5 there were neither checkboxes
+nor a place in the queue for it.
 
 ### Who deletes what
 
 | Entry | Delete for good |
 |---|---|
-| in **the system's** store | the helper, after Touch ID or password — every time (with **Delete Due Entries…** once for all) |
+| in **the system's** store | the helper, after Touch ID or password — every time (with **Delete Due Entries…** and in the queue once for all) |
 | in **your** store, yours through and through | the app itself, without administrator rights and without Touch ID |
 | in **your** store, with files only root may delete | **Terminal only** |
 
@@ -330,6 +341,35 @@ Afterwards a line below the introduction says what happened:
 The command line has no bulk delete: `launchkeeper quarantine list --due` shows the due entries,
 and they are deleted there one by one.
 
+### Deleting several entries through the queue
+
+Since 1.6 ticked entries can be deleted together — not only the due ones:
+
+1. **Set the checkboxes**, one by one or with **Tick all (N)** (⇧⌘A) in the toolbar. The same
+   entries as before have a checkbox: not the empty ones, not the restored ones and not those
+   that only go back in Terminal.
+2. In the right column, under **Add to queue**, choose **Delete for good** — the button is next
+   to **Restore from quarantine**. The counter (“n of m”) shows how many of the ticked entries
+   are included: entries only the Terminal can delete stay out ([above](#who-deletes-what)).
+   Only what can still have a checkbox counts — an entry restored meanwhile drops out. Below it
+   says: “Deleting for good has no way back. The queue asks once more before it runs.”
+3. In the [queue](06-the-queue.md), **Check plan** and **Run all**. Before a run that contains
+   such items it asks once more — “Several items delete for good” or “1 item deletes for good”
+   — and lists the entries by name (up to eight, then “and N more”). Only **Run all** in this
+   confirmation starts the run. Return on **Run all** therefore never deletes unasked, and
+   exactly what you confirmed is deleted: an item that was not confirmed is refused (“not
+   confirmed — deleting for good only runs after your confirmation”)
+   ([chapter 6](06-the-queue.md#confirmation-before-deleting-for-good)).
+
+Who deletes is the same as for a single entry: entries of the system's store are deleted by the
+helper — with **one** Touch ID prompt for the whole run, as usual in the queue —, your own by
+the app itself. For each entry it is the same checked deletion as with **Delete for good…**.
+
+**And “Delete Due Entries…”?** It stays as it is: it deletes only the due entries, directly
+from the view, after its own confirmation. With checkboxes and the queue you choose yourself
+which entries go — whatever their age — and do the deleting together with other items in one
+run.
+
 ### In Terminal
 
 ```bash
@@ -389,7 +429,8 @@ command that restores the old state from this copy.
 After a queue run, **Add ways back** creates new entries with the way back for everything that was
 done in this session: **Disable** ↔ **Enable again**, and **Restore from quarantine** for everything
 that went into the quarantine. There is no entry there for deleted orphaned launch files — their
-way back is the backup above. Details in [chapter 6](06-the-queue.md#cleaning-up-and-ways-back).
+way back is the backup above. What was deleted for good through the queue (since 1.6) has no
+way back. Details in [chapter 6](06-the-queue.md#cleaning-up-and-ways-back).
 
 ## Next
 

@@ -17,6 +17,24 @@ darunter **Zur Warteschlange hinzufügen**. Hast du zusätzlich eine Zeile angek
 darunter weiterhin deren Erklärung; die Trennlinie dazwischen lässt sich verschieben. So kannst
 du einen einzelnen Eintrag nachlesen, während die Auswahl stehen bleibt.
 
+### Alle ankreuzen
+
+Seit 1.6 steht in der Symbolleiste jeder Ansicht mit Häkchen — in den Listen des Inventars, in
+**Hintergrund**, **Pakete**, **App-Reste** und **Quarantäne** — der Knopf **Alle ankreuzen (N)**,
+Kürzel **⇧⌘A**. Er setzt das Häkchen bei allen Zeilen, die die Ansicht **gerade zeigt**, die
+sich ankreuzen lassen und die noch nicht in der Warteschlange stehen. N zählt, wie viele das
+noch sind; ist nichts mehr anzukreuzen, ist der Knopf ausgegraut.
+
+- **Filter und Suche grenzen ein.** Was die Suche, eine Kategorie oder ein Knopf wie **Nur mit
+  fehlenden Dateien** ausblendet, wird nicht angekreuzt. In **Verwaist** kreuzt du so alle
+  verwaisten Einträge an, nach einer Suche nur die Treffer.
+- **Es wird nichts ausgeführt.** Der Knopf setzt nur Häkchen. Rechts steht danach wie sonst das
+  Auswahlfeld mit den Aktionen, die zu den angekreuzten Zeilen passen; ausgeführt wird erst in
+  der Warteschlange.
+- **In App-Reste nur, was wirklich weg ist.** Auch mit **Auch vorhandene/unklare zeigen** kreuzt
+  der Knopf nur die Apps an, die nachweislich gelöscht sind.
+- **Markierung aufheben** im Auswahlfeld nimmt die Häkchen wieder weg.
+
 ### Was angeboten wird
 
 Unter **Zur Warteschlange hinzufügen** steht je Aktion ein Knopf mit einem Zähler, etwa
@@ -29,7 +47,7 @@ anbietet — dieselbe Prüfung, dieselben Regeln.
 | Inventar, Kategorien, Hintergrund | **Deaktivieren**, **Wieder aktivieren**, **Entfernen**, **In die Quarantäne verschieben** — je nach Eintrag |
 | Pakete | **Paket deinstallieren** |
 | App-Reste | **Reste in die Quarantäne verschieben** |
-| Quarantäne | **Aus der Quarantäne wiederherstellen** |
+| Quarantäne | **Aus der Quarantäne wiederherstellen**, seit 1.6 auch **Endgültig löschen** |
 
 Gibt es für keinen markierten Eintrag eine automatische Aktion, steht dort „Für keinen der
 markierten Einträge gibt es eine automatische Aktion.“ Einträge, deren Schalter macOS selbst
@@ -39,6 +57,14 @@ nicht auf — an denen soll niemand etwas ändern.
 
 Eine Zeile in **Hintergrund** steht für alle **Komponenten** einer App. Markierst du sie, landen
 deren Komponenten einzeln in der Warteschlange; der Zähler zählt dann Komponenten, nicht Zeilen.
+
+In der **Quarantäne** steht seit 1.6 neben **Aus der Quarantäne wiederherstellen** auch
+**Endgültig löschen**. Einträge, die nur das Terminal löschen kann, lässt dieser Knopf aus —
+der Zähler zeigt es („n von m“). Gezählt werden nur Einträge, die noch ein Häkchen haben können:
+Ein Eintrag, der inzwischen wiederhergestellt wurde, fällt heraus. Darunter steht: „Endgültig löschen hat keinen Rückweg. Die
+Warteschlange fragt vor dem Ausführen noch einmal nach.“ Mehr dazu
+[unten](#rückfrage-vor-endgültigem-löschen) und in
+[Kapitel 8](08-quarantaene-und-rueckwege.md#mehrere-einträge-über-die-warteschlange-löschen).
 
 Nach dem Klick steht „N zur Warteschlange hinzugefügt“ mit dem Knopf **Warteschlange öffnen**.
 Die verwendeten Häkchen verschwinden — auch in anderen Ansichten, wenn derselbe Eintrag dort
@@ -204,6 +230,28 @@ Nach dem Lauf liest LaunchKeeper das Inventar, die Quarantäne und die App-Reste
 Die [Beobachtung](07-beobachtung.md) führt alles, was der Lauf geändert hat, als „durch
 LaunchKeeper“ und meldet es nicht.
 
+### Rückfrage vor endgültigem Löschen
+
+Seit 1.6 können in der Warteschlange Aufträge **Endgültig löschen** stehen — die einzigen ohne
+Rückweg. Enthält ein Lauf solche Aufträge, fragt die Warteschlange nach dem Klick auf **Alle
+ausführen** (oder **↩**) noch einmal nach:
+
+- **„Mehrere Aufträge löschen endgültig“** (bei einem einzigen „1 Auftrag löscht endgültig“).
+- Darunter stehen die Einträge der Quarantäne **beim Namen**: „Endgültig aus der Quarantäne gelöscht wird: … Das lässt sich nicht wiederherstellen. Die übrigen Aufträge laufen wie gewohnt mit.“
+  Genannt werden bis zu acht Namen, danach „und N weitere“.
+- Erst **Alle ausführen** in dieser Rückfrage startet den Lauf; **Abbrechen** lässt alles, wie
+  es ist.
+
+Die Eingabetaste auf **Alle ausführen** löscht deshalb nie ungefragt. Ohne solche Aufträge
+startet der Lauf wie bisher ohne Rückfrage. Einträge der Quarantäne des Systems löscht das
+Hilfsprogramm — mit der einen Touch-ID-Abfrage für den ganzen Lauf.
+
+**Gelöscht wird genau das, was du bestätigt hast.** Ein Auftrag **Endgültig löschen**, der für
+diesen Lauf nicht bestätigt wurde, wird abgelehnt: „nicht bestätigt — endgültiges Löschen läuft
+nur nach deiner Bestätigung“. Eine Bestätigung gilt für einen Lauf. Ein Auftrag, der in einem
+früheren Lauf abgelehnt wurde oder fehlgeschlagen ist, wird beim nächsten Versuch wieder
+abgefragt — ebenso alles, was nach einem Neustart aus der gespeicherten Warteschlange kommt.
+
 ## Aufräumen und Rückwege
 
 Unter der Liste stehen drei Knöpfe:
@@ -216,7 +264,7 @@ Unter der Liste stehen drei Knöpfe:
 - **Rückwege hinzufügen (N)** legt für jede Aktion, die **in dieser Sitzung** erledigt wurde, den
   Weg zurück in die Warteschlange: **Deaktivieren** ↔ **Wieder aktivieren**, und für alles, was in
   die Quarantäne gewandert ist, **Aus der Quarantäne wiederherstellen**. Der Knopf erscheint nur,
-  wenn es solche Rückwege gibt.
+  wenn es solche Rückwege gibt. Für **Endgültig löschen** gibt es keinen.
 
 > Rückwege gibt es nur für Läufe dieser Sitzung. Ein „erledigt“, das nach einem Neustart aus der
 > gespeicherten Warteschlange kommt, beweist nichts über den Zustand des Macs — dafür bietet

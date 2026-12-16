@@ -33,9 +33,12 @@ under **Scheduled**, because it runs on a schedule.
 
 ## The sidebar
 
-At the very top, under **Inventory**:
+At the very top, since 1.6, is the **Overview** — the start page the window opens on
+([chapter 3](03-the-views.md#overview)). Below it, under **Inventory**:
 
 - **All entries** — everything LaunchKeeper found.
+- **New since last look** (since 1.6) — what has appeared since you last marked the inventory
+  as seen. The row only appears while something is new ([below](#new-since-last-look)).
 - **Orphaned** — entries whose program or file is missing. Typical leftovers of uninstalled
   software.
 
@@ -178,6 +181,62 @@ to **you** instead of the system, it stays visible — then it is not part of ma
 If you jump to a hidden entry from somewhere else — for example from the **Background** view or
 from a notification — LaunchKeeper shows Apple's entries again by itself.
 
+## New since last look
+
+Since 1.6 LaunchKeeper remembers which startup entries you have already seen. Whatever appears
+after that counts as **new** — until you choose **Mark as seen**.
+
+Where it shows:
+
+- as the tile **New since last look** on the [Overview](03-the-views.md#overview), with the
+  number and the day counting started,
+- as the row **New since last look** in the sidebar under **Inventory** — only while something
+  is new,
+- by name in the right column next to the Overview; a click on a name shows the entry in the
+  inventory.
+
+The list behind the row is a slice of the inventory: the same columns, the same detail column,
+the same checkboxes. Like every number in the sidebar, the count follows **Hide Apple**.
+
+**Mark as seen** is in the toolbar of the Overview (while something is new) and of the list
+**New since last look**, and in the right column next to the Overview. After that, “New since
+last look” starts again at zero; the row in the sidebar disappears, and the right column shows
+the time under **Last marked as seen**.
+
+> **Mark as seen changes nothing about the entries.** Nothing is disabled, nothing removed and
+> nothing approved — LaunchKeeper only remembers that you have looked.
+
+Seen is only what you could see: new entries that **Hide Apple** currently hides stay new. If
+you show Apple's entries later, they are still under “New since last look”.
+
+What else to know:
+
+- **The beginning.** The first scan after installing 1.6 only sets the starting point: nothing
+  is new then. Otherwise everything on the Mac would be “new” at the first launch.
+- **Without the watch.** “New since last look” compares every scan with what you have seen. The
+  [watch](07-watch.md) does not have to be on for that — without it, new entries simply show up
+  with the next scan.
+- **LaunchKeeper's own count too.** An entry LaunchKeeper restores itself is new afterwards as
+  well — unlike in the watch, which does not report its own changes.
+- **Only new ones.** Changed and vanished entries do not count here; that is what the watch is
+  for.
+- **Network services don't keep coming back.** A program that accepts connections is in the
+  inventory only while it runs. Once you have seen it, it is not reported as new again every
+  time the program restarts.
+- **After an incomplete scan** ([below](#when-the-inventory-is-incomplete)), the entries of the
+  source that did not answer are not reported as new later.
+
+Which entries you have seen is kept in
+
+```
+~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json
+```
+
+The file holds only the keys of the entries and the time, is created readable by you only
+(0600, the folder 0700) and is never sent anywhere
+([chapter 9](09-security-and-privacy.md#where-things-are-kept)). If it is missing or cannot be
+read, the next complete scan sets a new starting point.
+
 ## Rescan: ⌘R and ⇧⌘R
 
 | Shortcut | Menu | What happens |
@@ -203,7 +262,8 @@ reports “Inventory incomplete: … — ⇧⌘R tries again” with the sources
 
 This happens most often when you cancel the Touch ID prompt for Background Task Management.
 **⇧⌘R** tries again. As long as the message is showing, entries are missing from the list —
-“not there” then does not mean “does not exist”.
+“not there” then does not mean “does not exist”. On the [Overview](03-the-views.md#overview)
+the tile **Inventory incomplete** shows for as long (since 1.6).
 
 ## Next
 

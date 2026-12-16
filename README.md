@@ -5,7 +5,7 @@ The macOS app for [launchkeeper](https://github.com/tietjen/launchkeeper) —
 a read-only inventory, one gate without bypass, dry-run before every change,
 snapshots/quarantine instead of deletion, verification after every write.
 
-**Status: 1.x — inventory, actions with the privileged helper, queue, watch, built-in help and tour, in-app updates.**
+**Status: 1.x — overview start page, inventory, actions with the privileged helper, queue, watch, history, built-in help and tour, in-app updates.**
 
 ## Documentation
 
@@ -65,8 +65,10 @@ Requirements: macOS 14+, Swift 6 (Xcode 16+).
 
 ## Architecture
 
-- `AppCore` — UI-free logic on top of `LaunchKeeperKit` (loading, filtering, counting); tested.
-- `LaunchKeeperGUI` — the SwiftUI app (installed as `LaunchKeeper.app`): sidebar, table, detail, queue.
+- `AppCore` — UI-free logic on top of `LaunchKeeperKit` (loading, filtering, counting, the
+  overview's tiles and “new since last look”); tested.
+- `LaunchKeeperGUI` — the SwiftUI app (installed as `LaunchKeeper.app`): overview (the start
+  page), sidebar, table, detail, queue.
 - `HelperShared` / `HelperCore` / `LaunchKeeperHelper` — the privileged helper
   (Phase 5): an SMAppService daemon inside the app bundle, reached over XPC with
   code-signing requirements on both sides (team-signed app ↔ team-signed
@@ -100,6 +102,15 @@ Requirements: macOS 14+, Swift 6 (Xcode 16+).
 - Taking away a working entry (kit 0.10, `remove --working`): offered after
   "Deaktivieren" as "In die Quarantäne verschieben" — disabled, then its plist
   moved into the quarantine (restorable in the app), never deleted.
+- Overview (1.6): the window opens on a start page. “Zu tun” shows a tile only when something
+  is behind it (new entries, orphans, queue items with a problem or open, due quarantine
+  entries, app leftovers, the helper); a click opens the list behind the number. “Zustand”
+  always shows inventory, quarantine, watch, helper and Full Disk Access. “Neu seit letztem
+  Blick” compares each scan with the entries already seen
+  (`~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json`, keys only,
+  0600) until “Als gesehen markieren”.
+- Batches (1.6): “Alle ankreuzen” (⇧⌘A) ticks every row a view shows; ticked quarantine entries
+  can be deleted for good through the queue, which names them and asks before the run.
 - Coming: Sparkle updates.
 
 ## Conventions

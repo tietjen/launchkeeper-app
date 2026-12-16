@@ -57,7 +57,9 @@ struct LaunchKeeperApp: App {
     /// Wires store, watch, notifications and router; starts the watch when it was on.
     init() {
         UserDefaults.standard.register(defaults: [WatchSettings.notify: true])
-        let store = InventoryStore()
+        let store = InventoryStore(seen: .standard)
+        // The window opens on the start page (v2 Phase 4).
+        store.selection = .overview
         // Fresh BTM dumps through the helper, without Touch ID, when it is set up.
         store.quietBTMReader = { HelperClient.readBTM() }
         let watch = WatchModel(store: store)

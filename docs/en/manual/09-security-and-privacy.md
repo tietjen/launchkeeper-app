@@ -177,7 +177,7 @@ in [chapter 5](05-changing-entries.md#app-leftovers-and-full-disk-access).
 
 | | Leaves your Mac? |
 |---|---|
-| Inventory, views, watch, queue | **no**, everything is local |
+| Overview, inventory, “New since last look”, views, watch, queue | **no**, everything is local |
 | Notifications | no — they go to macOS's Notification Center |
 | Checking for updates | yes: to GitHub, where the update catalog of the latest version is kept. By default LaunchKeeper checks by itself; switch it off under Settings › **Updates** › **Check for updates automatically**. **Check for Updates …** in the app menu checks when you choose it |
 | Hash for VirusTotal | **no** — **Copy hash** only puts the SHA-256 checksum on the clipboard. Whether you paste it into VirusTotal is up to you |
@@ -200,10 +200,11 @@ The `launchkeeper` command line contains no network code itself.
 | `~/Library/Application Support/launchkeeper/` | your quarantine, backups, copies of configuration files |
 | `/Library/Application Support/launchkeeper/` | the same for the helper (root) |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | the queue, readable only by you |
+| `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | which entries you have already seen — for “New since last look” (since 1.6): only the keys of the entries and the time; created readable only by you (0600, folder 0700), never sent anywhere |
 
 The log records **what** happened to **which** entry and with what result. The log names the
 entry's key — for crontab lines, that key contains the command line (and with it whatever is in
-it). The same key also appears in the queue (`queue.json`) and in `watch.log`.
+it). The same key also appears in the queue (`queue.json`), in `seen.json` and in `watch.log`.
 
 ## The limits
 

@@ -211,7 +211,7 @@ command** — without `--apply`, the command first shows the plan in the Termina
 | Many changes with administrator rights | the app — one Touch ID prompt for the whole queue |
 | Watching with notifications, even with the window closed | the app |
 | Scripts, nightly comparisons, JSON, CSV | the command line |
-| Deleting from the quarantine for good | the app (**Delete for good…**), one at a time |
+| Deleting from the quarantine for good | the app: one at a time with **Delete for good…**, several since 1.6 through checkboxes and the queue |
 | Deleting due quarantine entries in one go (since 1.5) | **only** the app (**Delete Due Entries…**) |
 | Deleting entries of your store for good that contain files only root may delete | **only** the command line |
 | Putting back entries from your store whose paths lie outside your home folder | **only** the command line |

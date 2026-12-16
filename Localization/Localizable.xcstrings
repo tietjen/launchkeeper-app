@@ -81,6 +81,22 @@
         }
       }
     },
+    "%@ und %lld weitere": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ und %lld weitere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ and %lld more"
+          }
+        }
+      }
+    },
     "%@ — legt %lld von %lld markierten Einträgen in die Warteschlange (nur die, zu denen diese Aktion passt). Ausgeführt wird erst dort.": {
       "localizations": {
         "de": {
@@ -641,6 +657,22 @@
         }
       }
     },
+    "1 Auftrag löscht endgültig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Auftrag löscht endgültig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 item deletes for good"
+          }
+        }
+      }
+    },
     "1 Eintrag belegt": {
       "localizations": {
         "de": {
@@ -913,6 +945,22 @@
         }
       }
     },
+    "Alle %lld anzeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle %lld anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all %lld"
+          }
+        }
+      }
+    },
     "Alle Aktionen": {
       "localizations": {
         "de": {
@@ -973,6 +1021,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "All results"
+          }
+        }
+      }
+    },
+    "Alle Zeilen der Ansicht ankreuzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Zeilen der Ansicht ankreuzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick all rows of the view"
+          }
+        }
+      }
+    },
+    "Alle ankreuzen (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle ankreuzen (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick all (%lld)"
+          }
+        }
+      }
+    },
+    "Alle ankreuzen (⇧⌘A)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle ankreuzen (⇧⌘A)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick all (⇧⌘A)"
+          }
+        }
+      }
+    },
+    "Alle ankreuzen (⇧⌘A) — setzt das Häkchen bei allen Zeilen, die diese Ansicht gerade zeigt. Rechts stehen dann die Aktionen, die zu ihnen passen; ausgeführt wird erst in der Warteschlange.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle ankreuzen (⇧⌘A) — setzt das Häkchen bei allen Zeilen, die diese Ansicht gerade zeigt. Rechts stehen dann die Aktionen, die zu ihnen passen; ausgeführt wird erst in der Warteschlange."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick all (⇧⌘A) — ticks every row this view shows right now. The right column then offers the actions that fit them; nothing runs before the queue."
           }
         }
       }
@@ -1149,6 +1261,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tick off as done"
+          }
+        }
+      }
+    },
+    "Als gesehen markieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als gesehen markieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as seen"
+          }
+        }
+      }
+    },
+    "Als gesehen markieren — „Neu seit letztem Blick“ beginnt wieder bei null. An den Einträgen ändert das nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als gesehen markieren — „Neu seit letztem Blick“ beginnt wieder bei null. An den Einträgen ändert das nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as seen — “New since last look” starts again at zero. The entries themselves are not changed."
           }
         }
       }
@@ -1677,6 +1821,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep"
+          }
+        }
+      }
+    },
+    "Aufträge mit Problem": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufträge mit Problem"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items with a problem"
+          }
+        }
+      }
+    },
+    "Aufträge offen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufträge offen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items open"
           }
         }
       }
@@ -2353,6 +2529,102 @@
         }
       }
     },
+    "Das Hilfsprogramm ist eingerichtet und aktuell (%@).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm ist eingerichtet und aktuell (%@)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper is set up and current (%@)."
+          }
+        }
+      }
+    },
+    "Das Hilfsprogramm ist eingerichtet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm ist eingerichtet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper is set up."
+          }
+        }
+      }
+    },
+    "Das Hilfsprogramm ist nicht eingerichtet. Änderungen auf Systemebene gehen dann nur im Terminal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm ist nicht eingerichtet. Änderungen auf Systemebene gehen dann nur im Terminal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper is not set up. Changes at system level then only work in the Terminal."
+          }
+        }
+      }
+    },
+    "Das Hilfsprogramm muss neu gestartet werden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm muss neu gestartet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper needs a restart."
+          }
+        }
+      }
+    },
+    "Das Hilfsprogramm wartet auf deine Freigabe in den Systemeinstellungen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm wartet auf deine Freigabe in den Systemeinstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper is waiting for your approval in System Settings."
+          }
+        }
+      }
+    },
+    "Das Hilfsprogramm wartet auf deine Freigabe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Hilfsprogramm wartet auf deine Freigabe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper is waiting for your approval."
+          }
+        }
+      }
+    },
     "Das Inventar": {
       "localizations": {
         "de": {
@@ -2385,6 +2657,54 @@
         }
       }
     },
+    "Das Inventar ist unvollständig: %@ hat nicht geantwortet. ⇧⌘R versucht es erneut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Inventar ist unvollständig: %@ hat nicht geantwortet. ⇧⌘R versucht es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The inventory is incomplete: %@ did not answer. ⇧⌘R tries again."
+          }
+        }
+      }
+    },
+    "Das Inventar wird eingelesen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Inventar wird eingelesen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the inventory …"
+          }
+        }
+      }
+    },
+    "Das Inventar wird eingelesen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Inventar wird eingelesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The inventory is being read."
+          }
+        }
+      }
+    },
     "Das Paket %@ wird in derselben Warteschlange deinstalliert — diese Aktion ist dann überflüssig.": {
       "localizations": {
         "de": {
@@ -2397,6 +2717,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The package %@ is uninstalled in the same queue — this action is then unnecessary."
+          }
+        }
+      }
+    },
+    "Das Programm dahinter gibt es nicht mehr. Solche Einträge starten nichts mehr und können weg.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Programm dahinter gibt es nicht mehr. Solche Einträge starten nichts mehr und können weg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The program behind them is gone. Such entries start nothing any more and can go."
           }
         }
       }
@@ -2881,6 +3217,54 @@
         }
       }
     },
+    "Die Beobachtung ist aus: Neue Autostart-Einträge fallen erst beim nächsten Einlesen auf.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Beobachtung ist aus: Neue Autostart-Einträge fallen erst beim nächsten Einlesen auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The watch is off: new startup entries only show up with the next scan."
+          }
+        }
+      }
+    },
+    "Die Beobachtung läuft und hat nichts Fremdes bemerkt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Beobachtung läuft und hat nichts Fremdes bemerkt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The watch is running and has noticed nothing from outside."
+          }
+        }
+      }
+    },
+    "Die Beobachtung läuft. Bemerkte Änderungen, die nicht von LaunchKeeper stammen: %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Beobachtung läuft. Bemerkte Änderungen, die nicht von LaunchKeeper stammen: %lld."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The watch is running. Changes it noticed that were not LaunchKeeper’s: %lld."
+          }
+        }
+      }
+    },
     "Die Beobachtung meldet, wenn etwas Neues automatisch starten will oder sich ein Eintrag ändert — sobald eine Autostart-Stelle geschrieben wird, und alle zehn Minuten vollständig. Was LaunchKeeper selbst geändert hat, wird nur aufgelistet, nicht gemeldet.": {
       "localizations": {
         "de": {
@@ -3005,6 +3389,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Quarantine"
+          }
+        }
+      }
+    },
+    "Die Quarantäne ist leer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quarantäne ist leer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The quarantine is empty."
           }
         }
       }
@@ -3777,6 +4177,22 @@
         }
       }
     },
+    "Endgültig aus der Quarantäne gelöscht wird: %@. Das lässt sich nicht wiederherstellen. Die übrigen Aufträge laufen wie gewohnt mit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig aus der Quarantäne gelöscht wird: %@. Das lässt sich nicht wiederherstellen. Die übrigen Aufträge laufen wie gewohnt mit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted from the quarantine for good: %@. This cannot be restored. The other items run along as usual."
+          }
+        }
+      }
+    },
     "Endgültig löschen": {
       "localizations": {
         "de": {
@@ -3805,6 +4221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete for good (Touch ID)"
+          }
+        }
+      }
+    },
+    "Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting for good has no way back. The queue asks once more before it runs."
           }
         }
       }
@@ -4209,6 +4641,22 @@
         }
       }
     },
+    "Es läuft noch Version %@ des Hilfsprogramms. Nach einem Neustart in den Einstellungen geht wieder alles.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es läuft noch Version %@ des Hilfsprogramms. Nach einem Neustart in den Einstellungen geht wieder alles."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ of the helper is still running. After a restart in Settings everything works again."
+          }
+        }
+      }
+    },
     "Es läuft noch eine ältere Version des Hilfsprogramms (%@). Bis zum Neustart führt LaunchKeeper darüber nichts aus.": {
       "localizations": {
         "de": {
@@ -4401,6 +4849,22 @@
         }
       }
     },
+    "Festplattenvollzugriff: LaunchKeeper kann auch die Reste gelöschter Apps in ~/Library/Containers verschieben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff: LaunchKeeper kann auch die Reste gelöschter Apps in ~/Library/Containers verschieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Disk Access: LaunchKeeper can also move the leftovers of deleted apps in ~/Library/Containers."
+          }
+        }
+      }
+    },
     "Freigaben widerrufen: Systemeinstellungen › Datenschutz & Sicherheit, dort in der passenden Rubrik (z. B. Bedienungshilfen, Festplattenvollzugriff) den Schalter ausschalten.": {
       "localizations": {
         "de": {
@@ -4545,6 +5009,22 @@
         }
       }
     },
+    "Ganz oben in der Seitenleiste steht die **Übersicht** — die Startseite. Unter **Zu tun** erscheint nur, was deine Aufmerksamkeit verdient: neue Einträge, Verwaistes, Aufträge mit Problem, Fälliges in der Quarantäne, App-Reste. Ein Klick auf eine Kachel öffnet die Liste dahinter. Steht dort **Nichts zu tun**, ist alles in Ordnung. **Zustand** zeigt Inventar, Quarantäne, Beobachtung, Hilfsprogramm und Festplattenvollzugriff.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganz oben in der Seitenleiste steht die **Übersicht** — die Startseite. Unter **Zu tun** erscheint nur, was deine Aufmerksamkeit verdient: neue Einträge, Verwaistes, Aufträge mit Problem, Fälliges in der Quarantäne, App-Reste. Ein Klick auf eine Kachel öffnet die Liste dahinter. Steht dort **Nichts zu tun**, ist alles in Ordnung. **Zustand** zeigt Inventar, Quarantäne, Beobachtung, Hilfsprogramm und Festplattenvollzugriff."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At the very top of the sidebar is the **Overview** — the start page. **To do** shows only what deserves your attention: new entries, orphans, items with a problem, due quarantine entries, app leftovers. A click on a tile opens the list behind it. If it says **Nothing to do**, everything is fine. **State** shows the inventory, the quarantine, the watch, the helper and Full Disk Access."
+          }
+        }
+      }
+    },
     "Gatekeeper": {
       "localizations": {
         "de": {
@@ -4605,6 +5085,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cannot run like this: macOS protects %@. LaunchKeeper needs Full Disk Access for it."
+          }
+        }
+      }
+    },
+    "Gelöschte Apps mit zurückgelassenen Dateien: Einstellungen, Caches, App-Daten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöschte Apps mit zurückgelassenen Dateien: Einstellungen, Caches, App-Daten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted apps that left files behind: preferences, caches, app data."
           }
         }
       }
@@ -4993,6 +5489,22 @@
         }
       }
     },
+    "Hilfsprogramm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfsprogramm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helper"
+          }
+        }
+      }
+    },
     "Hilfsprogramm %@": {
       "localizations": {
         "de": {
@@ -5329,6 +5841,22 @@
         }
       }
     },
+    "Im Inventar, zuletzt eingelesen %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Inventar, zuletzt eingelesen %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the inventory, last read %@."
+          }
+        }
+      }
+    },
     "Im Verlauf zeigen": {
       "localizations": {
         "de": {
@@ -5453,6 +5981,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show in Quarantine"
+          }
+        }
+      }
+    },
+    "In der Quarantäne, belegt %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Quarantäne, belegt %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the quarantine, taking up %@."
+          }
+        }
+      }
+    },
+    "In der Quarantäne, älter als %lld Tage, belegt %@. Ein Vorschlag zum Löschen, mehr nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Quarantäne, älter als %lld Tage, belegt %@. Ein Vorschlag zum Löschen, mehr nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the quarantine, older than %lld days, taking up %@. A suggestion to delete, nothing more."
+          }
+        }
+      }
+    },
+    "In der Quarantäne, älter als %lld Tage. Ein Vorschlag zum Löschen, mehr nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Quarantäne, älter als %lld Tage. Ein Vorschlag zum Löschen, mehr nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the quarantine, older than %lld days. A suggestion to delete, nothing more."
+          }
+        }
+      }
+    },
+    "In der Warteschlange fehlgeschlagen oder abgelehnt. Dort steht, warum.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Warteschlange fehlgeschlagen oder abgelehnt. Dort steht, warum."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed or refused in the queue. It says why there."
+          }
+        }
+      }
+    },
+    "In der Warteschlange, noch offen — auch, was von Hand zu erledigen ist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Warteschlange, noch offen — auch, was von Hand zu erledigen ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the queue, still open — including what is to be done by hand."
           }
         }
       }
@@ -5645,6 +6253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inventory"
+          }
+        }
+      }
+    },
+    "Inventar unvollständig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventar unvollständig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventory incomplete"
           }
         }
       }
@@ -5901,6 +6525,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No leftovers found"
+          }
+        }
+      }
+    },
+    "Keine neuen Einträge, nichts Verwaistes, keine offenen Aufträge, nichts Fälliges in der Quarantäne.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine neuen Einträge, nichts Verwaistes, keine offenen Aufträge, nichts Fälliges in der Quarantäne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new entries, nothing orphaned, no open items, nothing due in the quarantine."
           }
         }
       }
@@ -6173,6 +6813,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "LaunchKeeper cannot change this entry."
+          }
+        }
+      }
+    },
+    "LaunchKeeper merkt sich, welche Autostart-Einträge du schon gesehen hast. Was danach dazukommt, gilt als neu — bis du es als gesehen markierst. Auch Einträge, die LaunchKeeper selbst wiederherstellt, zählen dazu.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper merkt sich, welche Autostart-Einträge du schon gesehen hast. Was danach dazukommt, gilt als neu — bis du es als gesehen markierst. Auch Einträge, die LaunchKeeper selbst wiederherstellt, zählen dazu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper remembers which startup entries you have already seen. Whatever appears after that counts as new — until you mark it as seen. Entries LaunchKeeper restores itself count too."
+          }
+        }
+      }
+    },
+    "LaunchKeeper merkt sich, welche Einträge du schon gesehen hast. Was danach dazukommt, zählt als neu — bis du **Als gesehen markieren** wählst. Das ändert nichts an den Einträgen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper merkt sich, welche Einträge du schon gesehen hast. Was danach dazukommt, zählt als neu — bis du **Als gesehen markieren** wählst. Das ändert nichts an den Einträgen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper remembers which entries you have already seen. Whatever appears after that counts as new — until you choose **Mark as seen**. That changes nothing about the entries."
           }
         }
       }
@@ -6689,6 +7361,22 @@
         }
       }
     },
+    "Mehrere Aufträge löschen endgültig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrere Aufträge löschen endgültig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several items delete for good"
+          }
+        }
+      }
+    },
     "Meist hilft ein Neustart des Hilfsprogramms. Danach wird der Plan neu berechnet und du kannst es noch einmal versuchen.": {
       "localizations": {
         "de": {
@@ -7041,6 +7729,22 @@
         }
       }
     },
+    "Neu dazugekommen. Sieh nach, ob du sie kennst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu dazugekommen. Sieh nach, ob du sie kennst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newly appeared. Check whether you know them."
+          }
+        }
+      }
+    },
     "Neu einlesen": {
       "localizations": {
         "de": {
@@ -7117,6 +7821,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check again"
+          }
+        }
+      }
+    },
+    "Neu seit letztem Blick": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu seit letztem Blick"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New since last look"
           }
         }
       }
@@ -7297,6 +8017,38 @@
         }
       }
     },
+    "Nichts Neues": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts Neues"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing new"
+          }
+        }
+      }
+    },
+    "Nichts Neues.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts Neues."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing new."
+          }
+        }
+      }
+    },
     "Nichts geht verloren": {
       "localizations": {
         "de": {
@@ -7377,6 +8129,22 @@
         }
       }
     },
+    "Nichts zu tun": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts zu tun"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to do"
+          }
+        }
+      }
+    },
     "Nichts, dessen App nachweislich fehlt.": {
       "localizations": {
         "de": {
@@ -7453,6 +8221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not read yet"
+          }
+        }
+      }
+    },
+    "Noch nicht geprüft. Ein Klick öffnet die Ansicht und prüft, welche gelöschten Apps Dateien zurückgelassen haben — das dauert etwa eine halbe Minute.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht geprüft. Ein Klick öffnet die Ansicht und prüft, welche gelöschten Apps Dateien zurückgelassen haben — das dauert etwa eine halbe Minute."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked yet. A click opens the view and checks which deleted apps left files behind — that takes about half a minute."
           }
         }
       }
@@ -7633,6 +8417,22 @@
         }
       }
     },
+    "Ob Festplattenvollzugriff erteilt ist, lässt sich gerade nicht feststellen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob Festplattenvollzugriff erteilt ist, lässt sich gerade nicht feststellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether Full Disk Access is granted cannot be told right now."
+          }
+        }
+      }
+    },
     "Oben: Darstellung und Neu einlesen": {
       "localizations": {
         "de": {
@@ -7677,6 +8477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open"
+          }
+        }
+      }
+    },
+    "Ohne Festplattenvollzugriff bleiben Reste in ~/Library/Containers liegen. Alles andere geht ohne.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Festplattenvollzugriff bleiben Reste in ~/Library/Containers liegen. Alles andere geht ohne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Full Disk Access, leftovers in ~/Library/Containers stay where they are. Everything else works without it."
           }
         }
       }
@@ -8193,6 +9009,22 @@
         }
       }
     },
+    "Quarantäne: fällig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarantäne: fällig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarantine: due"
+          }
+        }
+      }
+    },
     "Quelle": {
       "localizations": {
         "de": {
@@ -8593,6 +9425,38 @@
         }
       }
     },
+    "Seit dem %@ dazugekommen. Sieh nach, ob du sie kennst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit dem %@ dazugekommen. Sieh nach, ob du sie kennst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeared since %@. Check whether you know them."
+          }
+        }
+      }
+    },
+    "Seit dem letzten „Als gesehen markieren“ ist kein Autostart-Eintrag dazugekommen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit dem letzten „Als gesehen markieren“ ist kein Autostart-Eintrag dazugekommen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No startup entry has appeared since the last “Mark as seen”."
+          }
+        }
+      }
+    },
     "Selbsttest: welche Quellen antworten": {
       "localizations": {
         "de": {
@@ -8621,6 +9485,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Does LaunchKeeper send data to the internet?"
+          }
+        }
+      }
+    },
+    "Setzt das Häkchen bei allen Zeilen, die die Ansicht gerade zeigt — ein Filter oder die Suche grenzt also ein, was angekreuzt wird. In der Quarantäne bietet die rechte Spalte dann **Wiederherstellen** und **Endgültig löschen** an; vor dem endgültigen Löschen fragt die Warteschlange noch einmal nach.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setzt das Häkchen bei allen Zeilen, die die Ansicht gerade zeigt — ein Filter oder die Suche grenzt also ein, was angekreuzt wird. In der Quarantäne bietet die rechte Spalte dann **Wiederherstellen** und **Endgültig löschen** an; vor dem endgültigen Löschen fragt die Warteschlange noch einmal nach."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticks every row the view shows right now — so a filter or the search narrows what gets ticked. In the Quarantine the right column then offers **Restore** and **Delete for good**; before deleting for good the queue asks once more."
           }
         }
       }
@@ -8829,6 +9709,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "As soon as an autostart location is written to, LaunchKeeper rescans after a few seconds and compares."
+          }
+        }
+      }
+    },
+    "Sobald es da ist, steht hier, was deine Aufmerksamkeit verdient.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobald es da ist, steht hier, was deine Aufmerksamkeit verdient."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once it is there, this page says what deserves your attention."
           }
         }
       }
@@ -10001,6 +10897,22 @@
         }
       }
     },
+    "Was auf diesem Mac gerade deine Aufmerksamkeit verdient — und in welchem Zustand LaunchKeeper selbst ist. Ein Klick auf eine Kachel öffnet die Liste dahinter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was auf diesem Mac gerade deine Aufmerksamkeit verdient — und in welchem Zustand LaunchKeeper selbst ist. Ein Klick auf eine Kachel öffnet die Liste dahinter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What deserves your attention on this Mac right now — and what state LaunchKeeper itself is in. A click on a tile opens the list behind it."
+          }
+        }
+      }
+    },
     "Was heißt „Verwaist“?": {
       "localizations": {
         "de": {
@@ -10209,6 +11121,22 @@
         }
       }
     },
+    "Zeigt den Eintrag im Inventar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt den Eintrag im Inventar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the entry in the inventory."
+          }
+        }
+      }
+    },
     "Zeigt erst den Plan — geändert wird erst nach einem zweiten Klick.": {
       "localizations": {
         "de": {
@@ -10273,6 +11201,22 @@
         }
       }
     },
+    "Zu tun": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu tun"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To do"
+          }
+        }
+      }
+    },
     "Zuerst alle Schritte mit Administratorrechten — mit **einer** Touch-ID-Abfrage, die die Anzahl nennt —, danach die übrigen. Ein Fehler hält die anderen nicht an; **Anhalten** stoppt nach dem laufenden Eintrag.": {
       "localizations": {
         "de": {
@@ -10285,6 +11229,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "First all steps that need administrator rights — with **one** Touch ID prompt that states the count — then the rest. One failure doesn't stop the others; **Stop** halts after the entry currently running."
+          }
+        }
+      }
+    },
+    "Zuletzt als gesehen markiert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt als gesehen markiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last marked as seen"
           }
         }
       }
@@ -11409,6 +12369,22 @@
         }
       }
     },
+    "nicht bestätigt — endgültiges Löschen läuft nur nach deiner Bestätigung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht bestätigt — endgültiges Löschen läuft nur nach deiner Bestätigung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not confirmed — deleting for good only runs after your confirmation"
+          }
+        }
+      }
+    },
     "nicht eingerichtet": {
       "localizations": {
         "de": {
@@ -12215,6 +13191,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Überblick"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "Übersicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht"
           }
         },
         "en": {

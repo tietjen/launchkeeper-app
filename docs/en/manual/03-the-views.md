@@ -4,10 +4,13 @@
 
 The list of all entries answers the question “What starts here?”. For other questions,
 LaunchKeeper has dedicated **views** — in the sidebar under **Views** and, at the very bottom, the
-**Queue**. Each starts with a gray sentence that says what it shows and what you can do there.
+**Queue** and the **History**. At the very top of the sidebar, since 1.6, is the **Overview**:
+the start page that says where there is something to do. Each starts with a gray sentence that
+says what it shows and what you can do there.
 
 | View | The question behind it |
 |---|---|
+| **Overview** (since 1.6) | What deserves my attention right now — and what state is LaunchKeeper itself in? |
 | **Background** | Which app may do what in the background — and why is something off? |
 | **Packages** | What did an installer leave behind? |
 | **App leftovers** | What remained of deleted apps? |
@@ -15,6 +18,68 @@ LaunchKeeper has dedicated **views** — in the sidebar under **Views** and, at 
 | **Watch** | What is new or has changed? |
 | **Queue** | What should be done in one go? |
 | **History** (since 1.4) | What did LaunchKeeper really run — and how did it end? |
+
+## Overview
+
+Since 1.6. The **Overview** is the first entry in the sidebar, and the window opens on it. It
+has two sections, **To do** and **State**. Every tile gives a number or a word and, below it,
+one sentence saying what that means. **A click on a tile opens the list behind the number.**
+The Overview itself changes nothing.
+
+### To do
+
+A tile appears here only when something is behind it — in this order:
+
+| Tile | What it says | A click opens |
+|---|---|---|
+| **Inventory incomplete** | which source did not answer during the scan; ⇧⌘R tries again ([chapter 2](02-the-inventory.md#when-the-inventory-is-incomplete)) | nothing — the tile only informs |
+| **New since last look** | how many entries have appeared since you last marked the inventory as seen ([chapter 2](02-the-inventory.md#new-since-last-look)) | the list **New since last look** in the inventory |
+| **Orphaned** | how many entries point to a program that no longer exists | **Orphaned** in the inventory |
+| **Items with a problem** | what failed or was refused in the queue ([chapter 6](06-the-queue.md#failed-or-refused)) | the **Queue** |
+| **Items open** | what is in the queue and has not run yet — including what you are to do by hand and have not ticked off | the **Queue** |
+| **Quarantine: due** | how many entries are older than the threshold, the threshold in days and — once measured — what they take up; a suggestion to delete, nothing more ([below](#due-entries)) | the **Quarantine** |
+| **App leftovers** | how many deleted apps left files behind — only after the app leftovers have been checked (see [State](#state)) | **App leftovers** |
+| **Helper** | the helper is waiting for your approval in System Settings, or an old version is still running after an update ([chapter 4](04-the-helper.md)) | **Settings** |
+
+Orange tiles are something to look at, red ones a problem (**Inventory incomplete**, **Items
+with a problem**, **Helper**). A helper you never set up is not a “to do” — that is your choice
+and only shows under **State**.
+
+With nothing to show, it says **Nothing to do**: “No new entries, nothing orphaned, no open
+items, nothing due in the quarantine.” While the first scan is running it says “Reading the
+inventory …”.
+
+### State
+
+These tiles are always there — the tile **App leftovers** only as long as the app leftovers
+have not been checked:
+
+| Tile | What it says | A click opens |
+|---|---|---|
+| **Inventory** | the number of entries and when the inventory was last read; “…” while the first scan is running | **All entries** |
+| **Quarantine** | the number of entries and what they take up, or “The quarantine is empty.” | the **Quarantine** |
+| **Watch** | **on** or **off**; when it is running, whether and how many changes it noticed that were not LaunchKeeper's ([chapter 7](07-watch.md)) | the **Watch** |
+| **App leftovers** | **?** — “Not checked yet. A click opens the view and checks which deleted apps left files behind — that takes about half a minute.” | **App leftovers**, and the check starts |
+| **Helper** | **off** (not set up), **!** (waiting for your approval, or needs a restart) or **ready** with the version | **Settings** |
+| **Full Disk Access** | **granted**, **not granted** or **?** when it cannot be told right now ([chapter 9](09-security-and-privacy.md#full-disk-access)) | **Settings** |
+
+As in the sidebar, the number of entries follows **Hide Apple**.
+
+LaunchKeeper does not check the [app leftovers](#app-leftovers) on its own: the check takes
+about half a minute and looks into other apps' folders, so it starts only when you open the
+view. After that the tile disappears from **State**; under **To do**, **App leftovers** appears
+only if deleted apps left files behind.
+
+### The right column
+
+Next to the Overview, the right column shows **New since last look**: the new entries with name
+and category — at most twelve, below them **Show all N**. A click on a name shows the entry in
+the inventory. Below are **Mark as seen** and **Last marked as seen** with the time; with
+nothing new it says “Nothing new.”
+
+**Mark as seen** is also in the Overview's toolbar while something is new. It changes nothing
+about the entries — “New since last look” just starts again at zero
+([chapter 2](02-the-inventory.md#new-since-last-look)).
 
 ## Background
 
@@ -105,7 +170,9 @@ in `/Library`). This view looks for them.
 
 The first time you open it, LaunchKeeper checks which apps are **really** gone — in the
 Applications folders, with LaunchServices and with Spotlight (“Checking which apps are really
-gone — LaunchServices, Spotlight, app folders …”). That takes about half a minute.
+gone — LaunchServices, Spotlight, app folders …”). That takes about half a minute. Until then
+the [Overview](#overview) shows the tile **App leftovers** with “?” under **State** (since
+1.6); a click on it opens this view.
 
 Each row shows the bundle ID, the size and the verdict. At first, only what provably belongs to
 a deleted app is shown (verdict `gone`, orange).
@@ -126,7 +193,8 @@ And without traces of a real app (sandbox container, saved window state, setting
 graphical apps), a folder does not count as an app leftover.
 
 **Also show present/unclear** in the toolbar additionally lists everything that is not clearly
-gone — useful when you want to know why something is **not** offered.
+gone — useful when you want to know why something is **not** offered. **Tick all** (since 1.6,
+⇧⌘A) ticks only the apps that are really gone even then.
 
 **Check again** searches for app leftovers once more. It does not rescan the inventory; that is
 what **Rescan** (⌘R) is for.
@@ -190,6 +258,9 @@ buttons:
 
 In the toolbar:
 
+- **Tick all (N)** (since 1.6, ⇧⌘A) — ticks every entry that has a checkbox and is not in the
+  queue yet. The right column then offers **Restore from quarantine** and **Delete for good**
+  ([chapter 8](08-quarantine-and-undo.md#deleting-several-entries-through-the-queue)).
 - **Delete Due Entries… (N)** (since 1.5) — only when something is due. After asking, and
   saying how much space that frees at most, it deletes the due entries for good — with no way back.
   More on this below.
@@ -222,9 +293,12 @@ for Touch ID.
 
 ### Deleting for good
 
-**Delete for good…** is the only real deletion in the app — one entry at a time, never through
-checkboxes or the queue; only due entries can, since 1.5, be deleted in one go after a
-confirmation (see below). The sheet shows the plan first: one step that deletes the entry's
+Deleting for good is the only real deletion in the app. For a single entry it is **Delete for
+good…** in the detail column; due entries can, since 1.5, be deleted in one go after a
+confirmation (see below), ticked ones since 1.6 through the queue, which asks once more before
+the run
+([chapter 8](08-quarantine-and-undo.md#deleting-several-entries-through-the-queue)). The sheet
+of a single entry shows the plan first: one step that deletes the entry's
 folder, and how many paths go with it. Above the buttons it says in red “Cannot be restored: the
 files of this entry are deleted, not moved to the Trash. There is no way back afterwards.” It
 runs only with a click on **Delete for good**; Return does not trigger it.
@@ -280,7 +354,8 @@ is in [chapter 7](07-watch.md).
 
 In every view, the rows have a checkbox. When you mark some, the **selection box** (“N
 selected”) appears at the top of the detail column, with **Add to queue** and the matching
-actions; **Clear selection** removes the checkmarks again. In the queue you work everything out
+actions; **Clear selection** removes the checkmarks again. **Tick all** (since 1.6, ⇧⌘A) in
+the toolbar ticks every row the view shows right now. In the queue you work everything out
 with **Check plan** and run it with **Run all** — with a single Touch ID prompt for the whole
 run. The number after **Queue** counts the open entries. Everything else is in
 [chapter 6](06-the-queue.md).

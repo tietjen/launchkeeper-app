@@ -23,8 +23,10 @@ Almost every quirk of LaunchKeeper can be traced back to one of these statements
    writes a log line.
 3. **Removing means quarantine — there is always a way back.** Files are moved (with a manifest)
    or backed up before they are deleted. Disable can be reversed with Enable. Deleting for good
-   happens only explicitly, one quarantine entry at a time: in the Quarantine view with
-   “Delete for good…” or in the Terminal with `launchkeeper quarantine purge --apply`.
+   happens only explicitly: in the Quarantine view with “Delete for good…” on a single entry,
+   with “Delete Due Entries…” after a confirmation (since 1.5), through the queue after a
+   confirmation before the run (since 1.6), or in the Terminal with
+   `launchkeeper quarantine purge --apply`.
 4. **Root only through the helper — and it accepts only “what to do with which entry”, never
    commands.** The app itself does not run a single `sudo` step. The helper receives an
    operation and a name, looks up the entry itself, plans itself and asks for Touch ID or the
@@ -68,7 +70,7 @@ flowchart TB
 | Part | Job | Why separate |
 |---|---|---|
 | **LaunchKeeperKit** | the core from the public repo [`launchkeeper`](https://github.com/tietjen/launchkeeper), included from version 0.12.2 | the same rules for the app, the helper and the command line; changes land in the core first |
-| **AppCore** | everything the app knows and decides, without SwiftUI: inventory and filters, actions, queue, watch | testable with XCTest, without a window and without the helper |
+| **AppCore** | everything the app knows and decides, without SwiftUI: inventory and filters, actions, queue, watch, the overview | testable with XCTest, without a window and without the helper |
 | **LaunchKeeperGUI** | the SwiftUI interface, Sparkle, notifications, login item | the product is not named “LaunchKeeper”: on a case-insensitive file system it would have shared a build directory with the CLI target `launchkeeper` (CI, 2026-09-26). `build-app.sh` places it as `Contents/MacOS/LaunchKeeper`. |
 | **HelperShared** | what the app and the helper must define together: bundle IDs, team, code-signing requirements, the authorization right, the XPC interface, request and response types | a module without dependencies — both sides compile exactly the same definitions |
 | **HelperCore** | the helper's logic: running with the core's engines, tool list, trust check of the quarantine | testable without the daemon |
@@ -295,6 +297,24 @@ by itself.
 **Ways back** exist only for entries that ran in **this** session: a status read from the file
 proves nothing.
 
+**Tick all** (since 1.6). The toolbar button (`TickAllButton`) gets from each view the
+identifiers of the rows it shows right now that can be ticked and are not in the queue yet — so
+filter and search narrow it — and adds them to that view's checkmarks (`Marks`). This is no new
+path into the queue: what happens with the checkmarks is still offered by the selection panel.
+In *App leftovers* “Tick all” ticks only apps that are really gone.
+
+**What is final asks again** (since 1.6). In the Quarantine the selection panel offers “Delete
+for good” next to restoring and puts one `purge` action per entry into the queue; it leaves out
+entries only the Terminal can delete. `purge` is the one action that declares itself
+irreversible (`isIrreversible`). Before a run the queue counts the open items with such an
+action and, if there are any, asks once more — “Run all” is the default button, and Return must
+never delete unasked. The confirmation lists the entries by name (up to eight, then “and N
+more”), and the run is handed exactly the confirmed items: an irreversible item that is not
+confirmed for this run is refused in the model (“not confirmed — …”), not only in the
+interface. The confirmation is not saved — an item refused or failed earlier and a queue
+reloaded after a restart are asked about again. The entries of the system quarantine go to the
+helper as `purge` requests in the administrator batch, with the same checks as on their own.
+
 **Failures** (since 1.2.1) have a section of their own, not among the open entries. The
 explanation (`QueueFailureHint`) is derived from the saved status with the core's message, not
 from the run's outcome — so it is still there after a restart. Two cases are recognised so far: a
@@ -343,6 +363,59 @@ appeared cannot be determined from outside — a Focus or screen sharing silentl
 **Without a window.** The **Watch** setting works through its own observer of the user defaults,
 even without an open window; while it is on, an eye sits in the menu bar. Launch at login goes
 through `SMAppService.mainApp`, without a helper app.
+
+## The overview
+
+Since 1.6 the window opens on the overview (`SidebarSelection.overview`; `LaunchKeeperApp` sets
+it as the selection at launch). It shows nothing the app did not know anyway — it adds it up.
+
+```mermaid
+flowchart LR
+    M["The app's models<br/>(queue, quarantine, app leftovers,<br/>watch, helper)"] --> I["OverviewInput<br/>plain numbers"]
+    ST["InventoryStore<br/>recentKeys"] --> I
+    L["SeenLedger<br/>seen.json, 0600"] <--> ST
+    I --> B["OverviewSummary.build<br/>(AppCore, tested)"]
+    B --> T["Tiles:<br/>To do · State"]
+    T -->|"click"| S["SidebarSelection<br/>or Settings"]
+```
+
+**Plain values, tested.** The view (`OverviewPane`, App) only gathers numbers from the models
+into an `OverviewInput`: entries, new ones, orphans, open and failed items, entries and size of
+the quarantine, due ones, app leftovers, the state of watch, helper and Full Disk Access. What
+becomes a tile, what it says and where it leads is decided by `OverviewSummary.build(from:)` in
+AppCore — a pure function without SwiftUI and without file access, tested with XCTest. It
+returns two lists: `todo` (a tile only when something is behind it; empty means “Nothing to
+do”) and `state` (the state, always there). Every tile carries its destination: a view of the
+window (`SidebarSelection`), Settings, or none.
+
+**New since last look.** `SidebarSelection.recent` is a slice of the inventory like “All
+entries” and “Orphaned”: the same table, the same detail column, the same checkmarks. What is
+new, the `InventoryStore` works out after every scan against the `SeenLedger`: the stable keys
+of the inventory minus those in the ledger. The ledger is a small JSON file (`seen.json`, next
+to `queue.json`) with a time and the keys; it is written atomically and created readable by the
+owner only (0600, folder 0700). The store is handed the ledger
+(`InventoryStore(seen: .standard)`); without one it remembers nothing — so no test writes into
+a home folder.
+
+- **The first scan only sets the starting point** — and only when it was complete. For a fresh
+  installation everything on the Mac would otherwise be “new”.
+- **“Mark as seen”** (`markAllSeen`) sets the ledger, after a complete scan, to exactly the
+  current entries. After an incomplete one the current entries are only added: the entries of
+  the source that did not answer must not come back as “new” with the next complete scan.
+- **Independent of the watch.** Scan is compared with ledger, not through the
+  `InventoryWatcher`; so it works with the watch off, and LaunchKeeper's own changes — a
+  restored entry, say — count too.
+- **Seen is only what was visible.** New entries that “Hide Apple” currently hides stay new
+  when marking.
+- **Network services don't keep coming back.** An entry that exists only while its program
+  runs does not become “new” again with every restart of the program once it was seen.
+- **An unreadable or missing ledger** is not an error: the next complete scan sets a new
+  starting point.
+
+**App leftovers not on their own.** The app leftovers check takes about 30 s and reads in other
+apps' folders; so the overview does not trigger it. As long as it has not run, `state` holds a
+tile “App leftovers” with “?” that leads to the view — the check starts there. Only afterwards
+can `todo` hold a tile with a number.
 
 ## Background tasks through the helper
 
@@ -396,7 +469,8 @@ own count. Without a usable helper (not set up, different version) the lower bou
 **Delete due entries** (since 1.5) is not a new helper call: the due entries of the system
 quarantine go to the helper as one batch of `purge` requests — one authorization for all, each
 entry with the same checks as on its own. Your own the app deletes itself, one after the other.
-Each entry gets a line in the log and a record in the history.
+Each entry gets a line in the log and a record in the history. Since 1.6 the queue uses the
+same `purge` per entry for ticked entries ([above](#the-queue)).
 
 **The set is fixed at the click.** The confirmation holds exactly the entries that were due when
 the button was clicked (`SweepPlan`). If the list, the threshold or the date changes in the
@@ -438,6 +512,10 @@ Most of the rules above were not designed but found — in live runs and in revi
 | **A quarantine entry's state comes from the disk** (1.2.1) | The manifest said `applied-fail(5)` for an entry that held nothing just as for one that lacked only one path. The view therefore checks each moved path (`lstat`, links are not followed) and groups by that: complete, incomplete, empty, restored. |
 | **No empty entry for a run that moved nothing** (core 0.13.1) | When macOS refused the very first step, every retry added an empty `applied-fail` entry. Now the core keeps none; “Remove empty entries” clears the old ones away — only in your quarantine; the system's stays a Touch ID decision per entry. |
 | **One main window** (1.1.0) | Inventory, queue and introduction exist once; a second window only duplicated them. |
+| **A tile only when something is behind it** (1.6) | A start page full of zeros says nothing. “To do” therefore shows only what has a number; likewise the row “New since last look” appears in the sidebar only while something is new. |
+| **The first scan is not “new”** (1.6) | For a fresh installation everything on the Mac is new; a tile reporting that would be noise. The starting point only comes from a complete scan — otherwise the missing source would come back as “new” later. |
+| **Only opening the view checks the app leftovers** (1.6, review) | The check takes half a minute and reads in other apps' folders — nothing a start page should do unasked at every launch. The overview shows “?” instead and leads there. |
+| **Return never deletes unasked** (1.6) | With “Delete for good” in the queue, ↩ on “Run all” would have deleted without another question. Hence the confirmation before every run that contains such items, with the names of the entries; only what was confirmed is deleted — as in the plan sheet, where ↩ does not trigger “Delete for good”. |
 | **Help in code, not as a Help Book** (1.1.0) | It is translated through the same string catalog as the interface; help and the interface cannot drift apart in wording, and no help indexer is needed. |
 | **Introduction as a popover on the real views** (1.1.0/1.1.1) | The window's columns are hosted separately; a drawn overlay would not know their position. Where a card cannot appear, a sheet comes after one second. |
 | **No release with a dead manual link** | The help window and the Help menu link to this manual on GitHub; `release.sh` reads the address from the source and aborts if it does not answer. |
@@ -448,8 +526,8 @@ Most of the rules above were not designed but found — in live runs and in revi
 
 | Path | Content |
 |---|---|
-| `Sources/App` | the SwiftUI app: window, views, detail column, plan sheet, queue, watch, settings, help, introduction, Sparkle, XPC client |
-| `Sources/AppCore` | inventory, summaries and next steps, actions, queue, watch, “By hand” instructions |
+| `Sources/App` | the SwiftUI app: window, overview (`OverviewPane`), views, detail column, plan sheet, queue, watch, settings, help, introduction, Sparkle, XPC client |
+| `Sources/AppCore` | inventory, summaries and next steps, actions, queue, watch, “By hand” instructions, the overview (`OverviewInput`, `OverviewSummary`, `SeenLedger`) |
 | `Sources/HelperShared` | identifiers, code-signing requirements, right, XPC protocols, request and response types |
 | `Sources/HelperCore` | `PrivilegedExecutor`, `RootRunner` (tool list), `QuarantineTrust` |
 | `Sources/Helper` | the daemon (`main.swift`) and its Info.plist |
@@ -461,6 +539,7 @@ Most of the rules above were not designed but found — in live runs and in revi
 | Path | Content | Who writes |
 |---|---|---|
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | the queue | app |
+| `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | which entries have been seen (“New since last look”, since 1.6) — keys and time only | app |
 | `~/Library/Application Support/launchkeeper/quarantine` | your quarantine — the same as the command line's | app, command line |
 | `~/Library/Application Support/launchkeeper/backups`, `config-snapshots` | backups of your own entries | app, command line |
 | `~/Library/Logs/launchkeeper/operations.log` | log of the actions without administrator rights | app, command line |

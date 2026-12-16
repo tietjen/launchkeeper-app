@@ -83,6 +83,13 @@ struct BackgroundPane: View {
                     }
                 }
             }
+            .toolbar {
+                // Rows without components have no switch of ours; fully queued rows show the queue symbol.
+                TickAllButton(ids: entries.filter { entry in
+                    let all = targets(entry, byID)
+                    return !entry.row.components.isEmpty && !all.allSatisfy { queue.item(for: $0) != nil }
+                }.map(\.id), set: \.background, marks: marks)
+            }
         } else {
             ContentUnavailableView("Noch nicht eingelesen", systemImage: "clock",
                                    description: Text("Die Ansicht entsteht aus dem Inventar — ⌘R."))
@@ -174,6 +181,7 @@ struct ReceiptsPane: View {
             }
             }
             .toolbar {
+                TickAllButton(ids: rows.map(\.id).filter { queue.item(for: .package(id: $0)) == nil }, set: \.packages, marks: marks)
                 Toggle(isOn: $onlyMissing) { Label("Nur mit fehlenden Dateien", systemImage: "questionmark.folder") }
                     .help("Nur mit fehlenden Dateien — zeigt nur Pakete, von deren Dateien etwas fehlt: meist Belege längst gelöschter Software.")
             }
@@ -219,6 +227,11 @@ struct LeftoversPane: View {
             }
         }
         .toolbar {
+            // Only apps that are gone: with "show all" on, the list also holds
+            // installed apps, which the engine would only refuse.
+            TickAllButton(ids: model.visible.filter { $0.presence.label == "gone" }.map(\.bundleIdentifier)
+                              .filter { queue.item(for: .leftovers(bundleID: $0)) == nil },
+                          set: \.leftovers, marks: marks)
             Toggle(isOn: $model.showAll) { Label("Auch vorhandene/unklare zeigen", systemImage: "eye") }
                 .help("Auch vorhandene/unklare zeigen — listet zusätzlich Reste, deren App noch installiert ist oder bei denen das Urteil unsicher ist.")
             Button { Task { await model.reload() } } label: { Label("Neu prüfen", systemImage: "arrow.clockwise") }
@@ -345,6 +358,8 @@ struct QuarantinePane: View {
             }
         }
         .toolbar {
+            TickAllButton(ids: model.entries.filter { model.isMarkable($0) && queue.item(for: .quarantine(name: $0.name)) == nil }.map(\.name),
+                          set: \.quarantine, marks: marks)
             let due = model.sweepableEntries
             if !due.isEmpty {
                 Button { sweepPlan = makeSweepPlan() } label: {
@@ -505,9 +520,7 @@ struct QuarantinePane: View {
 
     private func row(_ entry: QuarantineManifest) -> some View {
         QuarantineRow(entry: entry, holding: model.holding(of: entry), size: model.size(of: entry),
-                      markable: model.holding(of: entry) != .restored && model.holding(of: entry) != .empty
-                          && !QuarantineDetail.terminalOnly(entry, system: model.isSystemEntry(entry)),
-                      marks: marks, queue: queue)
+                      markable: model.isMarkable(entry), marks: marks, queue: queue)
             .tag(entry.name)
     }
 

@@ -263,11 +263,14 @@ Startdateien funktionierender Einträge, Paketdateien, App-Reste. Von dort holst
 [Kapitel 8](08-quarantaene-und-rueckwege.md)).
 
 Die einzige Ausnahme ist die verwaiste Startdatei beim **Entfernen** — und die wird vorher
-gesichert. Endgültig gelöscht wird aus der Quarantäne nur ausdrücklich, ein Eintrag nach dem
-anderen: in der Ansicht **Quarantäne** mit **Endgültig löschen…** oder im Terminal mit
+gesichert. Endgültig gelöscht wird aus der Quarantäne nur ausdrücklich: in der Ansicht
+**Quarantäne** mit **Endgültig löschen…** am einzelnen Eintrag oder im Terminal mit
 `launchkeeper quarantine purge`. Seit 1.5 schlägt die Ansicht alte Einträge zum Löschen vor und
 löscht sie mit **Fällige löschen…** nach einer Rückfrage in einem Zug — von selbst nie
-([Kapitel 8](08-quarantaene-und-rueckwege.md#fällige-einträge-in-einem-zug-löschen)).
+([Kapitel 8](08-quarantaene-und-rueckwege.md#fällige-einträge-in-einem-zug-löschen)). Seit 1.6
+lassen sich angekreuzte Einträge der Quarantäne auch über die Warteschlange löschen; sie fragt
+vor dem Lauf noch einmal nach
+([Kapitel 8](08-quarantaene-und-rueckwege.md#mehrere-einträge-über-die-warteschlange-löschen)).
 
 ## Sicherungen
 

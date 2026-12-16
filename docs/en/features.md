@@ -11,6 +11,7 @@ the list in which macOS keeps apps' login items and background services. The **d
 of background tasks as read by `sfltool dumpbtm`.
 
 - [Window and views](#window-and-views)
+- [Overview](#overview)
 - [Inventory and detail column](#inventory-and-detail-column)
 - [Actions](#actions)
 - [Queue](#queue)
@@ -27,8 +28,8 @@ of background tasks as read by `sfltool dumpbtm`.
 
 | What | Where | Limit |
 |---|---|---|
-| **Main window** | — | There is **one** main window (since 1.1.0). Opening from the menu bar, a notification or the Help menu brings it to the front, even from the Dock. Minimum size 980 × 560. |
-| **Sidebar** | left | Sections *Inventory* (All entries, Orphaned), *Categories*, *Views* (Background, Packages, App leftovers, Quarantine, Watch) and *Batch processing* (Queue, History). The counts follow **Hide Apple**, not the search — they stay put while you type. |
+| **Main window** | — | There is **one** main window (since 1.1.0). Opening from the menu bar, a notification or the Help menu brings it to the front, even from the Dock. Minimum size 980 × 560. Since 1.6 it opens on the *Overview* (before: on “All entries”). |
+| **Sidebar** | left | at the very top *Overview* (since 1.6), then the sections *Inventory* (All entries, New since last look — since 1.6, only while something is new —, Orphaned), *Categories*, *Views* (Background, Packages, App leftovers, Quarantine, Watch) and *Batch processing* (Queue, History). The counts follow **Hide Apple**, not the search — they stay put while you type. |
 | **Categories** | sidebar | only categories with entries: Launch Items, Login Items & Background, App Extensions, System Extensions & Kexts, Privileged Helper Tools, Scheduled, Legacy Persistence, Shell Startup, Plug-in Directories, Network, Profiles / MDM, Privacy (TCC). **Scheduled** also shows launchd services with a schedule. The command line uses the same category names. |
 | **Inventory table** | center | Columns: checkbox, icons (at most three), Name, Category, Origin, Signature, Path. All except checkbox and icons are sortable; default: Name ascending. The selection is tied to the stable key and survives a rescan. |
 | **Search** | toolbar, only in inventory views | searches name, label, key, path, program, bundle ID, team and app; case does not matter |
@@ -37,14 +38,31 @@ of background tasks as read by `sfltool dumpbtm`.
 | **Rescan** | toolbar, *View* (⌘R) | reuses this session's dump of the background tasks; locked while a scan is running |
 | **Full rescan** | *View* (⇧⌘R) | also queries the background tasks again (`sfltool dumpbtm`) — the first time after a longer idle period can take minutes |
 | **Status bar** | bottom, floating | appears only while scanning (with progress text) or when the inventory is incomplete — then it names the sources that did not answer |
+| **Overview** (since 1.6) | sidebar, first entry | the start page — see [Overview](#overview) |
 | **Background** | sidebar › Views | the same list as *System Settings › General › Login Items & Extensions*: **Open at login**, then one row per app or developer with a switch (on, off, mixed, App, –). An orange mark flags components that are off via launchd — invisible in System Settings. Entries without a developer have their own section. |
 | **Packages** | sidebar › Views | installer receipts (`pkgutil`): Package, Version, Installed, Files, Missing, Entries. **Only with missing files** shows only packages that are missing something. |
-| **App leftovers** | sidebar › Views | loads the first time it is opened (about 30 s: LaunchServices, Spotlight, app folders). Shows only apps that are **provably** gone; **Also show present/unclear** shows all verdicts. **Check again** searches only the leftovers again, not the inventory. |
+| **App leftovers** | sidebar › Views | loads the first time it is opened (about 30 s: LaunchServices, Spotlight, app folders) — never on its own; until then the Overview shows the tile “App leftovers” with “?” under *State* (since 1.6). Shows only apps that are **provably** gone; **Also show present/unclear** shows all verdicts. **Check again** searches only the leftovers again, not the inventory. |
 | **Quarantine** | sidebar › Views | both quarantines in one list — see [Quarantine](#quarantine). Detail column per entry (since 1.2.1). |
 | **Watch** | sidebar › Views | the count counts new and changed entries that LaunchKeeper did not cause itself |
 | **Queue** | sidebar › Batch processing | the count counts open entries |
 | **History** (since 1.4) | sidebar › Batch processing | what was really run — app, helper, Terminal — by day; pop-up menus for period (7/30/90 days, 12 months, Everything), action, result (done · failed · refused); detail column with the message, **Show in Quarantine**, **Show in Inventory**; **Reload** |
 | **Check for Updates …** | *LaunchKeeper* menu | only in the installed app (a bundle with an update feed); dimmed in a developer build |
+
+## Overview
+
+Since 1.6. The start page: the first entry in the sidebar; the window opens on it.
+
+| What | Where | Limit |
+|---|---|---|
+| **Tile** | sections *To do* and *State* | title, a number or a word, one sentence about it. A click opens the list behind the number (or Settings); tiles without a destination cannot be clicked. Orange = look at it, red = problem, green = fine. The Overview changes nothing. |
+| **To do** | upper section | a tile only when something is behind it, in this order: **Inventory incomplete** (names the sources, no destination) · **New since last look** (→ list “New since last look”) · **Orphaned** (→ “Orphaned”) · **Items with a problem** (failed or refused in the queue → Queue) · **Items open** (not run yet, including “By hand” items not ticked off → Queue) · **Quarantine: due** (count, threshold in days, size once measured → Quarantine) · **App leftovers** (only after the check, and only if deleted apps left files behind → App leftovers) · **Helper** (waiting for approval, or an old version is still running → Settings). A helper that was never set up is not a “to do”. |
+| **Nothing to do** | section *To do* | when no tile applies: “No new entries, nothing orphaned, no open items, nothing due in the quarantine.” During the first scan instead “Reading the inventory …” |
+| **State** | lower section | always: **Inventory** (number of entries — follows **Hide Apple** —, last read → All entries) · **Quarantine** (entries, size → Quarantine) · **Watch** (on / off, noticed changes that were not LaunchKeeper's → Watch) · **App leftovers** only while not checked (next row) · **Helper** (off · waiting for approval · needs a restart · ready with version → Settings) · **Full Disk Access** (granted · not granted · ? → Settings) |
+| **App leftovers: not checked yet** | tile *App leftovers* under *State* | as long as the app leftovers check has not run: “?” and “Not checked yet. A click opens the view and checks which deleted apps left files behind — that takes about half a minute.” The check does **not** start on its own — only when the view is opened. Afterwards the tile disappears; under *To do*, “App leftovers” appears only if something was found. |
+| **Right column** | next to the Overview | **New since last look**: the new entries with name and category, at most **12**, below them “Show all N”; a click shows the entry in the inventory. “Mark as seen”, “Last marked as seen” with the time; with nothing new “Nothing new.” |
+| **New since last look** | tile, sidebar › Inventory, right column of the Overview | entries that have appeared since the last “Mark as seen”. The sidebar row only appears while something is new; the list is a slice of the inventory (same table, detail column, checkboxes). The first scan after installing 1.6 only sets the starting point — nothing is new then. Compares scan with scan, so it does not need the watch. Only new entries, no changed or vanished ones; entries LaunchKeeper restores itself count too. The count follows **Hide Apple**. Network services (entries that exist only while their program runs) do not become new again with every restart of the program once seen. After an incomplete scan, the entries of the source that did not answer are not reported as new later. |
+| **Mark as seen** | toolbar of the Overview (while something is new) and of the list “New since last look”, right column of the Overview | “New since last look” starts again at zero. This changes **nothing** about the entries. New entries that **Hide Apple** currently hides stay new — you have not seen those. |
+| **Saving** | automatic | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json`: only the keys of the seen entries and the time; created readable only by you (0600, folder 0700), never sent anywhere. If the file is missing or unreadable, the next complete scan sets a new starting point. |
 
 ## Inventory and detail column
 
@@ -97,6 +115,7 @@ click) → **verified result**.
 | **Move into quarantine** | Next steps (after **Disable**), queue | for working entries: first disabled, then the launch file moves into the quarantine. The program itself stays. |
 | **Move leftovers into quarantine** | App leftovers | never through the helper (the “app is gone” check needs the user's LaunchServices); if the plan would need administrator rights, the sheet shows the Terminal command. Data in `~/Library/Containers` (and `Group Containers`) needs **Full Disk Access** for LaunchKeeper — without it macOS refuses the move, and the run stops at the first refused step. If it moved nothing, since kit 0.13.1 no empty quarantine entry is left behind. |
 | **Restore from quarantine** | Quarantine, queue | see [Quarantine](#quarantine) |
+| **Delete for good** | Quarantine › detail column; since 1.6 also the queue | the only action with no way back — see [Quarantine](#quarantine) |
 | **Uninstall package** | Packages › detail column, queue | **always** needs administrator rights. Takes only files that still come unchanged from the package; changed and shared ones stay. Everything goes into the helper's quarantine. |
 | **Remove receipt** | Packages, when none of its own files are left | forgets the installer receipt; a copy stays in the quarantine |
 | **Plan sheet** | after **Run…** | each step in words, the command below it; notes from the core and the way back. It cannot be cancelled during planning and execution. Why **Run** is missing is always shown visibly below the plan. |
@@ -120,6 +139,7 @@ extensions (pluginkit) and your crontab need none.
 | What | Where | Limit |
 |---|---|---|
 | **Selecting** | checkboxes in Inventory, Background, Packages, App leftovers, Quarantine | checkboxes are separate per view and survive switching between views. A Background row stands for its components. |
+| **Tick all (n)** (since 1.6) | toolbar of every view with checkboxes (lists of the inventory, Background, Packages, App leftovers, Quarantine), ⇧⌘A | ticks every row the view **shows right now** (filter and search narrow it) that can be ticked and is not in the queue yet; n counts what is left, disabled at 0. In *App leftovers* only apps that are really gone — even with **Also show present/unclear** on. Runs nothing — the right column then offers the fitting actions; **Clear selection** removes the checkmarks. |
 | **Add to queue** | right column, as soon as something is selected | one button per possible action with “n of m” — only the entries the action fits. Afterwards the used checkboxes disappear. |
 | **Add to the queue as “By hand”** | right column | for selected entries without an automatic action; **never** for Apple's own |
 | **Queued rows** | in every view | a queue icon instead of the checkbox (blue open, green done, orange refused or failed); a click takes the row out. A Background row with only some of its components queued shows “x/y”. |
@@ -130,13 +150,14 @@ extensions (pluginkit) and your crontab need none.
 | **Detail of a failed entry** | right column | a **Failed** or **Refused** section: explanation, the unchanged **Message**, **Open Full Disk Access** / **Try again** / **Remove from the list** — also after a restart (the run's outcome is not kept, the state is) |
 | **Changing the action** | row in the queue | among the actions the entry offers; the plan is checked again |
 | **Check plan** | bottom | computes all open entries in **one** pass — one scan for all Disable/Enable/Remove. Rejected and failed ones are checked again. |
-| **Run all** | bottom, ↩ | checks open plans first. Then all entries with administrator rights in **one** call to the helper with **one** Touch ID prompt that states the number — then the rest. One failure does not stop the others. |
+| **Run all** | bottom, ↩ | checks open plans first. Then all entries with administrator rights in **one** call to the helper with **one** Touch ID prompt that states the number — then the rest. One failure does not stop the others. If **Delete for good** items are pending, a confirmation comes first (next row). |
+| **Confirmation before deleting for good** (since 1.6) | after **Run all** | only when open **Delete for good** items are among them: “Several items delete for good” / “1 item deletes for good”; the text lists the entries by name — “Deleted from the quarantine for good: … This cannot be restored. The other items run along as usual.” —, up to **8** names, then “and N more”. Only **Run all** in the confirmation starts the run — so ↩ on **Run all** never deletes unasked. Exactly what was confirmed is deleted: a **Delete for good** item that was not confirmed for this run is refused (“not confirmed — deleting for good only runs after your confirmation”). The confirmation holds for one run — an item refused or failed earlier and a queue reloaded after a restart are asked about again. |
 | **Touch ID cancelled** | — | if all administrator entries come back as “not authorized”, the rest do not run either: “not run — authentication cancelled” |
 | **Without the helper** | — | entries with administrator rights are rejected with a reason; the rest run |
 | **Stop** | bottom, during the run | after the current entry; the rest is reported as “not run”. Also applies to the part in the helper. |
 | **Order** | — | first all steps with administrator rights, then the rest; within each, Remove, Disable and Enable before Restore and Uninstall. An entry gets only one action per run. |
 | **Note on overlaps** | row | if a package is queued for uninstall and at the same time an entry from that package, the row says that the entry's action becomes unnecessary |
-| **Add ways back (n)** | bottom, after a run | only for entries finished **in this session**: Disable ↔ Enable, and Restore for everything that went into the quarantine |
+| **Add ways back (n)** | bottom, after a run | only for entries finished **in this session**: Disable ↔ Enable, and Restore for everything that went into the quarantine; there is none for **Delete for good** |
 | **By hand** | own section | instructions and a button to the right place in System Settings. Checked off automatically when a **complete** scan no longer finds the entry, or an entry that was active when queued is now off; with an incomplete scan only “off” counts. |
 | **Check now** | *By hand* section | scans afresh, including the background task switches that ⌘R takes from the cache |
 | **Network services** | *By hand* section | are **never** checked off automatically — a program that has quit also disappears from the list; you check them off (and reopen them) yourself |
@@ -195,12 +216,13 @@ extensions (pluginkit) and your crontab need none.
 | **Terminal only** | detail column | an entry of **your** quarantine that would have to put back files outside your home folder (from the command line or an older version): **Copy command** gives `launchkeeper quarantine restore <name> --apply` (since 1.2.2 with `--apply` and a sentence saying why there is no button here) |
 | **What the helper puts back** | — | only entries it created itself, after checking ownership and meaning: every file exactly to its origin, never to `/System`, never into your home folder, never to places users can change |
 | **Show in Finder** | detail column | the entry's folder |
-| **Delete for good…** | detail column | since 1.2; opens the plan sheet: one step `rm -rf -- <entry folder>`, the number of paths, red notice “Cannot be restored …”. Run with **Delete for good** or “Delete for good (Touch ID)” — by click only, never with ↩. The helper's entries are deleted by the helper (only its own, Touch ID every time); your own that are yours through and through by the app without administrator rights; yours with files only root may delete only by the Terminal (`launchkeeper quarantine purge <name> --apply`). One at a time, not in the queue; restored entries too |
+| **Delete for good…** | detail column | since 1.2; opens the plan sheet: one step `rm -rf -- <entry folder>`, the number of paths, red notice “Cannot be restored …”. Run with **Delete for good** or “Delete for good (Touch ID)” — by click only, never with ↩. The helper's entries are deleted by the helper (only its own, Touch ID every time); your own that are yours through and through by the app without administrator rights; yours with files only root may delete only by the Terminal (`launchkeeper quarantine purge <name> --apply`). For a single entry; restored entries too. Several at once: next row |
+| **Delete for good** (several, since 1.6) | right column with ticked entries, under **Add to queue** | next to **Restore from quarantine**; puts one item per entry into the queue. Entries only the Terminal can delete stay out — the counter shows “n of m”; only what can still have a checkbox counts (an entry restored meanwhile drops out). Below it “Deleting for good has no way back. The queue asks once more before it runs.” Nothing is deleted before the queue runs, after its confirmation; entries of the system quarantine through the helper with the run's one Touch ID prompt. Complements **Delete Due Entries…**, which deletes only due entries directly. |
 | **Delete Due Entries… (n)** (since 1.5) | toolbar | only when something is due; n counts only what can be deleted this way. Disabled while the queue is running. Confirmation “Delete N due entries for good?” / “Delete 1 due entry for good?” with, as applicable: “This frees up to X.” (left out while not measured yet) · “The files are gone afterwards — there is no way back.” · “For the system’s quarantine (N), macOS asks once for Touch ID or your password.” · “Not included (N): entries in the system’s quarantine — the helper is not set up or not up to date.” · “Not included (N): entries only root may delete — those go one by one in Terminal.”; it runs only with **Delete for good**. The confirmation covers exactly the entries that were due at the click; what is no longer due or no longer there when you confirm is skipped — the set can only shrink. “Up to”: allocated space; if files share blocks, less is freed. Your own entries the app deletes itself, one after the other, without Touch ID; the system's go to the helper as **one** batch — one prompt for all (“LaunchKeeper wants to delete N quarantine entries for good.”). Per entry the same as **Delete for good…**: the same checks, a line in the log, a record in the History. Afterwards “N entries deleted for good. Up to X freed.” / “1 entry deleted for good. …” or “N of M entries deleted for good.” with every entry that stayed and the core's reason (if a deletion stopped halfway, also with the note on where the rest lies — it is no longer listed in the view); “N were no longer due or no longer there in the meantime and were kept.” / “Nothing deleted — the entries are no longer due or no longer there.”; if the authentication was cancelled, “The authentication was cancelled — the system’s entries were kept.” |
 | **Not included** (since 1.5) | section “Due”, confirmation | entries of your own that only root may delete: stay under “Due”, do not count on the button; below the section “N of them can only be deleted by root: those go one by one in Terminal — “Delete for good…” in the detail column gives the command.” (known only once the sizes have been measured). System entries without a set-up, up-to-date helper: not tried at all; if only such entries are due, no confirmation opens, instead “The due entries are in the system’s quarantine. For those the helper must be set up and up to date (Settings › Helper).” |
 | **Remove empty entries (n)** | toolbar | since 1.2.1; only when **your** quarantine has empty entries. With a confirmation; deletes only entries without any file (failed attempts), as you, without Touch ID; afterwards “n empty entries removed.” Empty entries of the system quarantine not in one go — those one at a time with **Delete for good…** |
 | **Reload** | toolbar | reads the entries again and measures their size (since 1.5), for example after changes in the Terminal |
-| **Selecting** | checkbox | only for entries that can be restored in the app — not for empty, restored or **Terminal only** ones |
+| **Selecting** | checkbox | only for entries that can be restored in the app — not for empty, restored or **Terminal only** ones. **Tick all (n)** (since 1.6, ⇧⌘A) ticks all of these that are not in the queue yet. |
 
 ## Settings
 
@@ -231,10 +253,11 @@ Settings (⌘,) have seven sections:
 |---|---|
 | ⌘R | Rescan (stored dump of the background tasks) |
 | ⇧⌘R | Full rescan, including the background tasks |
+| ⇧⌘A | Tick all rows of the view (since 1.6) |
 | ⌥⌘E | Basic or Expert mode |
 | ⌘, | Settings |
 | ⌘? | LaunchKeeper Help |
-| ↩ | in the plan sheet: Run (not for **Delete for good**) · in the queue: Run all |
+| ↩ | in the plan sheet: Run (not for **Delete for good**) · in the queue: Run all (before **Delete for good** items the confirmation comes first) |
 | esc | in the plan sheet: Cancel |
 
 ## Limits and fixed values
@@ -259,6 +282,8 @@ Settings (⌘,) have seven sections:
 | Attempts in the Touch ID / password dialog | 3, no grace period |
 | System-wide sections of the background tasks | UIDs below 500 |
 | App leftovers check | about 30 s |
+| New entries in the right column of the Overview | 12, above that “Show all N” |
+| Names in the confirmation before deleting for good (queue) | 8, then “and N more” |
 | Introduction | 10 steps, 1 s until the fallback sheet |
 | Help | 10 chapters |
 
@@ -269,9 +294,12 @@ Settings (⌘,) have seven sections:
   accept network connections. For these there is **By hand** in the queue.
 - **Entries from Apple** (`com.apple.*`) and everything under `/System` — read only, even with
   administrator rights.
-- **Deleting for good without your explicit click** — only one entry at a time, after the plan,
-  never with ↩ and never in the queue; due entries (since 1.5) in one go only after a
-  confirmation of their own. Nothing is ever deleted on its own because of its age.
+- **Deleting for good without your explicit click** — for a single entry after the plan and
+  never with ↩; due entries (since 1.5) in one go only after a confirmation of their own; in the
+  queue (since 1.6) only after a confirmation before the run. Nothing is ever deleted on its own
+  because of its age.
+- **Changing entries because you have seen them** — “Mark as seen” only remembers that you have
+  looked.
 - **Uploading anything** — not even to VirusTotal. The only thing that goes to the network is the
   update check.
 - **Showing other users' entries** — the helper does not hand them out.

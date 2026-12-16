@@ -9,6 +9,7 @@ sind die Liste, in der macOS Anmeldeobjekte und Hintergrunddienste von Apps füh
 ist die von `sfltool dumpbtm` gelesene Liste der Hintergrundaufgaben.
 
 - [Fenster und Ansichten](#fenster-und-ansichten)
+- [Übersicht](#übersicht)
 - [Inventar und Detailspalte](#inventar-und-detailspalte)
 - [Aktionen](#aktionen)
 - [Warteschlange](#warteschlange)
@@ -25,8 +26,8 @@ ist die von `sfltool dumpbtm` gelesene Liste der Hintergrundaufgaben.
 
 | Was | Wo | Grenze |
 |---|---|---|
-| **Hauptfenster** | — | Es gibt **ein** Hauptfenster (seit 1.1.0). Öffnen aus der Menüleiste, einer Mitteilung oder dem Hilfe-Menü holt es nach vorne, auch aus dem Dock. Mindestgröße 980 × 560. |
-| **Seitenleiste** | links | Abschnitte *Inventar* (Alle Einträge, Verwaist), *Kategorien*, *Ansichten* (Hintergrund, Pakete, App-Reste, Quarantäne, Beobachtung) und *Stapelverarbeitung* (Warteschlange, Verlauf). Die Zahlen folgen „Apple ausblenden“, nicht der Suche — sie bleiben beim Tippen stehen. |
+| **Hauptfenster** | — | Es gibt **ein** Hauptfenster (seit 1.1.0). Öffnen aus der Menüleiste, einer Mitteilung oder dem Hilfe-Menü holt es nach vorne, auch aus dem Dock. Mindestgröße 980 × 560. Seit 1.6 öffnet es sich mit der *Übersicht* (vorher mit „Alle Einträge“). |
+| **Seitenleiste** | links | ganz oben *Übersicht* (seit 1.6), dann die Abschnitte *Inventar* (Alle Einträge, Neu seit letztem Blick — seit 1.6, nur solange etwas neu ist —, Verwaist), *Kategorien*, *Ansichten* (Hintergrund, Pakete, App-Reste, Quarantäne, Beobachtung) und *Stapelverarbeitung* (Warteschlange, Verlauf). Die Zahlen folgen „Apple ausblenden“, nicht der Suche — sie bleiben beim Tippen stehen. |
 | **Kategorien** | Seitenleiste | nur Kategorien mit Einträgen: Hintergrunddienste (launchd), Anmeldeobjekte & Hintergrund, App-Erweiterungen, System- und Kernel-Erweiterungen, Privilegierte Hilfsprogramme, Geplante Aufgaben, Veraltete Autostarts, Shell-Startdateien, Plug-in-Ordner, Netzwerk, Profile / MDM, Datenschutz (TCC). „Geplante Aufgaben“ zeigt zusätzlich launchd-Dienste mit Zeitplan. Die Kommandozeile nennt dieselben Kategorien englisch. |
 | **Inventartabelle** | Mitte | Spalten: Häkchen, Symbole (höchstens drei), Name, Kategorie, Herkunft, Signatur, Pfad. Alle außer Häkchen und Symbolen sortierbar; Standard: Name aufsteigend. Die Auswahl hängt am stabilen Schlüssel und übersteht ein Neueinlesen. |
 | **Suche** | Symbolleiste, nur bei Inventar-Ansichten | durchsucht Name, Label, Schlüssel, Pfad, Programm, Bundle-ID, Team und App; Groß- und Kleinschreibung egal |
@@ -35,14 +36,31 @@ ist die von `sfltool dumpbtm` gelesene Liste der Hintergrundaufgaben.
 | **Neu einlesen** | Symbolleiste, *Darstellung* (⌘R) | nimmt den Abzug der Hintergrundaufgaben dieser Sitzung wieder; gesperrt, solange eingelesen wird |
 | **Vollständig neu einlesen** | *Darstellung* (⇧⌘R) | fragt auch die Hintergrundaufgaben (`sfltool dumpbtm`) neu ab — das erste Mal nach längerer Ruhe kann Minuten dauern |
 | **Statusleiste** | unten, schwebend | erscheint nur während des Einlesens (mit Fortschrittstext) oder bei unvollständigem Inventar — dann nennt sie die Quellen, die nicht geantwortet haben |
+| **Übersicht** (seit 1.6) | Seitenleiste, erster Eintrag | die Startseite — siehe [Übersicht](#übersicht) |
 | **Hintergrund** | Seitenleiste › Ansichten | dieselbe Liste wie *Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen*: „Beim Anmelden öffnen“, dann je App oder Entwickler eine Zeile mit Schalter (an, aus, gemischt, App, –). Ein oranges Zeichen markiert Komponenten, die per launchd aus sind — in den Systemeinstellungen unsichtbar. Einträge ohne Entwicklerangabe stehen in einem eigenen Abschnitt. |
 | **Pakete** | Seitenleiste › Ansichten | Installationsbelege (`pkgutil`): Paket, Version, Installiert, Dateien, Fehlen, Einträge. „Nur mit fehlenden Dateien“ zeigt nur Pakete, von denen etwas fehlt. |
-| **App-Reste** | Seitenleiste › Ansichten | lädt beim ersten Öffnen (rund 30 s: LaunchServices, Spotlight, App-Ordner). Zeigt nur Apps, die **nachweislich** weg sind; „Auch vorhandene/unklare zeigen“ zeigt alle Urteile. „Neu prüfen“ sucht nur die Reste erneut, nicht das Inventar. |
+| **App-Reste** | Seitenleiste › Ansichten | lädt beim ersten Öffnen (rund 30 s: LaunchServices, Spotlight, App-Ordner) — nie von selbst; bis dahin zeigt die Übersicht unter *Zustand* die Kachel „App-Reste“ mit „?“ (seit 1.6). Zeigt nur Apps, die **nachweislich** weg sind; „Auch vorhandene/unklare zeigen“ zeigt alle Urteile. „Neu prüfen“ sucht nur die Reste erneut, nicht das Inventar. |
 | **Quarantäne** | Seitenleiste › Ansichten | beide Quarantänen in einer Liste — siehe [Quarantäne](#quarantäne). Detailspalte je Eintrag (seit 1.2.1). |
 | **Beobachtung** | Seitenleiste › Ansichten | die Zahl zählt neue und geänderte Einträge, die LaunchKeeper nicht selbst verursacht hat |
 | **Warteschlange** | Seitenleiste › Stapelverarbeitung | die Zahl zählt offene Einträge |
 | **Verlauf** (seit 1.4) | Seitenleiste › Stapelverarbeitung | was wirklich ausgeführt wurde — App, Hilfsprogramm, Terminal — nach Tagen; Auswahlfelder Zeitraum (7/30/90 Tage, 12 Monate, Alles), Aktion, Ergebnis (ausgeführt · fehlgeschlagen · verweigert); Detailspalte mit Meldung, „In der Quarantäne zeigen“, „Im Inventar zeigen“; „Neu laden“ |
 | **Nach Updates suchen …** | Menü *LaunchKeeper* | nur in der installierten App (einem Bundle mit Update-Feed); in einer Entwicklerversion ausgegraut |
+
+## Übersicht
+
+Seit 1.6. Die Startseite: der erste Eintrag der Seitenleiste; das Fenster öffnet sich mit ihr.
+
+| Was | Wo | Grenze |
+|---|---|---|
+| **Kachel** | Abschnitte *Zu tun* und *Zustand* | Titel, eine Zahl oder ein Wort, ein Satz dazu. Ein Klick öffnet die Liste hinter der Zahl (oder die Einstellungen); Kacheln ohne Ziel lassen sich nicht anklicken. Orange = ansehen, rot = Problem, grün = in Ordnung. Die Übersicht ändert nichts. |
+| **Zu tun** | oberer Abschnitt | eine Kachel nur, wenn etwas dahintersteckt, in dieser Reihenfolge: **Inventar unvollständig** (nennt die Quellen, ohne Ziel) · **Neu seit letztem Blick** (→ Liste „Neu seit letztem Blick“) · **Verwaist** (→ „Verwaist“) · **Aufträge mit Problem** (in der Warteschlange fehlgeschlagen oder abgelehnt → Warteschlange) · **Aufträge offen** (noch nicht ausgeführt, auch „Von Hand“ und noch nicht abgehakt → Warteschlange) · **Quarantäne: fällig** (Anzahl, Frist in Tagen, Größe sobald gemessen → Quarantäne) · **App-Reste** (erst nach der Prüfung, und nur wenn gelöschte Apps Dateien zurückgelassen haben → App-Reste) · **Hilfsprogramm** (wartet auf Freigabe, oder es läuft noch eine alte Version → Einstellungen). Ein nie eingerichtetes Hilfsprogramm ist kein „Zu tun“. |
+| **Nichts zu tun** | Abschnitt *Zu tun* | wenn keine Kachel zutrifft: „Keine neuen Einträge, nichts Verwaistes, keine offenen Aufträge, nichts Fälliges in der Quarantäne.“ Während des ersten Einlesens stattdessen „Das Inventar wird eingelesen …“ |
+| **Zustand** | unterer Abschnitt | immer: **Inventar** (Zahl der Einträge — folgt „Apple ausblenden“ —, zuletzt eingelesen → Alle Einträge) · **Quarantäne** (Einträge, Größe → Quarantäne) · **Beobachtung** (an / aus, bemerkte Änderungen, die nicht von LaunchKeeper stammen → Beobachtung) · **App-Reste** nur, solange nicht geprüft (nächste Zeile) · **Hilfsprogramm** (aus · wartet auf Freigabe · muss neu gestartet werden · bereit mit Version → Einstellungen) · **Festplattenvollzugriff** (erteilt · nicht erteilt · ? → Einstellungen) |
+| **App-Reste: noch nicht geprüft** | Kachel *App-Reste* unter *Zustand* | solange die Prüfung der App-Reste nicht gelaufen ist: „?“ und „Noch nicht geprüft. Ein Klick öffnet die Ansicht und prüft, welche gelöschten Apps Dateien zurückgelassen haben — das dauert etwa eine halbe Minute.“ Die Prüfung startet **nicht** von selbst — erst mit dem Öffnen der Ansicht. Danach verschwindet die Kachel; unter *Zu tun* erscheint „App-Reste“ nur, wenn etwas gefunden wurde. |
+| **Rechte Spalte** | neben der Übersicht | **Neu seit letztem Blick**: die neuen Einträge mit Name und Kategorie, höchstens **12**, darunter „Alle N anzeigen“; ein Klick zeigt den Eintrag im Inventar. „Als gesehen markieren“, „Zuletzt als gesehen markiert“ mit Zeitpunkt; ohne Neues „Nichts Neues.“ |
+| **Neu seit letztem Blick** | Kachel, Seitenleiste › Inventar, rechte Spalte der Übersicht | Einträge, die seit dem letzten „Als gesehen markieren“ dazugekommen sind. Die Zeile der Seitenleiste erscheint nur, solange etwas neu ist; die Liste ist ein Ausschnitt des Inventars (dieselbe Tabelle, Detailspalte, Häkchen). Das erste Einlesen nach der Installation von 1.6 setzt nur den Ausgangspunkt — nichts ist dann neu. Vergleicht Einlesen mit Einlesen, braucht also die Beobachtung nicht. Nur neue Einträge, keine geänderten oder verschwundenen; auch Einträge, die LaunchKeeper selbst wiederherstellt. Die Zahl folgt „Apple ausblenden“. Netzwerkdienste (Einträge, die es nur gibt, solange ihr Programm läuft) werden, einmal gesehen, nicht bei jedem Neustart des Programms wieder neu. Nach einem unvollständigen Einlesen werden die Einträge der Quelle, die nicht geantwortet hat, später nicht als neu gemeldet. |
+| **Als gesehen markieren** | Symbolleiste der Übersicht (solange etwas neu ist) und der Liste „Neu seit letztem Blick“, rechte Spalte der Übersicht | „Neu seit letztem Blick“ beginnt wieder bei null. An den Einträgen ändert das **nichts**. Neue Einträge, die „Apple ausblenden“ gerade verbirgt, bleiben neu — die hast du nicht gesehen. |
+| **Speichern** | automatisch | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json`: nur die Schlüssel der gesehenen Einträge und der Zeitpunkt; nur für dich lesbar angelegt (0600, Ordner 0700), wird nie gesendet. Fehlt die Datei oder ist sie unlesbar, setzt das nächste vollständige Einlesen einen neuen Ausgangspunkt. |
 
 ## Inventar und Detailspalte
 
@@ -95,6 +113,7 @@ Jede Aktion läuft über dasselbe Blatt: **Plan** (Probelauf, nichts ändert sic
 | **In die Quarantäne verschieben** | Nächste Schritte (nach „Deaktivieren“), Warteschlange | für funktionierende Einträge: erst deaktiviert, dann wandert die Startdatei in die Quarantäne. Das Programm selbst bleibt. |
 | **Reste in die Quarantäne verschieben** | App-Reste | nie über das Hilfsprogramm (die Prüfung „App ist weg“ braucht LaunchServices des Benutzers); bräuchte der Plan Administratorrechte, zeigt das Blatt den Terminal-Befehl. Daten in `~/Library/Containers` (und `Group Containers`) brauchen den **Festplattenvollzugriff** für LaunchKeeper — ohne ihn verweigert macOS das Verschieben, und der Lauf hält beim ersten verweigerten Schritt an. Hat er nichts verschoben, bleibt seit Kit 0.13.1 kein leerer Quarantäne-Eintrag zurück. |
 | **Aus der Quarantäne wiederherstellen** | Quarantäne, Warteschlange | siehe [Quarantäne](#quarantäne) |
+| **Endgültig löschen** | Quarantäne › Detailspalte; seit 1.6 auch Warteschlange | die einzige Aktion ohne Rückweg — siehe [Quarantäne](#quarantäne) |
 | **Paket deinstallieren** | Pakete › Detailspalte, Warteschlange | braucht **immer** Administratorrechte. Nimmt nur Dateien, die noch unverändert vom Paket stammen; veränderte und geteilte bleiben. Alles geht in die Quarantäne des Hilfsprogramms. |
 | **Beleg entfernen** | Pakete, wenn keine eigene Datei mehr da ist | vergisst den Installationsbeleg; eine Kopie bleibt in der Quarantäne |
 | **Plan-Blatt** | nach „Ausführen…“ | jeder Schritt in Worten, darunter der Befehl; Hinweise des Kerns und der Rückweg. Während Plan und Ausführung lässt es sich nicht abbrechen. Warum „Ausführen“ fehlt, steht immer sichtbar unter dem Plan. |
@@ -118,6 +137,7 @@ App-Erweiterungen (pluginkit) und deine crontab brauchen keine.
 | Was | Wo | Grenze |
 |---|---|---|
 | **Markieren** | Häkchen in Inventar, Hintergrund, Pakete, App-Reste, Quarantäne | Häkchen sind je Ansicht getrennt und überstehen den Wechsel zwischen Ansichten. Eine Hintergrund-Zeile steht für ihre Komponenten. |
+| **Alle ankreuzen (n)** (seit 1.6) | Symbolleiste jeder Ansicht mit Häkchen (Listen des Inventars, Hintergrund, Pakete, App-Reste, Quarantäne), ⇧⌘A | kreuzt alle Zeilen an, die die Ansicht **gerade zeigt** (Filter und Suche grenzen ein), die sich ankreuzen lassen und noch nicht in der Warteschlange stehen; n zählt, was noch offen ist, bei 0 gesperrt. In *App-Reste* nur Apps, die wirklich weg sind — auch mit „Auch vorhandene/unklare zeigen“. Führt nichts aus — die rechte Spalte bietet danach die passenden Aktionen an; „Markierung aufheben“ nimmt die Häkchen weg. |
 | **Zur Warteschlange hinzufügen** | rechte Spalte, sobald etwas markiert ist | ein Knopf je möglicher Aktion mit „n von m“ — nur die Einträge, zu denen die Aktion passt. Danach verschwinden die verwendeten Häkchen. |
 | **Als „Von Hand“ in die Warteschlange** | rechte Spalte | für markierte Einträge ohne automatische Aktion; **nie** für Apples eigene |
 | **Eingereihte Zeilen** | in jeder Ansicht | statt des Häkchens ein Warteschlangen-Symbol (blau offen, grün erledigt, orange abgelehnt oder fehlgeschlagen); ein Klick nimmt die Zeile heraus. Eine Hintergrund-Zeile mit nur einem Teil ihrer Komponenten zeigt „x/y“. |
@@ -128,13 +148,14 @@ App-Erweiterungen (pluginkit) und deine crontab brauchen keine.
 | **Detail eines fehlgeschlagenen Eintrags** | rechte Spalte | Abschnitt **Fehlgeschlagen** bzw. **Abgelehnt**: Erklärung, die unveränderte **Meldung**, **Festplattenvollzugriff öffnen** / **Erneut versuchen** / **Aus der Liste nehmen** — auch nach einem Neustart (das Ergebnis des Laufs wird nicht gespeichert, der Stand schon) |
 | **Aktion wechseln** | Zeile in der Warteschlange | unter den Aktionen, die der Eintrag anbietet; der Plan wird neu geprüft |
 | **Plan prüfen** | unten | rechnet alle offenen Einträge in **einem** Durchgang durch — ein Einlesen für alle Deaktivieren/Aktivieren/Entfernen. Abgelehnte und fehlgeschlagene werden neu geprüft. |
-| **Alle ausführen** | unten, ↩ | prüft offene Pläne zuerst. Dann alle Einträge mit Administratorrechten in **einem** Aufruf des Hilfsprogramms mit **einer** Touch-ID-Abfrage, die die Anzahl nennt — danach die übrigen. Ein Fehler hält die anderen nicht an. |
+| **Alle ausführen** | unten, ↩ | prüft offene Pläne zuerst. Dann alle Einträge mit Administratorrechten in **einem** Aufruf des Hilfsprogramms mit **einer** Touch-ID-Abfrage, die die Anzahl nennt — danach die übrigen. Ein Fehler hält die anderen nicht an. Stehen Aufträge „Endgültig löschen“ an, kommt vorher eine Rückfrage (nächste Zeile). |
+| **Rückfrage vor endgültigem Löschen** (seit 1.6) | nach „Alle ausführen“ | nur, wenn offene Aufträge „Endgültig löschen“ dabei sind: „Mehrere Aufträge löschen endgültig“ / „1 Auftrag löscht endgültig“; der Text nennt die Einträge beim Namen — „Endgültig aus der Quarantäne gelöscht wird: … Das lässt sich nicht wiederherstellen. Die übrigen Aufträge laufen wie gewohnt mit.“ —, bis zu **8** Namen, danach „und N weitere“. Erst **Alle ausführen** in der Rückfrage startet den Lauf — ↩ auf „Alle ausführen“ löscht also nie ungefragt. Gelöscht wird genau das Bestätigte: Ein Auftrag „Endgültig löschen“, der für diesen Lauf nicht bestätigt wurde, wird abgelehnt („nicht bestätigt — endgültiges Löschen läuft nur nach deiner Bestätigung“). Die Bestätigung gilt für einen Lauf — ein früher abgelehnter oder fehlgeschlagener Auftrag und eine nach einem Neustart geladene Warteschlange werden wieder abgefragt. |
 | **Touch ID abgebrochen** | — | kommen alle Administrator-Einträge als „nicht autorisiert“ zurück, laufen auch die übrigen nicht: „nicht ausgeführt — Anmeldung abgebrochen“ |
 | **Ohne Hilfsprogramm** | — | Einträge mit Administratorrechten werden mit Grund abgelehnt; die übrigen laufen |
 | **Anhalten** | unten, während des Laufs | nach dem laufenden Eintrag; der Rest wird als „nicht ausgeführt“ gemeldet. Gilt auch für den Teil im Hilfsprogramm. |
 | **Reihenfolge** | — | zuerst alle Schritte mit Administratorrechten, dann die übrigen; innerhalb davon Entfernen, Deaktivieren und Aktivieren vor Wiederherstellen und Deinstallieren. Ein Eintrag bekommt je Lauf nur eine Aktion. |
 | **Hinweis auf Überschneidungen** | Zeile | steht ein Paket zur Deinstallation an und zugleich ein Eintrag aus diesem Paket, sagt die Zeile, dass dessen Aktion überflüssig wird |
-| **Rückwege hinzufügen (n)** | unten, nach einem Lauf | nur für Einträge, die **in dieser Sitzung** erledigt wurden: Deaktivieren ↔ Aktivieren, und Wiederherstellen für alles, was in die Quarantäne ging |
+| **Rückwege hinzufügen (n)** | unten, nach einem Lauf | nur für Einträge, die **in dieser Sitzung** erledigt wurden: Deaktivieren ↔ Aktivieren, und Wiederherstellen für alles, was in die Quarantäne ging; für „Endgültig löschen“ gibt es keinen |
 | **Von Hand** | eigener Abschnitt | Anleitung und ein Knopf zur richtigen Stelle der Systemeinstellungen. Abgehakt wird von selbst, wenn ein **vollständiges** Einlesen den Eintrag nicht mehr findet oder ein beim Einreihen aktiver Eintrag jetzt aus ist; bei unvollständigem Einlesen zählt nur „aus“. |
 | **Jetzt prüfen** | Abschnitt *Von Hand* | liest frisch ein, auch die Schalter der Hintergrundaufgaben, die ⌘R aus dem Zwischenspeicher nimmt |
 | **Netzwerkdienste** | Abschnitt *Von Hand* | werden **nie** von selbst abgehakt — ein beendetes Programm verschwindet auch aus der Liste; abhaken (und wieder öffnen) tust du selbst |
@@ -193,12 +214,13 @@ App-Erweiterungen (pluginkit) und deine crontab brauchen keine.
 | **Nur im Terminal** | Detailspalte | ein Eintrag **deiner** Quarantäne, der Dateien außerhalb deines Benutzerordners zurücklegen müsste (von der Kommandozeile oder einer älteren Version): „Befehl kopieren“ gibt `launchkeeper quarantine restore <name> --apply` (seit 1.2.2 mit `--apply` und einem Satz, warum es hier keinen Knopf gibt) |
 | **Was das Hilfsprogramm zurücklegt** | — | nur Einträge, die es selbst angelegt hat, nach Prüfung von Besitz und Bedeutung: jede Datei genau an ihren Ursprung, nie nach `/System`, nie in deinen Benutzerordner, nie an Orte, die Benutzer ändern können |
 | **Im Finder zeigen** | Detailspalte | den Ordner des Eintrags |
-| **Endgültig löschen…** | Detailspalte | seit 1.2; öffnet das Plan-Blatt: ein Schritt `rm -rf -- <Ordner des Eintrags>`, die Zahl der Pfade, roter Hinweis „Nicht wiederherstellbar …“. Ausführen mit **Endgültig löschen** bzw. „Endgültig löschen (Touch ID)“ — nur per Klick, nie mit ↩. Einträge des Hilfsprogramms löscht das Hilfsprogramm (nur eigene, Touch ID jedes Mal); deine eigenen, die dir durch und durch gehören, die App ohne Administratorrechte; deine mit Dateien, die nur root löschen darf, nur das Terminal (`launchkeeper quarantine purge <name> --apply`). Einzeln, nicht in der Warteschlange; auch bei wiederhergestellten Einträgen |
+| **Endgültig löschen…** | Detailspalte | seit 1.2; öffnet das Plan-Blatt: ein Schritt `rm -rf -- <Ordner des Eintrags>`, die Zahl der Pfade, roter Hinweis „Nicht wiederherstellbar …“. Ausführen mit **Endgültig löschen** bzw. „Endgültig löschen (Touch ID)“ — nur per Klick, nie mit ↩. Einträge des Hilfsprogramms löscht das Hilfsprogramm (nur eigene, Touch ID jedes Mal); deine eigenen, die dir durch und durch gehören, die App ohne Administratorrechte; deine mit Dateien, die nur root löschen darf, nur das Terminal (`launchkeeper quarantine purge <name> --apply`). Am einzelnen Eintrag; auch bei wiederhergestellten Einträgen. Mehrere auf einmal: nächste Zeile |
+| **Endgültig löschen** (mehrere, seit 1.6) | rechte Spalte bei angekreuzten Einträgen, unter „Zur Warteschlange hinzufügen“ | neben „Aus der Quarantäne wiederherstellen“; legt je Eintrag einen Auftrag in die Warteschlange. Einträge, die nur das Terminal löschen kann, bleiben draußen — der Zähler zeigt „n von m“; gezählt wird nur, was noch ein Häkchen haben kann (ein inzwischen wiederhergestellter Eintrag fällt heraus). Darunter „Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.“ Gelöscht wird erst im Lauf der Warteschlange, nach deren Rückfrage; Einträge der Quarantäne des Systems über das Hilfsprogramm mit der einen Touch-ID-Abfrage des Laufs. Ergänzt „Fällige löschen…“, das nur fällige Einträge direkt löscht. |
 | **Fällige löschen… (n)** (seit 1.5) | Symbolleiste | nur, wenn etwas fällig ist; n zählt nur, was sich so löschen lässt. Gesperrt, solange die Warteschlange läuft. Rückfrage „N fällige Einträge endgültig löschen?“ / „1 fälligen Eintrag endgültig löschen?“ mit, je nachdem: „Das gibt bis zu X frei.“ (fehlt, solange nicht gemessen ist) · „Die Dateien sind danach weg — ohne Rückweg.“ · „Für die Quarantäne des Systems (N) fragt macOS einmal nach Touch ID oder Passwort.“ · „Nicht dabei (N): Einträge in der Quarantäne des Systems — das Hilfsprogramm ist nicht eingerichtet oder nicht aktuell.“ · „Nicht dabei (N): Einträge, die nur root löschen darf — die gehen einzeln im Terminal.“; ausgeführt wird erst mit **Endgültig löschen**. Die Rückfrage gilt für genau die Einträge, die beim Klick fällig waren; was beim Bestätigen nicht mehr fällig oder nicht mehr da ist, wird übersprungen — die Menge kann nur kleiner werden. „Bis zu“: belegter Platz; teilen sich Dateien Blöcke, wird weniger frei. Deine eigenen Einträge löscht die App selbst, nacheinander, ohne Touch ID; die des Systems gehen als **ein** Stapel an das Hilfsprogramm — eine Abfrage für alle („LaunchKeeper möchte N Einträge der Quarantäne endgültig löschen.“). Je Eintrag dasselbe wie „Endgültig löschen…“: dieselben Prüfungen, eine Zeile im Protokoll, ein Eintrag im Verlauf. Danach „N Einträge endgültig gelöscht. Bis zu X frei.“ / „1 Eintrag endgültig gelöscht. …“ oder „N von M Einträgen endgültig gelöscht.“ mit jedem gebliebenen Eintrag und der Begründung des Kerns (blieb eine Löschung mittendrin stehen, auch mit dem Hinweis, wo der Rest liegt — er steht nicht mehr in der Ansicht); „N waren inzwischen nicht mehr fällig oder nicht mehr da und sind geblieben.“ / „Nichts gelöscht — die Einträge sind inzwischen nicht mehr fällig oder nicht mehr da.“; bei abgebrochener Anmeldung „Die Anmeldung wurde abgebrochen — die Einträge des Systems sind geblieben.“ |
 | **Nicht dabei** (seit 1.5) | Abschnitt „Fällig“, Rückfrage | eigene Einträge, die nur root löschen darf: bleiben unter „Fällig“, zählen nicht am Knopf; unter dem Abschnitt „N davon darf nur root löschen: Diese gehen einzeln im Terminal — „Endgültig löschen…“ in der Detailspalte nennt den Befehl.“ (erst bekannt, wenn die Größen gemessen sind). Einträge des Systems ohne eingerichtetes, aktuelles Hilfsprogramm: werden gar nicht versucht; sind nur solche fällig, öffnet sich keine Rückfrage, stattdessen „Die fälligen Einträge liegen in der Quarantäne des Systems. Dafür muss das Hilfsprogramm eingerichtet und aktuell sein (Einstellungen › Hilfsprogramm).“ |
 | **Leere Einträge entfernen (n)** | Symbolleiste | seit 1.2.1; nur, wenn **deine** Quarantäne leere Einträge hat. Mit Rückfrage; löscht nur Einträge ohne jede Datei (gescheiterte Versuche), unter deinem Namen, ohne Touch ID; danach „n leere Einträge entfernt.“ Leere Einträge der Quarantäne des Systems nicht in einem Zug — die einzeln mit **Endgültig löschen…** |
 | **Neu laden** | Symbolleiste | liest die Einträge neu und misst ihre Größe (seit 1.5), etwa nach Änderungen im Terminal |
-| **Markieren** | Häkchen | nur bei Einträgen, die sich in der App wiederherstellen lassen — nicht bei leeren, wiederhergestellten und „Nur im Terminal“ |
+| **Markieren** | Häkchen | nur bei Einträgen, die sich in der App wiederherstellen lassen — nicht bei leeren, wiederhergestellten und „Nur im Terminal“. „Alle ankreuzen (n)“ (seit 1.6, ⇧⌘A) kreuzt alle diese an, soweit sie noch nicht in der Warteschlange stehen. |
 
 ## Einstellungen
 
@@ -229,10 +251,11 @@ Einstellungen (⌘,) haben sieben Abschnitte:
 |---|---|
 | ⌘R | Neu einlesen (gespeicherter Abzug der Hintergrundaufgaben) |
 | ⇧⌘R | Vollständig neu einlesen, auch die Hintergrundaufgaben |
+| ⇧⌘A | Alle Zeilen der Ansicht ankreuzen (seit 1.6) |
 | ⌥⌘E | Basis- oder Expertenmodus |
 | ⌘, | Einstellungen |
 | ⌘? | LaunchKeeper-Hilfe |
-| ↩ | im Plan-Blatt: Ausführen (nicht bei **Endgültig löschen**) · in der Warteschlange: Alle ausführen |
+| ↩ | im Plan-Blatt: Ausführen (nicht bei **Endgültig löschen**) · in der Warteschlange: Alle ausführen (vor Aufträgen „Endgültig löschen“ kommt erst die Rückfrage) |
 | esc | im Plan-Blatt: Abbrechen |
 
 ## Grenzen und feste Werte
@@ -257,6 +280,8 @@ Einstellungen (⌘,) haben sieben Abschnitte:
 | Anmeldeversuche im Touch-ID-/Passwort-Dialog | 3, keine Schonfrist |
 | Systemweite Abschnitte der Hintergrundaufgaben | UIDs unter 500 |
 | Prüfung der App-Reste | rund 30 s |
+| Neue Einträge in der rechten Spalte der Übersicht | 12, darüber „Alle N anzeigen“ |
+| Namen in der Rückfrage vor endgültigem Löschen (Warteschlange) | 8, danach „und N weitere“ |
 | Einführung | 10 Schritte, 1 s bis zum Ersatz-Blatt |
 | Hilfe | 10 Kapitel |
 
@@ -268,9 +293,12 @@ Einstellungen (⌘,) haben sieben Abschnitte:
   in der Warteschlange.
 - **Einträge von Apple** (`com.apple.*`) und alles unter `/System` — nur lesen, auch mit
   Administratorrechten.
-- **Endgültig löschen ohne deinen ausdrücklichen Klick** — nur einzeln, nach dem Plan, nie mit ↩
-  und nie in der Warteschlange; fällige Einträge (seit 1.5) gesammelt nur nach einer eigenen
-  Rückfrage. Wegen seines Alters wird nie etwas von selbst gelöscht.
+- **Endgültig löschen ohne deinen ausdrücklichen Klick** — am einzelnen Eintrag nach dem Plan
+  und nie mit ↩; fällige Einträge (seit 1.5) gesammelt nur nach einer eigenen Rückfrage; in der
+  Warteschlange (seit 1.6) nur nach einer Rückfrage vor dem Lauf. Wegen seines Alters wird nie
+  etwas von selbst gelöscht.
+- **Einträge ändern, weil du sie gesehen hast** — „Als gesehen markieren“ merkt sich nur, dass
+  du hingesehen hast.
 - **Etwas hochladen** — auch nicht zu VirusTotal. Ins Netz geht nur die Suche nach Updates.
 - **Einträge anderer Benutzer zeigen** — das Hilfsprogramm gibt sie nicht heraus.
 - **Befehle an das Hilfsprogramm schicken** — es nimmt nur „was mit welchem Eintrag“ und plant selbst.

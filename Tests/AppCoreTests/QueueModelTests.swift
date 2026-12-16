@@ -97,6 +97,50 @@ final class QueueModelTests: XCTestCase {
         XCTAssertEqual(queue.items[0].status, .planned(needsAdmin: false))
     }
 
+    // MARK: Irreversible items need a confirmation that names them
+
+    func testAPurgeRunsOnlyWhenItWasConfirmedForThisRun() async {
+        let local = StubBatch()
+        let purge = QueueItem(target: .quarantine(name: "q1"), title: "q1", origin: "Quarantäne",
+                              action: .purge(quarantine: "q1", system: false))
+        let queue = QueueModel(local: local, storeURL: nil)
+        queue.add([purge, entry("a")])
+        XCTAssertEqual(queue.irreversibleOpen.map(\.id), [purge.id])
+
+        await queue.execute()   // nothing confirmed
+        XCTAssertEqual(local.calls.last?.requests, [.remediation(operation: "disable", key: "a")], "the purge was not sent")
+        guard case .refused = queue.items[0].status else { return XCTFail("unconfirmed purge must be refused") }
+        XCTAssertEqual(queue.items[1].status, .done)
+
+        // Review 2026-12-16, B1: the refused purge is planned again by the
+        // next run — it must still not run unasked, and still be asked about.
+        XCTAssertEqual(queue.irreversibleOpen.map(\.id), [purge.id], "a refused purge is asked about again")
+        queue.add([entry("b")])
+        await queue.execute()
+        XCTAssertFalse(local.calls.contains { $0.apply && $0.requests.contains(purge.action) })
+        guard case .refused = queue.items[0].status else { return XCTFail("still refused") }
+
+        queue.add([entry("c")])
+        await queue.execute(confirmedIrreversible: [purge.id])
+        XCTAssertTrue(local.calls.contains { $0.apply && $0.requests.contains(purge.action) })
+        XCTAssertEqual(queue.items[0].status, .done)
+        XCTAssertTrue(queue.irreversibleOpen.isEmpty)
+    }
+
+    func testAConfirmationCoversOnlyTheItemsItNamed() async {
+        let local = StubBatch()
+        let one = QueueItem(target: .quarantine(name: "q1"), title: "q1", origin: "Quarantäne",
+                            action: .purge(quarantine: "q1", system: false))
+        let two = QueueItem(target: .quarantine(name: "q2"), title: "q2", origin: "Quarantäne",
+                            action: .purge(quarantine: "q2", system: false))
+        let queue = QueueModel(local: local, storeURL: nil)
+        queue.add([one, two])
+        await queue.execute(confirmedIrreversible: [one.id])
+        XCTAssertEqual(queue.items[0].status, .done)
+        guard case .refused = queue.items[1].status else { return XCTFail("q2 was not in the confirmation") }
+        XCTAssertFalse(local.calls.contains { $0.apply && $0.requests.contains(two.action) })
+    }
+
     func testPlanThenRunSplitsAdminItemsToTheHelperInOneCall() async {
         let local = StubBatch(), helper = StubBatch()
         let a = ActionRequest.remediation(operation: "disable", key: "a")

@@ -399,6 +399,13 @@ public final class QueueModel {
         remove(Set(items.filter(\.isProblem).map(\.id)))
     }
 
+    /// The items a run would take up that delete for good — what the view
+    /// asks about before it starts. Refused and failed ones count: a run
+    /// plans them again.
+    public var irreversibleOpen: [QueueItem] {
+        items.filter { !$0.isManual && $0.status != .done && $0.action.isIrreversible }
+    }
+
     /// The queue item for a target, if it is queued (views mark queued rows).
     public func item(for target: QueueTarget) -> QueueItem? {
         items.first { $0.target == target }
@@ -463,11 +470,22 @@ public final class QueueModel {
     /// rest. Items with administrator steps but no helper are refused with
     /// the reason. A failure does not stop the others; `stop()` does, after
     /// the entry in progress.
-    public func execute() async {
+    ///
+    /// - Parameter confirmedIrreversible: The items that delete for good
+    ///   and that the user confirmed for this run. An irreversible item
+    ///   outside this set is refused, whatever its status was before — the
+    ///   gate sits here, not in the view, because planning also takes up
+    ///   refused and failed items again (review 2026-12-16, B1: a purge
+    ///   refused in one run was deleted unasked by the next).
+    public func execute(confirmedIrreversible: Set<QueueItem.ID> = []) async {
         guard phase == .idle else { return }
         if items.contains(where: { $0.status == .pending }) { await plan() }
-        let runnable = items.indices.filter { if case .planned = items[$0].status { return true }; return false }
-        guard !runnable.isEmpty else { return }
+        var runnable = items.indices.filter { if case .planned = items[$0].status { return true }; return false }
+        for index in runnable where items[index].action.isIrreversible && !confirmedIrreversible.contains(items[index].id) {
+            items[index].status = .refused(String(localized: "nicht bestätigt — endgültiges Löschen läuft nur nach deiner Bestätigung"))
+        }
+        runnable.removeAll { if case .planned = items[$0].status { return false }; return true }
+        guard !runnable.isEmpty else { save(); return }
 
         var adminIndices: [Int] = []
         var localIndices: [Int] = []

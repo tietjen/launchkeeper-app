@@ -7,11 +7,11 @@ In the order you need it. The first three chapters are enough to get started.
 | | Chapter | What it covers |
 |---|---|---|
 | 1 | [Installing and the first launch](01-install-and-first-launch.md) | Homebrew or DMG, why the app belongs in /Applications, the first scan, the introduction |
-| 2 | [Reading the inventory](02-the-inventory.md) | Categories, the icons in the list, Basic and Expert mode, the next steps |
-| 3 | [The views](03-the-views.md) | Background, Packages, App leftovers, Quarantine — one question, one view each |
+| 2 | [Reading the inventory](02-the-inventory.md) | Categories, the icons in the list, Basic and Expert mode, the next steps, “New since last look” |
+| 3 | [The views](03-the-views.md) | The Overview as the start page, then Background, Packages, App leftovers, Quarantine — one question, one view each |
 | 4 | [Setting up the helper](04-the-helper.md) | What it needs administrator rights for, setting up and allowing, updates, restart |
 | 5 | [Changing entries](05-changing-entries.md) | Disable, enable, remove, uninstall — first the plan, then the run |
-| 6 | [The queue](06-the-queue.md) | Mark, collect, one shared plan, one Touch ID prompt, ways back, “By hand” |
+| 6 | [The queue](06-the-queue.md) | Mark, tick all, collect, one shared plan, one Touch ID prompt, ways back, “By hand” |
 | 7 | [Watch and notifications](07-watch.md) | What gets reported and what doesn't, menu bar, launch at login, missing banners |
 | 8 | [Quarantine and ways back](08-quarantine-and-undo.md) | Where removed items go, how they come back, what only works in Terminal |
 | 9 | [Security and privacy](09-security-and-privacy.md) | What the helper may and may not do, Full Disk Access, what leaves the Mac, the limits |
@@ -36,10 +36,12 @@ When LaunchKeeper behaves differently than you expect, it is almost always becau
 2. **Plan → Run → Verify.** Every change shows its plan first; it runs only after a second
    click, and afterwards LaunchKeeper checks whether the entry really is in the expected state.
 3. **Removing means quarantine — there is always a way back.** Files are moved or backed up
-   first, not simply deleted. Deleting for good only happens explicitly, one entry at a time:
-   in the **Quarantine** view with **Delete for good…** (or in Terminal with
-   `launchkeeper quarantine purge`) — since 1.5 also all due entries after a confirmation, with
-   **Delete Due Entries…**; nothing is ever deleted on its own. Until that step there is always a way back.
+   first, not simply deleted. Deleting for good only happens explicitly: in the **Quarantine**
+   view with **Delete for good…** on a single entry (or in Terminal with
+   `launchkeeper quarantine purge`), since 1.5 for all due entries after a confirmation, with
+   **Delete Due Entries…**, and since 1.6 for ticked entries through the queue, which asks once
+   more before the run; nothing is ever deleted on its own. Until that step there is always a
+   way back.
 4. **Root only through the helper — and it accepts only “what with which entry”, never
    commands.** Every run asks again for Touch ID or your password; the helper looks up the entry
    itself, checks it itself, and keeps quarantine and backups only in a folder that only root

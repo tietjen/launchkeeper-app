@@ -256,11 +256,13 @@ leftovers, launch files of working entries, package files, app leftovers. From t
 back with **Restore…** ([chapter 3](03-the-views.md), [chapter 8](08-quarantine-and-undo.md)).
 
 The only exception is the orphaned launch file on **Remove** — and that is backed up first.
-Deleting from the quarantine for good happens only explicitly, one entry at a time: in the
-**Quarantine** view with **Delete for good…** or in Terminal with
+Deleting from the quarantine for good happens only explicitly: in the **Quarantine** view with
+**Delete for good…** on a single entry or in Terminal with
 `launchkeeper quarantine purge`. Since 1.5 the view suggests old entries for deletion and deletes
 them with **Delete Due Entries…** in one go after a confirmation — never on its own
-([chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go)).
+([chapter 8](08-quarantine-and-undo.md#deleting-due-entries-in-one-go)). Since 1.6 ticked
+quarantine entries can also be deleted through the queue; it asks once more before the run
+([chapter 8](08-quarantine-and-undo.md#deleting-several-entries-through-the-queue)).
 
 ## Backups
 

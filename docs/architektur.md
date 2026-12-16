@@ -21,8 +21,9 @@ Fast jede Eigenart von LaunchKeeper lässt sich auf einen dieser Sätze zurückf
    Zustand stimmt, und schreibt eine Protokollzeile.
 3. **Entfernen heißt Quarantäne — es gibt immer einen Rückweg.** Dateien werden verschoben (mit
    Manifest) oder vor dem Löschen gesichert. Deaktivieren lässt sich mit Aktivieren umkehren.
-   Endgültig gelöscht wird nur ausdrücklich, ein Quarantäne-Eintrag nach dem anderen: in der
-   Ansicht Quarantäne mit „Endgültig löschen…“ oder im Terminal mit
+   Endgültig gelöscht wird nur ausdrücklich: in der Ansicht Quarantäne mit „Endgültig
+   löschen…“ am einzelnen Eintrag, mit „Fällige löschen…“ nach einer Rückfrage (seit 1.5), über
+   die Warteschlange nach einer Rückfrage vor dem Lauf (seit 1.6) oder im Terminal mit
    `launchkeeper quarantine purge --apply`.
 4. **Root nur über das Hilfsprogramm — und das nimmt nur „was mit welchem Eintrag“, nie
    Befehle.** Die App selbst führt keinen einzigen `sudo`-Schritt aus. Das Hilfsprogramm
@@ -67,7 +68,7 @@ flowchart TB
 | Teil | Aufgabe | Warum getrennt |
 |---|---|---|
 | **LaunchKeeperKit** | der Kern aus dem öffentlichen Repo [`launchkeeper`](https://github.com/tietjen/launchkeeper), eingebunden ab Version 0.12.2 | dieselben Regeln für App, Hilfsprogramm und Kommandozeile; Änderungen landen zuerst im Kern |
-| **AppCore** | alles, was die App weiß und entscheidet, ohne SwiftUI: Inventar und Filter, Aktionen, Warteschlange, Beobachtung | mit XCTest prüfbar, ohne Fenster und ohne Hilfsprogramm |
+| **AppCore** | alles, was die App weiß und entscheidet, ohne SwiftUI: Inventar und Filter, Aktionen, Warteschlange, Beobachtung, die Übersicht | mit XCTest prüfbar, ohne Fenster und ohne Hilfsprogramm |
 | **LaunchKeeperGUI** | die SwiftUI-Oberfläche, Sparkle, Mitteilungen, Anmeldeobjekt | das Produkt heißt nicht „LaunchKeeper“: auf einem Dateisystem ohne Groß-/Kleinschreibung hätte es sich mit dem CLI-Ziel `launchkeeper` ein Build-Verzeichnis geteilt (CI, 2026-09-26). `build-app.sh` legt es als `Contents/MacOS/LaunchKeeper` ab. |
 | **HelperShared** | was App und Hilfsprogramm gemeinsam festlegen müssen: Bundle-IDs, Team, Code-Signing-Anforderungen, das Autorisierungsrecht, die XPC-Schnittstelle, Anfrage- und Antworttypen | ein Modul ohne Abhängigkeiten — beide Seiten kompilieren genau dieselben Definitionen |
 | **HelperCore** | die Logik des Hilfsprogramms: Ausführen mit den Engines des Kerns, Werkzeugliste, Vertrauensprüfung der Quarantäne | ohne Daemon testbar |
@@ -300,6 +301,26 @@ vollständigem Scan — oder beim Einreihen an und jetzt aus. Netzwerkdienste ha
 **Rückwege** gibt es nur für Einträge, die in **dieser** Sitzung gelaufen sind: Ein Status, der
 aus der Datei gelesen wurde, beweist nichts.
 
+**Alle ankreuzen** (seit 1.6). Der Knopf der Symbolleiste (`TickAllButton`) bekommt von jeder
+Ansicht die Kennungen der Zeilen, die sie gerade zeigt, die sich ankreuzen lassen und die noch
+nicht in der Warteschlange stehen — Filter und Suche grenzen also ein —, und trägt sie in die
+Häkchen dieser Ansicht ein (`Marks`). Einen neuen Weg in die Warteschlange gibt es damit nicht:
+Was mit den Häkchen geschieht, bietet weiterhin das Auswahlfeld an.
+
+**Endgültiges fragt nach** (seit 1.6). In der Quarantäne bietet das Auswahlfeld neben dem
+Wiederherstellen auch „Endgültig löschen“ an und legt je Eintrag eine `purge`-Aktion in die
+Warteschlange; Einträge, die nur das Terminal löschen kann, lässt es aus. `purge` ist die eine
+Aktion, die sich als unumkehrbar ausweist (`isIrreversible`). Vor einem Lauf zählt die
+Warteschlange die offenen Aufträge mit einer solchen Aktion und fragt, wenn es welche gibt, noch
+einmal nach — „Alle ausführen“ ist der Standardknopf, und die Eingabetaste darf nie ungefragt
+löschen. Die Rückfrage nennt die Einträge beim Namen (bis zu acht, dann „und N weitere“), und
+der Lauf bekommt genau die bestätigten Aufträge mit: Ein unumkehrbarer Auftrag, der für diesen
+Lauf nicht bestätigt ist, wird im Modell abgelehnt („nicht bestätigt — …“), nicht erst in der
+Oberfläche. Die Bestätigung wird nicht gespeichert — ein früher abgelehnter oder
+fehlgeschlagener Auftrag und eine nach einem Neustart geladene Warteschlange werden wieder
+abgefragt. In *App-Reste* kreuzt „Alle ankreuzen“ nur Apps an, die wirklich weg sind. Die Einträge der Quarantäne des Systems gehen als `purge`-Anfragen im
+Administrator-Stapel an das Hilfsprogramm, mit denselben Prüfungen wie einzeln.
+
 **Fehlschläge** (seit 1.2.1) stehen in einem eigenen Abschnitt, nicht zwischen den offenen
 Einträgen. Die Erklärung (`QueueFailureHint`) wird aus dem gespeicherten Status samt Meldung
 des Kerns abgeleitet, nicht aus dem Ergebnis des Laufs — sie steht deshalb auch nach einem
@@ -351,6 +372,61 @@ unterdrücken es still.
 **Ohne Fenster.** Die Einstellung „Beobachtung“ wirkt über einen eigenen Beobachter der
 Benutzereinstellungen, auch ohne offenes Fenster; solange sie an ist, steht ein Auge in der
 Menüleiste. Start bei der Anmeldung läuft über `SMAppService.mainApp`, ohne Hilfs-App.
+
+## Die Übersicht
+
+Seit 1.6 öffnet sich das Fenster mit der Übersicht (`SidebarSelection.overview`; `LaunchKeeperApp`
+setzt sie beim Start als Auswahl). Sie zeigt nichts, was die App nicht ohnehin wüsste — sie
+rechnet zusammen.
+
+```mermaid
+flowchart LR
+    M["Modelle der App<br/>(Warteschlange, Quarantäne, App-Reste,<br/>Beobachtung, Hilfsprogramm)"] --> I["OverviewInput<br/>reine Zahlen"]
+    ST["InventoryStore<br/>recentKeys"] --> I
+    L["SeenLedger<br/>seen.json, 0600"] <--> ST
+    I --> B["OverviewSummary.build<br/>(AppCore, geprüft)"]
+    B --> T["Kacheln:<br/>Zu tun · Zustand"]
+    T -->|"Klick"| S["SidebarSelection<br/>oder Einstellungen"]
+```
+
+**Reine Werte, geprüft.** Die Ansicht (`OverviewPane`, App) sammelt aus den Modellen nur Zahlen
+in ein `OverviewInput`: Einträge, Neues, Verwaistes, offene und gescheiterte Aufträge, Einträge
+und Größe der Quarantäne, Fälliges, App-Reste, Zustand von Beobachtung, Hilfsprogramm und
+Festplattenvollzugriff. Was daraus eine Kachel wird, was sie sagt und wohin sie führt,
+entscheidet `OverviewSummary.build(from:)` in AppCore — eine reine Funktion ohne SwiftUI und
+ohne Dateizugriff, mit XCTest geprüft. Sie liefert zwei Listen: `todo` (eine Kachel nur, wenn
+etwas dahintersteckt; leer heißt „Nichts zu tun“) und `state` (der Zustand, immer da). Jede Kachel
+trägt ihr Ziel: eine Ansicht des Fensters (`SidebarSelection`), die Einstellungen oder keines.
+
+**Neu seit letztem Blick.** `SidebarSelection.recent` ist ein Ausschnitt des Inventars wie
+„Alle Einträge“ und „Verwaist“: dieselbe Tabelle, dieselbe Detailspalte, dieselben Häkchen. Was
+neu ist, rechnet der `InventoryStore` nach jedem Einlesen gegen den `SeenLedger` aus: die
+stabilen Schlüssel des Inventars ohne die, die im Ledger stehen. Der Ledger ist eine kleine
+JSON-Datei (`seen.json`, neben `queue.json`) mit einem Zeitpunkt und den Schlüsseln; sie wird
+atomar geschrieben und nur für den Besitzer lesbar angelegt (0600, Ordner 0700). Der Store bekommt ihn hereingereicht
+(`InventoryStore(seen: .standard)`); ohne ihn merkt er sich nichts — so schreibt kein Test in
+einen Benutzerordner.
+
+- **Das erste Einlesen setzt nur den Ausgangspunkt** — und nur, wenn es vollständig war. Für eine
+  frische Installation wäre sonst alles auf dem Mac „neu“.
+- **„Als gesehen markieren“** (`markAllSeen`) setzt den Ledger nach einem vollständigen Einlesen
+  auf genau die aktuellen Einträge. Nach einem unvollständigen kommen die aktuellen nur hinzu:
+  Die Einträge der Quelle, die nicht geantwortet hat, dürfen beim nächsten vollständigen Einlesen
+  nicht als „neu“ zurückkommen.
+- **Unabhängig von der Beobachtung.** Verglichen wird Einlesen mit Ledger, nicht über den
+  `InventoryWatcher`; es geht also auch mit ausgeschalteter Beobachtung, und eigene Änderungen
+  von LaunchKeeper — etwa ein wiederhergestellter Eintrag — zählen mit.
+- **Gesehen ist nur, was sichtbar war.** Neue Einträge, die „Apple ausblenden“ gerade
+  verbirgt, bleiben beim Markieren neu.
+- **Netzwerkdienste kommen nicht immer wieder.** Ein Eintrag, den es nur gibt, solange sein
+  Programm läuft, wird, einmal gesehen, nicht bei jedem Neustart des Programms wieder „neu“.
+- **Ein unlesbarer oder fehlender Ledger** ist kein Fehler: Das nächste vollständige Einlesen
+  setzt einen neuen Ausgangspunkt.
+
+**App-Reste nicht von selbst.** Die Prüfung der App-Reste dauert rund 30 s und liest in den
+Ordnern anderer Apps; die Übersicht stößt sie deshalb nicht an. Solange sie nicht gelaufen ist,
+steht unter `state` eine Kachel „App-Reste“ mit „?“, die zur Ansicht führt — dort beginnt die
+Prüfung. Erst danach kann unter `todo` eine Kachel mit Zahl stehen.
 
 ## Hintergrundaufgaben über das Hilfsprogramm
 
@@ -410,6 +486,8 @@ Untergrenze ist, ersetzt die Zählung der App nicht. Ohne brauchbares Hilfsprogr
 der Quarantäne des Systems gehen als ein Stapel von `purge`-Anfragen an das Hilfsprogramm — eine
 Autorisierung für alle, jeder Eintrag mit denselben Prüfungen wie einzeln. Die eigenen löscht die
 App nacheinander selbst. Je Eintrag entstehen eine Zeile im Protokoll und ein Eintrag im Verlauf.
+Denselben `purge` je Eintrag benutzt seit 1.6 die Warteschlange für angekreuzte Einträge
+([oben](#die-warteschlange)).
 
 **Die Menge steht beim Klick fest.** Die Rückfrage hält genau die Einträge fest, die beim Klick
 auf den Knopf fällig waren (`SweepPlan`). Ändert sich währenddessen die Liste, die Frist oder das
@@ -451,6 +529,10 @@ Die meisten Regeln oben sind nicht entworfen, sondern gefunden — in Live-Läuf
 | **Der Zustand eines Quarantäne-Eintrags kommt von der Festplatte** (1.2.1) | Das Manifest sagte `applied-fail(5)` für einen Eintrag, der nichts enthielt, ebenso wie für einen, dem nur ein Pfad fehlte. Die Ansicht prüft deshalb jeden verschobenen Pfad (`lstat`, Links werden nicht verfolgt) und gruppiert danach: vollständig, unvollständig, leer, wiederhergestellt. |
 | **Kein leerer Eintrag für einen Lauf, der nichts verschoben hat** (Kern 0.13.1) | Verweigerte macOS schon den ersten Schritt, legte jeder erneute Versuch einen leeren `applied-fail`-Eintrag an. Jetzt behält der Kern keinen; die alten räumt „Leere Einträge entfernen“ weg — nur in deiner Quarantäne, die des Systems bleibt eine Touch-ID-Entscheidung je Eintrag. |
 | **Ein Hauptfenster** (1.1.0) | Inventar, Warteschlange und Einführung gibt es einmal; ein zweites Fenster verdoppelte sie nur. |
+| **Eine Kachel nur, wenn etwas dahintersteckt** (1.6) | Eine Startseite voller Nullen sagt nichts. „Zu tun“ zeigt deshalb nur, was eine Zahl hat; ebenso erscheint die Zeile „Neu seit letztem Blick“ in der Seitenleiste nur, solange etwas neu ist. |
+| **Das erste Einlesen ist nicht „neu“** (1.6) | Für eine frische Installation ist alles auf dem Mac neu; eine Kachel, die das meldet, wäre Lärm. Der Ausgangspunkt entsteht nur aus einem vollständigen Einlesen — sonst käme die fehlende Quelle später als „neu“ zurück. |
+| **Die App-Reste prüft nur, wer die Ansicht öffnet** (1.6, Review) | Die Prüfung dauert eine halbe Minute und liest in den Ordnern anderer Apps — nichts, was eine Startseite ungefragt bei jedem Start tun soll. Die Übersicht zeigt stattdessen „?“ und führt hin. |
+| **Die Eingabetaste löscht nie ungefragt** (1.6) | Mit „Endgültig löschen“ in der Warteschlange hätte ↩ auf „Alle ausführen“ ohne weitere Frage gelöscht. Deshalb die Rückfrage vor jedem Lauf, der solche Aufträge enthält, mit den Namen der Einträge; gelöscht wird nur das Bestätigte — wie schon im Plan-Blatt, wo ↩ „Endgültig löschen“ nicht auslöst. |
 | **Hilfe im Code, nicht als Help Book** (1.1.0) | Sie wird über denselben String-Katalog übersetzt wie die Oberfläche; Hilfe und Bedienung können im Wortlaut nicht auseinanderlaufen, und es braucht keinen Hilfe-Indexer. |
 | **Einführung als Popover an den echten Ansichten** (1.1.0/1.1.1) | Die Spalten des Fensters werden getrennt gehostet; eine gezeichnete Überlagerung bekäme ihre Lage nicht mit. Wo eine Karte nicht erscheinen kann, kommt nach einer Sekunde ein Blatt. |
 | **Kein Release mit totem Handbuch-Link** | Hilfe-Fenster und Hilfe-Menü verlinken dieses Handbuch auf GitHub; `release.sh` liest die Adresse aus dem Quelltext und bricht ab, wenn sie nicht antwortet. |
@@ -461,8 +543,8 @@ Die meisten Regeln oben sind nicht entworfen, sondern gefunden — in Live-Läuf
 
 | Pfad | Inhalt |
 |---|---|
-| `Sources/App` | die SwiftUI-App: Fenster, Ansichten, Detailspalte, Plan-Blatt, Warteschlange, Beobachtung, Einstellungen, Hilfe, Einführung, Sparkle, XPC-Client |
-| `Sources/AppCore` | Inventar, Zusammenfassungen und nächste Schritte, Aktionen, Warteschlange, Beobachtung, „Von Hand“-Anleitungen |
+| `Sources/App` | die SwiftUI-App: Fenster, Übersicht (`OverviewPane`), Ansichten, Detailspalte, Plan-Blatt, Warteschlange, Beobachtung, Einstellungen, Hilfe, Einführung, Sparkle, XPC-Client |
+| `Sources/AppCore` | Inventar, Zusammenfassungen und nächste Schritte, Aktionen, Warteschlange, Beobachtung, „Von Hand“-Anleitungen, die Übersicht (`OverviewInput`, `OverviewSummary`, `SeenLedger`) |
 | `Sources/HelperShared` | Kennungen, Code-Signing-Anforderungen, Recht, XPC-Protokolle, Anfrage- und Antworttypen |
 | `Sources/HelperCore` | `PrivilegedExecutor`, `RootRunner` (Werkzeugliste), `QuarantineTrust` |
 | `Sources/Helper` | der Daemon (`main.swift`) und seine Info.plist |
@@ -474,6 +556,7 @@ Die meisten Regeln oben sind nicht entworfen, sondern gefunden — in Live-Läuf
 | Pfad | Inhalt | Wer schreibt |
 |---|---|---|
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | die Warteschlange | App |
+| `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | welche Einträge schon gesehen sind („Neu seit letztem Blick“, seit 1.6) — nur Schlüssel und Zeitpunkt | App |
 | `~/Library/Application Support/launchkeeper/quarantine` | deine Quarantäne — dieselbe wie die der Kommandozeile | App, Kommandozeile |
 | `~/Library/Application Support/launchkeeper/backups`, `config-snapshots` | Sicherungen deiner eigenen Einträge | App, Kommandozeile |
 | `~/Library/Logs/launchkeeper/operations.log` | Protokoll der Aktionen ohne Administratorrechte | App, Kommandozeile |

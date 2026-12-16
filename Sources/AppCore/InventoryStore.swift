@@ -88,8 +88,12 @@ public struct InventoryRow: Identifiable {
 /// What the sidebar selects: a slice of the inventory table or one of the
 /// dedicated views beside it.
 public enum SidebarSelection: Hashable, Sendable {
+    /// The start page: what there is to do, in tiles (v2 Phase 4).
+    case overview
     /// Every entry.
     case all
+    /// Entries that were not there when the user last marked the inventory as seen.
+    case recent
     /// Entries whose source is provably gone.
     case orphans
     /// One Autoruns-style category.
@@ -112,8 +116,8 @@ public enum SidebarSelection: Hashable, Sendable {
     /// `true` when the selection filters the inventory table; `false` for a dedicated view.
     public var isInventory: Bool {
         switch self {
-        case .all, .orphans, .category: return true
-        case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
+        case .all, .recent, .orphans, .category: return true
+        case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
         }
     }
 }
@@ -260,13 +264,28 @@ public final class InventoryStore {
     /// Dropping it could hide a change that happened during the scan.
     private var queued: (reuseBTM: Bool, reason: ScanReason)?
 
+    /// The entries the user has already seen, kept across launches; `nil`
+    /// keeps nothing (the default — no test writes into a home).
+    private let seen: SeenLedger?
+    /// Keys of the entries that are new since the inventory was last marked
+    /// as seen (`markAllSeen()`), by the last scan. Empty without a ledger
+    /// and on the very first scan, which only sets the starting point.
+    public private(set) var recentKeys: Set<String> = []
+    /// When the inventory was last marked as seen; `nil` before the first scan with a ledger.
+    public private(set) var seenSince: Date?
+
     /// Creates the store.
-    /// - Parameter scanner: Produces a scan report. Defaults to a full
-    ///   `ScanCoordinator` scan of this Mac; tests inject a stub.
-    public init(scanner: (@Sendable (BTMDumpCache) -> ScanReport)? = nil) {
+    /// - Parameters:
+    ///   - scanner: Produces a scan report. Defaults to a full
+    ///     `ScanCoordinator` scan of this Mac; tests inject a stub.
+    ///   - seen: Where the already seen entries are remembered for "new
+    ///     since last look"; `nil` remembers nothing.
+    public init(scanner: (@Sendable (BTMDumpCache) -> ScanReport)? = nil, seen: SeenLedger? = nil) {
         self.scanner = scanner ?? { cache in
             ScanCoordinator(environment: ScanEnvironment(btmCache: cache)).perform(options: ScanOptions())
         }
+        self.seen = seen
+        seenSince = seen?.load()?.since
     }
 
     /// Scans the Mac again and replaces the store's contents.
@@ -350,7 +369,63 @@ public final class InventoryStore {
         warnings = report.warnings
         incompleteLayers = report.incompleteLayers
         lastScan = Date()
+        updateRecent()
     }
+
+    /// Works out what is new against the ledger. The first scan ever only
+    /// sets the starting point: everything on a Mac is "new" to a fresh
+    /// install, and a tile saying so would be noise.
+    private func updateRecent() {
+        guard let seen, !rows.isEmpty else { recentKeys = []; return }
+        let current = Set(rows.map(\.id))
+        guard let state = seen.load() else {
+            // No ledger yet (or an unreadable one): start here — but only
+            // from a complete scan, or the missing source would count as new later.
+            if incompleteLayers.isEmpty {
+                let state = SeenLedger.State(since: Date(), keys: current)
+                seen.save(state)
+                seenSince = state.since
+            }
+            recentKeys = []
+            return
+        }
+        seenSince = state.since
+        recentKeys = current.subtracting(state.keys)
+    }
+
+    /// Marks everything in the inventory as seen: "new since last look"
+    /// starts again from now.
+    ///
+    /// After a complete scan the ledger becomes exactly the current
+    /// entries. After an incomplete one the current entries are added to
+    /// it instead — the entries of a source that did not answer must not
+    /// come back as "new" with the next complete scan.
+    ///
+    /// Two kinds of keys never leave the ledger: network listeners, which
+    /// are in the inventory only while their program runs and would come
+    /// back as "new" with every start (review 2026-12-16, S1) — and
+    /// nothing is marked at all after an incomplete scan without a ledger,
+    /// which would start one that misses a whole source (S2).
+    /// New entries the Apple toggle hides stay new: the user has not seen them.
+    public func markAllSeen(now: Date = Date()) {
+        guard let seen, !rows.isEmpty else { return }
+        let known = seen.load()?.keys
+        guard incompleteLayers.isEmpty || known != nil else { return }
+        let hidden = hideApple ? Set(rows.filter { recentKeys.contains($0.id) && $0.isAppleInternal }.map(\.id)) : []
+        var keys = Set(rows.map(\.id)).subtracting(hidden)
+        if incompleteLayers.isEmpty {
+            keys.formUnion((known ?? []).filter { $0.hasPrefix(BackgroundItem.listenerKeyPrefix) })
+        } else {
+            keys.formUnion(known ?? [])
+        }
+        seen.save(SeenLedger.State(since: now, keys: keys))
+        seenSince = now
+        recentKeys = hidden
+    }
+
+    /// The new entries the views count: like every count, without Apple's
+    /// own entries while those are hidden.
+    public var recentCount: Int { count(.recent) }
 
     /// The rows the table shows: sidebar selection, then the Apple toggle, then the search.
     public var visibleRows: [InventoryRow] {
@@ -358,10 +433,11 @@ public final class InventoryStore {
             if hideApple && row.isAppleInternal { return false }
             switch selection {
             case .all: break
+            case .recent: guard recentKeys.contains(row.id) else { return false }
             case .orphans: guard row.item.orphaned else { return false }
             case .category(let category): guard matches(row, category) else { return false }
             // Dedicated views do not filter the table (it is not shown for them).
-            case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: break
+            case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: break
             }
             return Self.matches(row, search: search)
         }
@@ -378,9 +454,10 @@ public final class InventoryStore {
             if hideApple && row.isAppleInternal { return false }
             switch selection {
             case .all: return true
+            case .recent: return recentKeys.contains(row.id)
             case .orphans: return row.item.orphaned
             case .category(let category): return matches(row, category)
-            case .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
+            case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
             }
         }.count
     }

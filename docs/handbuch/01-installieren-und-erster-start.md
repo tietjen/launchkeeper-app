@@ -76,7 +76,8 @@ nach Kapiteln geordnet und durchsuchbar.
 
 Gleich nach dem Start liest LaunchKeeper das **Inventar** ein — alles, was auf diesem Mac
 automatisch startet. Unten im Fenster steht währenddessen die **Statusleiste** mit
-„Inventar wird gelesen …“.
+„Inventar wird gelesen …“; die **Übersicht**, mit der sich das Fenster seit 1.6 öffnet, zeigt
+so lange „Das Inventar wird eingelesen …“.
 
 > **Das allererste Einlesen kann Minuten dauern.** Ein Teil des Inventars kommt aus den
 > Hintergrundaufgaben (Background Task Management, kurz BTM) von macOS. Hat der Dienst dahinter
@@ -99,13 +100,22 @@ Mitteilung oder das Hilfe-Menü —, kommt dasselbe Fenster nach vorn, auch wenn
 
 Drei Spalten:
 
-- **Links** die Seitenleiste: unter **Inventar** „Alle Einträge“ und „Verwaist“, darunter die
-  **Kategorien**, die auf diesem Mac vorkommen, dann die **Ansichten** (Hintergrund, Pakete,
-  App-Reste, Quarantäne, Beobachtung) und ganz unten unter **Stapelverarbeitung** die
-  **Warteschlange**. Die Zahl hinter einer Zeile sagt, wie viele Einträge dahinterstecken.
-- **In der Mitte** die Liste der Einträge — oder, bei einer Ansicht, deren eigene Liste.
+- **Links** die Seitenleiste: ganz oben die **Übersicht** (seit 1.6), unter **Inventar**
+  „Alle Einträge“, „Verwaist“ und — nur solange etwas neu ist — „Neu seit letztem Blick“,
+  darunter die **Kategorien**, die auf diesem Mac vorkommen, dann die **Ansichten** (Hintergrund,
+  Pakete, App-Reste, Quarantäne, Beobachtung) und ganz unten unter **Stapelverarbeitung** die
+  **Warteschlange** und der **Verlauf**. Die Zahl hinter einer Zeile sagt, wie viele Einträge
+  dahinterstecken.
+- **In der Mitte** die Liste der Einträge — oder, bei einer Ansicht, deren eigene Liste; bei der
+  Übersicht ihre Kacheln.
 - **Rechts** die Detailspalte: was der gewählte Eintrag bedeutet und was du tun kannst. Ohne
-  Auswahl steht dort „Nichts gewählt“.
+  Auswahl steht dort „Nichts gewählt“; neben der Übersicht stehen dort die neuen Einträge.
+
+Seit 1.6 öffnet sich das Fenster mit der **Übersicht**, nicht mehr mit „Alle Einträge“. Sie
+zeigt unter **Zu tun**, was gerade deine Aufmerksamkeit verdient — neue Einträge, Verwaistes,
+Aufträge mit Problem, Fälliges in der Quarantäne, App-Reste —, und unter **Zustand**, wie es um
+Inventar, Quarantäne, Beobachtung, Hilfsprogramm und Festplattenvollzugriff steht. Ein Klick auf
+eine Kachel öffnet die Liste dahinter ([Kapitel 3](03-die-ansichten.md#übersicht)).
 
 ### Die Symbolleiste
 
@@ -119,7 +129,9 @@ Oben rechts stehen drei Knöpfe, von links:
 
 Die Symbole zeigen den **aktuellen Zustand**, der Hinweis beim Darüberfahren sagt, was ein Klick
 tut. Daneben steht das **Suchfeld**. Einzelne Ansichten bringen eigene Knöpfe mit — etwa
-**Nur mit fehlenden Dateien** bei den Paketen ([Kapitel 3](03-die-ansichten.md)).
+**Nur mit fehlenden Dateien** bei den Paketen ([Kapitel 3](03-die-ansichten.md)) und, seit 1.6
+in jeder Ansicht mit Häkchen, **Alle ankreuzen** (⇧⌘A,
+[Kapitel 6](06-die-warteschlange.md#alle-ankreuzen)).
 
 ### Die Statusleiste unten
 

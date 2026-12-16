@@ -208,7 +208,7 @@ kopieren** an — ohne `--apply` zeigt der Befehl im Terminal erst den Plan.
 | Viele Änderungen mit Administratorrechten | die App — eine Touch-ID-Abfrage für die ganze Warteschlange |
 | Beobachten mit Mitteilungen, auch mit geschlossenem Fenster | die App |
 | Skripte, nächtliche Vergleiche, JSON, CSV | die Kommandozeile |
-| Aus der Quarantäne endgültig löschen | die App (**Endgültig löschen…**), einzeln |
+| Aus der Quarantäne endgültig löschen | die App: einzeln mit **Endgültig löschen…**, mehrere seit 1.6 über Häkchen und die Warteschlange |
 | Fällige Einträge der Quarantäne in einem Zug löschen (seit 1.5) | **nur** die App (**Fällige löschen…**) |
 | Einträge deiner Ablage endgültig löschen, die Dateien enthalten, die nur root löschen darf | **nur** die Kommandozeile |
 | Einträge deiner Ablage zurücklegen, die Pfade außerhalb deines Benutzerordners haben | **nur** die Kommandozeile |

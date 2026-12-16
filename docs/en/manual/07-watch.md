@@ -9,6 +9,14 @@ puts a service in place or an app sets itself up a background task.
 The watch only reads. It prevents nothing, but reports what has happened; what you do then, you
 decide in the entry's detail column.
 
+> **Not the same as “New since last look”.** Since 1.6 the Overview keeps track of what has
+> appeared since you last marked the inventory as seen — even with the watch off, because only
+> scan is compared with scan for that
+> ([chapter 2](02-the-inventory.md#new-since-last-look)). The watch, by contrast, reports while
+> it happens, also with the window closed, and also changes to existing entries. Whether it is
+> running and what it noticed shows in the tile **Watch** of the
+> [Overview](03-the-views.md#overview).
+
 ## Turning it on
 
 Two ways, both switch the same thing:
