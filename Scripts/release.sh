@@ -157,25 +157,48 @@ echo "==> appcast.xml"
 BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist")"
 printf '%s\n' "$NOTES_MD" > "$OUT/release-notes.md"
 python3 - "$OUT/appcast.xml" "$VERSION" "$BUILD" "$LENGTH" "$ED_SIGNATURE" "$GITHUB_REPO" "$OUT/release-notes.md" <<'PY'
-import html, sys
+import html, re, sys
 from email.utils import formatdate
 out, version, build, length, signature, repo, notes_file = sys.argv[1:8]
 notes = open(notes_file).read().strip()
-# Release notes as simple HTML: headings and bullet lists are all CHANGELOG uses.
+# Release notes as simple HTML: headings, bullet lists, **bold** and `code`
+# are all CHANGELOG uses. Sparkle shows the HTML as it is — Markdown left in
+# it appears as literal asterisks and backticks (TJ 2026-12-16, 1.6.0).
+def inline(text):
+    """Escapes a line and turns `code` and **bold** into HTML."""
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if len(part) > 2 and part.startswith("`") and part.endswith("`"):
+            out.append("<code>" + html.escape(part[1:-1]) + "</code>")
+        else:
+            out.append(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(part)))
+    return "".join(out)
+
 lines, in_list = [], False
 for raw in notes.splitlines():
     line = raw.rstrip()
     if line.startswith("- "):
         if not in_list: lines.append("<ul>"); in_list = True
-        lines.append("<li>" + html.escape(line[2:]) + "</li>")
+        lines.append("<li>" + line[2:] + "</li>")
         continue
     if line.startswith("  ") and in_list and lines:
-        lines[-1] = lines[-1][:-5] + " " + html.escape(line.strip()) + "</li>"
+        lines[-1] = lines[-1][:-5] + " " + line.strip() + "</li>"
         continue
     if in_list: lines.append("</ul>"); in_list = False
-    if line.startswith("### "): lines.append("<h3>" + html.escape(line[4:]) + "</h3>")
-    elif line: lines.append("<p>" + html.escape(line) + "</p>")
+    if line.startswith("### "): lines.append("<h3>" + line[4:] + "</h3>")
+    elif line: lines.append("<p>" + line + "</p>")
 if in_list: lines.append("</ul>")
+# Inline markup after the lines are joined: bold and code may span a line break
+# of the wrapped CHANGELOG. The tags added above are put back after escaping.
+tags = ("<ul>", "</ul>", "<li>", "</li>", "<h3>", "</h3>", "<p>", "</p>")
+def convert(block):
+    for tag in tags:
+        if block.startswith(tag):
+            end = "</" + tag[1:] if not tag.startswith("</") and block.endswith("</" + tag[1:]) else ""
+            return tag + inline(block[len(tag):len(block) - len(end)]) + end
+    return inline(block)
+lines = [convert(block) for block in lines]
 url = f"https://github.com/{repo}/releases/download/v{version}/LaunchKeeper-{version}.dmg"
 feed = f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
