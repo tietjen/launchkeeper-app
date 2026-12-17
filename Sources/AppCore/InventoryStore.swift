@@ -104,6 +104,8 @@ public enum SidebarSelection: Hashable, Sendable {
     case receipts
     /// What gone apps left behind.
     case leftovers
+    /// The installed apps: what starts on their behalf and what belongs to them (kit 0.17).
+    case apps
     /// What cleanup moved away and can bring back.
     case quarantine
     /// What the watch noticed since it was switched on (Phase 7).
@@ -117,7 +119,7 @@ public enum SidebarSelection: Hashable, Sendable {
     public var isInventory: Bool {
         switch self {
         case .all, .recent, .orphans, .category: return true
-        case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
+        case .overview, .background, .receipts, .leftovers, .apps, .quarantine, .watch, .queue, .history: return false
         }
     }
 }
@@ -437,7 +439,7 @@ public final class InventoryStore {
             case .orphans: guard row.item.orphaned else { return false }
             case .category(let category): guard matches(row, category) else { return false }
             // Dedicated views do not filter the table (it is not shown for them).
-            case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: break
+            case .overview, .background, .receipts, .leftovers, .apps, .quarantine, .watch, .queue, .history: break
             }
             return Self.matches(row, search: search)
         }
@@ -457,7 +459,7 @@ public final class InventoryStore {
             case .recent: return recentKeys.contains(row.id)
             case .orphans: return row.item.orphaned
             case .category(let category): return matches(row, category)
-            case .overview, .background, .receipts, .leftovers, .quarantine, .watch, .queue, .history: return false
+            case .overview, .background, .receipts, .leftovers, .apps, .quarantine, .watch, .queue, .history: return false
             }
         }.count
     }

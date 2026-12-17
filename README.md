@@ -111,6 +111,10 @@ Requirements: macOS 14+, Swift 6 (Xcode 16+).
   0600) until “Als gesehen markieren”.
 - Batches (1.6): “Alle ankreuzen” (⇧⌘A) ticks every row a view shows; ticked quarantine entries
   can be deleted for good through the queue, which names them and asks before the run.
+- Apps (1.7, kit 0.17): every app from `/Applications` and `~/Applications` with what starts
+  on its behalf and what on disk belongs to it, in the levels certain, likely and unclear.
+  Read-only; user data is marked and never suggested for removal, and the user's own folders
+  (Documents, Desktop, Downloads, …) never appear.
 - Coming: Sparkle updates.
 
 ## Conventions

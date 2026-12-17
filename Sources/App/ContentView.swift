@@ -12,7 +12,7 @@ import LaunchKeeperKit
 ///
 /// The sidebar picks either a slice of the inventory (all, orphans, one
 /// category) — shown as a table with a detail column — or one of the
-/// dedicated views (background, packages, app leftovers, quarantine, watch).
+/// dedicated views (background, packages, apps, app leftovers, quarantine, watch).
 /// All data comes from the `InventoryStore` in the environment.
 struct ContentView: View {
     @Environment(InventoryStore.self) private var store
@@ -30,6 +30,7 @@ struct ContentView: View {
     @State private var selectedRecord: WatchRecord.ID?
     @Environment(WatchModel.self) private var watch
     @Environment(LeftoversModel.self) private var leftovers
+    @Environment(AppsModel.self) private var apps
     /// Basic vs. expert detail view (shared with the menu command and `DetailView`).
     @AppStorage("expertMode") private var expertMode = false
     /// The table's sort order; name ascending until the user clicks a header.
@@ -62,6 +63,7 @@ struct ContentView: View {
                 case .background: BackgroundPane(selection: $selectedBackground)
                 case .receipts: ReceiptsPane(selection: $selectedPackage)
                 case .leftovers: LeftoversPane(selection: $selectedLeftover)
+                case .apps: AppsPane()
                 case .quarantine: QuarantinePane(selection: $selectedQuarantine)
                 case .watch: WatchPane(selection: $selectedRecord)
                 case .queue: QueuePane(selection: $selectedQueueItem)
@@ -151,6 +153,7 @@ struct ContentView: View {
         case .all, .recent, .orphans, .category: return store.row(for: store.selectedKey) != nil
         case .receipts: return store.receipts?.rows.contains { $0.id == selectedPackage } == true
         case .leftovers: return leftovers.candidates.contains { $0.bundleIdentifier == selectedLeftover }
+        case .apps: return apps.group(for: apps.selection) != nil
         case .background: return selectedBackground != nil
         case .quarantine: return quarantine.entries.contains { $0.name == selectedQuarantine }
         case .watch: return watch.records.contains { $0.id == selectedRecord }
@@ -174,6 +177,8 @@ struct ContentView: View {
             if let candidate = leftovers.candidates.first(where: { $0.bundleIdentifier == selectedLeftover }) {
                 LeftoverDetail(candidate: candidate)
             } else { nothingSelected }
+        case .apps:
+            if let group = apps.group(for: apps.selection) { AppDetail(group: group) } else { nothingSelected }
         case .background:
             if let view = store.background,
                let entry = BackgroundEntry.entries(from: view, items: store.itemsByDisplayID).first(where: { $0.id == selectedBackground }) {
@@ -246,6 +251,8 @@ struct SidebarView: View {
                 Label("Pakete", systemImage: "shippingbox")
                     .tourSpot(.packagesRow, tour: tour, window: window, openHelp: openHelp)
                     .tag(SidebarSelection.receipts).id(SidebarSelection.receipts)
+                Label("Apps", systemImage: "square.grid.3x3")
+                    .tag(SidebarSelection.apps).id(SidebarSelection.apps)
                 Label("App-Reste", systemImage: "leaf")
                     .tourSpot(.leftoversRow, tour: tour, window: window, openHelp: openHelp)
                     .tag(SidebarSelection.leftovers).id(SidebarSelection.leftovers)

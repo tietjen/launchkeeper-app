@@ -5,6 +5,26 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.7.0] — 2026-12-17
+
+Needs LaunchKeeperKit 0.17.2. The helper stays at 0.3.0.
+
+### Added
+- **Apps.** A new view under Views: every app from `/Applications` and
+  `~/Applications`, what starts on its behalf, and what on disk belongs to
+  it. The list shows name, bundle ID and the number of inventory entries
+  tied to the app; search by name, bundle ID, team or path; **Only apps
+  that start something**. Below the apps: entries whose bundle lies outside
+  the application folders or is gone, and entries no rule ties to an app.
+  The detail column lists **Starts automatically** (with the reason and how
+  sure the tie is, and the way to the entry in the inventory) and **Belongs
+  to the app** — the app's ledger in the levels Certain, Likely and
+  Unclear, each line with its kind and the rule behind it, and notes for
+  lines that probably hold your data, carry a caveat or lie in a system
+  folder. Your own folders (Documents, Desktop, Downloads, Pictures, Music,
+  Movies, iCloud Drive …) never appear. The view only explains; it removes
+  nothing. Containers are looked into only with Full Disk Access.
+
 ## [1.6.0] — 2026-12-16
 
 Needs LaunchKeeperKit 0.16.0. The helper stays at 0.3.0.

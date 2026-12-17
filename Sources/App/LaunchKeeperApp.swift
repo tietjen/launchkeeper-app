@@ -36,6 +36,8 @@ struct LaunchKeeperApp: App {
     @AppStorage(WatchSettings.enabled) private var watchEnabled = false
     /// App leftovers; LaunchServices via AppKit comes from `LivePresence`.
     @State private var leftovers = LeftoversModel(sources: { LivePresence.sources() })
+    /// The installed apps with their ledgers (kit 0.17).
+    @State private var apps = AppsModel()
     /// Quarantine entries shared with the CLI.
     @State private var quarantine: QuarantineModel = {
         let model = QuarantineModel()
@@ -93,6 +95,7 @@ struct LaunchKeeperApp: App {
                 .environment(marks)
                 .modifier(RegisterWindowOpener(router: router))
                 .environment(leftovers)
+                .environment(apps)
                 .environment(quarantine)
                 .environment(history)
                 .environment(helper)

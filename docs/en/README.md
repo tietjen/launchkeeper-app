@@ -10,6 +10,6 @@
 | **[CHANGELOG](../../CHANGELOG.md)** | what changed in which version — and why |
 | **[Command line `launchkeeper`](https://github.com/tietjen/launchkeeper#readme)** | the manual of the tool underneath the app: all commands, categories, control matrix |
 
-Current as of: app **1.6.0**, helper **0.3.0**, LaunchKeeperKit **0.16.0**; macOS 14 or later.
+Current as of: app **1.7.0**, helper **0.3.0**, LaunchKeeperKit **0.17.2**; macOS 14 or later.
 
 Language: English. The German documentation is here: [Deutsche Dokumentation](../README.md).

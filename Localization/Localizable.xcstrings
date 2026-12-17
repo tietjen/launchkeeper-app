@@ -1665,6 +1665,22 @@
         }
       }
     },
+    "App-Gruppe aus der Signatur": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Gruppe aus der Signatur"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "app group from the signature"
+          }
+        }
+      }
+    },
     "App-Reste": {
       "localizations": {
         "de": {
@@ -1741,6 +1757,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple-signed entries are shown — click to hide"
+          }
+        }
+      }
+    },
+    "Apps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        }
+      }
+    },
+    "Apps neu lesen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps neu lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read apps again"
+          }
+        }
+      }
+    },
+    "Apps neu lesen — liest die Programmordner und die Signaturen erneut; das Inventar liest „Neu einlesen“ weiter links (⌘R).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps neu lesen — liest die Programmordner und die Signaturen erneut; das Inventar liest „Neu einlesen“ weiter links (⌘R)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read apps again — reads the application folders and the signatures once more; the inventory is read by “Rescan” further left (⌘R)."
           }
         }
       }
@@ -2449,6 +2513,70 @@
         }
       }
     },
+    "Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle ID"
+          }
+        }
+      }
+    },
+    "Container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container"
+          }
+        }
+      }
+    },
+    "Container nennt die Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container nennt die Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "container names the bundle ID"
+          }
+        }
+      }
+    },
+    "Cookies": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies"
+          }
+        }
+      }
+    },
     "Cron-Eintrag %@": {
       "localizations": {
         "de": {
@@ -2477,6 +2605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allowed in the background"
+          }
+        }
+      }
+    },
+    "Das Bundle, auf das die Einträge zeigen, gibt es nicht mehr.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bundle, auf das die Einträge zeigen, gibt es nicht mehr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bundle the entries point at no longer exists."
           }
         }
       }
@@ -2653,6 +2797,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The inventory as a table"
+          }
+        }
+      }
+    },
+    "Das Inventar ist noch nicht eingelesen (⌘R).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Inventar ist noch nicht eingelesen (⌘R)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The inventory has not been read yet (⌘R)."
           }
         }
       }
@@ -2849,6 +3009,22 @@
         }
       }
     },
+    "Daten der App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten der App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App data"
+          }
+        }
+      }
+    },
     "Daten einer installierten App": {
       "localizations": {
         "de": {
@@ -2973,6 +3149,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disables the entry and moves its launch file into the quarantine — restorable. The program itself stays; if an app writes the file again, it still does not start, because the entry stays disabled."
+          }
+        }
+      }
+    },
+    "Deine Ordner — Dokumente, Schreibtisch, Downloads, Bilder, Musik, Filme, iCloud Drive — stehen nie in dieser Liste, auch wenn die App dort etwas abgelegt hat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Ordner — Dokumente, Schreibtisch, Downloads, Bilder, Musik, Filme, iCloud Drive — stehen nie in dieser Liste, auch wenn die App dort etwas abgelegt hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your folders — Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive — never appear in this list, even if the app put something there."
           }
         }
       }
@@ -3377,6 +3569,38 @@
         }
       }
     },
+    "Die Einträge zeigen auf ein Bundle außerhalb der Programmordner — etwa ein Hilfsprogramm in der Library, eine App aus Homebrew oder ein Entwickler-Build. Ein Protokoll führt LaunchKeeper nur für Apps in den Programmordnern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einträge zeigen auf ein Bundle außerhalb der Programmordner — etwa ein Hilfsprogramm in der Library, eine App aus Homebrew oder ein Entwickler-Build. Ein Protokoll führt LaunchKeeper nur für Apps in den Programmordnern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The entries point at a bundle outside the application folders — a helper in the Library, an app from Homebrew or a developer build, for example. LaunchKeeper keeps a ledger only for apps in the application folders."
+          }
+        }
+      }
+    },
+    "Die Einträge zeigen auf ein Bundle, das es nicht mehr gibt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einträge zeigen auf ein Bundle, das es nicht mehr gibt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The entries point at a bundle that no longer exists."
+          }
+        }
+      }
+    },
     "Die Quarantäne": {
       "localizations": {
         "de": {
@@ -3597,6 +3821,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "The four outlined views each answer one question:\n• **Background** — which app may do what in the background? As in System Settings, with the reason something is off.\n• **Packages** — what did an installer leave behind? With uninstall.\n• **App leftovers** — what remains of deleted apps?\n• **Quarantine** — everything LaunchKeeper moved there, restorable at any time."
+          }
+        }
+      }
+    },
+    "Dienst nennt die App als zugehörig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst nennt die App als zugehörig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "service names the app as associated"
+          }
+        }
+      }
+    },
+    "Dienst startet ein Programm aus dem Bundle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst startet ein Programm aus dem Bundle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "service starts a program from the bundle"
           }
         }
       }
@@ -4017,6 +4273,22 @@
         }
       }
     },
+    "Einstellungen der App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen der App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferences"
+          }
+        }
+      }
+    },
     "Einstellungen öffnen": {
       "localizations": {
         "de": {
@@ -4157,6 +4429,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entries"
+          }
+        }
+      }
+    },
+    "Einträge, die keine Regel einer App zuordnet: Shell-Profile, Pfad-Einträge, Dienste ohne Bundle. Das ist kein Mangel — vieles davon gehört zu keinem Programm mit Fenster.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge, die keine Regel einer App zuordnet: Shell-Profile, Pfad-Einträge, Dienste ohne Bundle. Das ist kein Mangel — vieles davon gehört zu keinem Programm mit Fenster."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entries no rule ties to an app: shell profiles, path entries, services without a bundle. That is not a fault — much of it belongs to no program with a window."
           }
         }
       }
@@ -4333,6 +4621,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removed: %@"
+          }
+        }
+      }
+    },
+    "Enthält vermutlich deine Daten — wird nie zum Entfernen vorgeschlagen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält vermutlich deine Daten — wird nie zum Entfernen vorgeschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probably holds your data — never suggested for removal."
           }
         }
       }
@@ -4785,6 +5089,22 @@
         }
       }
     },
+    "Fensterzustand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fensterzustand"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved window state"
+          }
+        }
+      }
+    },
     "Fertig": {
       "localizations": {
         "de": {
@@ -5089,6 +5409,22 @@
         }
       }
     },
+    "Gehört zur App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehört zur App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belongs to the app"
+          }
+        }
+      }
+    },
     "Gelöschte Apps mit zurückgelassenen Dateien: Einstellungen, Caches, App-Daten.": {
       "localizations": {
         "de": {
@@ -5213,6 +5549,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changed: %@"
+          }
+        }
+      }
+    },
+    "Gruppen-Container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppen-Container"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group container"
+          }
+        }
+      }
+    },
+    "Gruppen-Container trägt die Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppen-Container trägt die Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "group container carries the bundle ID"
           }
         }
       }
@@ -5569,6 +5937,22 @@
         }
       }
     },
+    "Hilfsprogramm mit Systemrechten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfsprogramm mit Systemrechten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privileged helper"
+          }
+        }
+      }
+    },
     "Hilfsprogramm neu starten": {
       "localizations": {
         "de": {
@@ -5645,6 +6029,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset background tasks"
+          }
+        }
+      }
+    },
+    "Hintergrunddienst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrunddienst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background service"
           }
         }
       }
@@ -5853,6 +6253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "In the inventory, last read %@."
+          }
+        }
+      }
+    },
+    "Im Namen dieser App startet nichts von selbst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Namen dieser App startet nichts von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing starts on its own on behalf of this app."
           }
         }
       }
@@ -6225,6 +6641,22 @@
         }
       }
     },
+    "Installiert (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed (%lld)"
+          }
+        }
+      }
+    },
     "Installiertes Paket": {
       "localizations": {
         "de": {
@@ -6321,6 +6753,22 @@
         }
       }
     },
+    "Jede App aus den Programmordnern: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört. Zu jeder Zeile steht, woran LaunchKeeper das erkennt und wie sicher es ist. Diese Ansicht erklärt nur — sie ändert nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede App aus den Programmordnern: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört. Zu jeder Zeile steht, woran LaunchKeeper das erkennt und wie sicher es ist. Diese Ansicht erklärt nur — sie ändert nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every app from the application folders: what starts automatically on its behalf and what on disk belongs to it. Each line says how LaunchKeeper can tell and how sure that is. This view only explains — it changes nothing."
+          }
+        }
+      }
+    },
     "Jede Spalte lässt sich sortieren. Symbole markieren, was Aufmerksamkeit verdient: ⚠︎ verwaist, rot nicht signiert, gelb ansehen empfohlen.\n\nDas **Häkchen** vorne sammelt Einträge für die Warteschlange.": {
       "localizations": {
         "de": {
@@ -6333,6 +6781,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every column can be sorted. Icons mark what deserves attention: ⚠︎ orphaned, red not signed, yellow worth a look.\n\nThe **checkbox** in front collects entries for the queue."
+          }
+        }
+      }
+    },
+    "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every installed app: what starts automatically on its behalf and what on disk belongs to it — in the levels certain, likely and unclear, with the rule behind each. Your folders (Documents, Desktop, Downloads …) never appear in it. The view only explains, it changes nothing."
           }
         }
       }
@@ -6561,6 +7025,22 @@
         }
       }
     },
+    "Kennung beginnt mit der Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kennung beginnt mit der Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "identifier starts with the bundle ID"
+          }
+        }
+      }
+    },
     "Kernel-Erweiterung (Treiber)": {
       "localizations": {
         "de": {
@@ -6717,6 +7197,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Label"
+          }
+        }
+      }
+    },
+    "Label des Dienstes beginnt mit der Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label des Dienstes beginnt mit der Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "service label starts with the bundle ID"
           }
         }
       }
@@ -7153,6 +7649,22 @@
         }
       }
     },
+    "Lese die installierten Apps und ihre Signaturen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lese die installierten Apps und ihre Signaturen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the installed apps and their signatures …"
+          }
+        }
+      }
+    },
     "Letzte Prüfung unvollständig, nicht verglichen: %@": {
       "localizations": {
         "de": {
@@ -7165,6 +7677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last check incomplete, not compared: %@"
+          }
+        }
+      }
+    },
+    "Liegt in einem Systemordner — Ändern braucht Administratorrechte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liegt in einem Systemordner — Ändern braucht Administratorrechte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies in a system folder — changing it needs administrator rights."
           }
         }
       }
@@ -7473,6 +8001,22 @@
         }
       }
     },
+    "Mit Vorbehalt — deshalb höchstens „wahrscheinlich“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Vorbehalt — deshalb höchstens „wahrscheinlich“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a caveat — so “likely” at most."
+          }
+        }
+      }
+    },
     "Mit dem Installationsprogramm installierte Pakete und ihre Dateien. Hier lässt sich ein Paket vollständig deinstallieren oder nur sein Beleg entfernen, wenn die Dateien längst fehlen.": {
       "localizations": {
         "de": {
@@ -7645,6 +8189,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        }
+      }
+    },
+    "Name beginnt mit der Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name beginnt mit der Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "name starts with the bundle ID"
+          }
+        }
+      }
+    },
+    "Name, Bundle-ID, Team, Pfad …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, Bundle-ID, Team, Pfad …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, bundle ID, team, path …"
           }
         }
       }
@@ -7937,6 +8513,22 @@
         }
       }
     },
+    "Nicht in den Programmordnern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht in den Programmordnern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the application folders"
+          }
+        }
+      }
+    },
     "Nicht lesbare Einträge in der gespeicherten Warteschlange: %lld (vermutlich von einer neueren Version).": {
       "localizations": {
         "de": {
@@ -8109,6 +8701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing matches the filter"
+          }
+        }
+      }
+    },
+    "Nichts passt zur Suche oder zum Filter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts passt zur Suche oder zum Filter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches the search or the filter."
           }
         }
       }
@@ -8321,6 +8929,54 @@
         }
       }
     },
+    "Nur Apps, die etwas starten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Apps, die etwas starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only apps that start something"
+          }
+        }
+      }
+    },
+    "Nur Apps, die etwas starten — blendet Apps aus, in deren Namen nichts automatisch startet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Apps, die etwas starten — blendet Apps aus, in deren Namen nichts automatisch startet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only apps that start something — hides apps on whose behalf nothing starts automatically."
+          }
+        }
+      }
+    },
+    "Nur der Name stimmt überein. Zum Ansehen aufgeführt, nie als Vorschlag.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur der Name stimmt überein. Zum Ansehen aufgeführt, nie als Vorschlag."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the name matches. Listed for you to look at, never as a suggestion."
+          }
+        }
+      }
+    },
     "Nur mit fehlenden Dateien": {
       "localizations": {
         "de": {
@@ -8481,6 +9137,22 @@
         }
       }
     },
+    "Ohne App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app"
+          }
+        }
+      }
+    },
     "Ohne Festplattenvollzugriff bleiben Reste in ~/Library/Containers liegen. Alles andere geht ohne.": {
       "localizations": {
         "de": {
@@ -8497,6 +9169,22 @@
         }
       }
     },
+    "Ohne Festplattenvollzugriff schaut LaunchKeeper nicht in die Container anderer Apps. Jeder Container gilt deshalb als „enthält deine Daten“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Festplattenvollzugriff schaut LaunchKeeper nicht in die Container anderer Apps. Jeder Container gilt deshalb als „enthält deine Daten“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Full Disk Access LaunchKeeper does not look into other apps’ containers. Every container therefore counts as “holds your data”."
+          }
+        }
+      }
+    },
     "Ohne dein Zutun ändert LaunchKeeper nichts. Jede Änderung zeigt vorher ihren Plan, lässt sich rückgängig machen und wird danach geprüft.": {
       "localizations": {
         "de": {
@@ -8509,6 +9197,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LaunchKeeper changes nothing without you. Every change shows its plan first, can be undone, and is checked afterward."
+          }
+        }
+      }
+    },
+    "Ort": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
           }
         }
       }
@@ -8593,6 +9297,22 @@
         }
       }
     },
+    "Passt zur App über einen Namensanfang, ein Label oder eine App-Gruppe — meist richtig, aber nicht beweisbar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt zur App über einen Namensanfang, ein Label oder eine App-Gruppe — meist richtig, aber nicht beweisbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches the app by the start of a name, a label or an app group — usually right, but not provable."
+          }
+        }
+      }
+    },
     "Periodisches Skript %@": {
       "localizations": {
         "de": {
@@ -8621,6 +9341,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Path"
+          }
+        }
+      }
+    },
+    "Pfad kopieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfad kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy path"
           }
         }
       }
@@ -8909,6 +9645,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Log"
+          }
+        }
+      }
+    },
+    "Protokolle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokolle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs"
           }
         }
       }
@@ -9537,6 +10289,22 @@
         }
       }
     },
+    "Sicher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certain"
+          }
+        }
+      }
+    },
     "Sicherung zurückspielen": {
       "localizations": {
         "de": {
@@ -9617,6 +10385,22 @@
         }
       }
     },
+    "Skripte der App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skripte der App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App scripts"
+          }
+        }
+      }
+    },
     "So arbeitest du damit": {
       "localizations": {
         "de": {
@@ -9677,6 +10461,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is how macOS sees background items — the same list as in System Settings › General › Login Items & Extensions. Select a row to see what is behind it and jump to the individual components."
+          }
+        }
+      }
+    },
+    "So viele Einträge des Inventars starten im Namen dieser App.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So viele Einträge des Inventars starten im Namen dieser App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This many inventory entries start on behalf of this app."
           }
         }
       }
@@ -9809,6 +10609,22 @@
         }
       }
     },
+    "Startet automatisch (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet automatisch (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts automatically (%lld)"
+          }
+        }
+      }
+    },
     "Startet beim Anmelden (LaunchAgent)": {
       "localizations": {
         "de": {
@@ -9873,6 +10689,22 @@
         }
       }
     },
+    "Suche, was zu dieser App gehört …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche, was zu dieser App gehört …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for what belongs to this app …"
+          }
+        }
+      }
+    },
     "System- und Kernel-Erweiterungen": {
       "localizations": {
         "de": {
@@ -9885,6 +10717,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "System Extensions & Kexts"
+          }
+        }
+      }
+    },
+    "Systemdienst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemdienst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System service"
           }
         }
       }
@@ -10145,6 +10993,22 @@
         }
       }
     },
+    "Trägt genau die Bundle-ID der App, ist ein Container, der sie nennt, oder ein Dienst, der Code aus dem Bundle ausführt oder die App als zugehörig nennt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trägt genau die Bundle-ID der App, ist ein Container, der sie nennt, oder ein Dienst, der Code aus dem Bundle ausführt oder die App als zugehörig nennt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carries exactly the app’s bundle ID, is a container that names it, or a service that runs code from the bundle or names the app as associated."
+          }
+        }
+      }
+    },
     "Typ": {
       "localizations": {
         "de": {
@@ -10173,6 +11037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing unusual"
+          }
+        }
+      }
+    },
+    "Unklar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unklar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unclear"
           }
         }
       }
@@ -10641,6 +11521,22 @@
         }
       }
     },
+    "Wahrscheinlich": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wahrscheinlich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Likely"
+          }
+        }
+      }
+    },
     "Wann": {
       "localizations": {
         "de": {
@@ -10957,6 +11853,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "What was really run — by the app, by the helper and in the Terminal. Plans that were not run are not listed here. Select a row: on the right are the result, the message and the way to the quarantine entry."
+          }
+        }
+      }
+    },
+    "Web-Daten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web-Daten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web data"
           }
         }
       }
@@ -11345,6 +12257,22 @@
         }
       }
     },
+    "Zwischenspeicher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenspeicher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches"
+          }
+        }
+      }
+    },
     "abgelehnt: %@": {
       "localizations": {
         "de": {
@@ -11697,6 +12625,22 @@
         }
       }
     },
+    "die App ist der Wirt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die App ist der Wirt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the app is the host"
+          }
+        }
+      }
+    },
     "die App ist nicht mehr installiert": {
       "localizations": {
         "de": {
@@ -11709,6 +12653,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "the app is no longer installed"
+          }
+        }
+      }
+    },
+    "die App selbst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die App selbst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the app itself"
           }
         }
       }
@@ -11757,6 +12717,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "set up and allowed"
+          }
+        }
+      }
+    },
+    "einzige App dieses Teams": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "einzige App dieses Teams"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only app of this team"
           }
         }
       }
@@ -11869,6 +12845,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "failed: %@"
+          }
+        }
+      }
+    },
+    "fehlt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fehlt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "missing"
           }
         }
       }
@@ -11997,6 +12989,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "mixed"
+          }
+        }
+      }
+    },
+    "heißt wie die Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heißt wie die Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "named like the bundle ID"
           }
         }
       }
@@ -12157,6 +13165,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "empty"
+          }
+        }
+      }
+    },
+    "liegt im Bundle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liegt im Bundle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lies inside the bundle"
           }
         }
       }
@@ -12545,6 +13569,22 @@
         }
       }
     },
+    "nicht signiert oder ohne Team": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht signiert oder ohne Team"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not signed or without a team"
+          }
+        }
+      }
+    },
     "nicht signiert — Herkunft prüfen": {
       "localizations": {
         "de": {
@@ -12621,6 +13661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "not asked yet"
+          }
+        }
+      }
+    },
+    "nur der Name der App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur der Name der App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only the app’s name"
           }
         }
       }
@@ -12753,6 +13809,22 @@
         }
       }
     },
+    "trägt die Bundle-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trägt die Bundle-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "carries the bundle ID"
+          }
+        }
+      }
+    },
     "um %@ zur Anzeige freigegeben (LaunchKeeper war vorne; ein aktiver Fokus kann das Banner trotzdem unterdrücken)": {
       "localizations": {
         "de": {
@@ -12817,6 +13889,22 @@
         }
       }
     },
+    "unter dem Namen der App angemeldet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unter dem Namen der App angemeldet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "registered under the app’s name"
+          }
+        }
+      }
+    },
     "verweigert": {
       "localizations": {
         "de": {
@@ -12861,6 +13949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "by hand — LaunchKeeper does not run this"
+          }
+        }
+      }
+    },
+    "von der App angemeldet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von der App angemeldet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "registered by the app"
           }
         }
       }
@@ -13181,6 +14285,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens System Settings › Privacy & Security › Full Disk Access. Switch LaunchKeeper on there (or add it with +)."
+          }
+        }
+      }
+    },
+    "Öffnet „Alle Einträge“ mit diesem Eintrag — dort stehen Erklärung und Aktionen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet „Alle Einträge“ mit diesem Eintrag — dort stehen Erklärung und Aktionen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens “All entries” at this entry — explanation and actions are there."
           }
         }
       }

@@ -14,7 +14,7 @@ import HelperShared
 /// Carries a value from a detached task to the main actor.
 ///
 /// Used for kit types that are not `Sendable` (`AppLeftoverCandidate`,
-/// `SignatureVerification`, a `CommandRunner`). Every carried value is
+/// `SignatureVerification`, a `CommandRunner`, the inventory's `BackgroundItem`s). Every carried value is
 /// built once and never mutated afterwards, which makes the unchecked
 /// conformance safe.
 struct Carry<T>: @unchecked Sendable {

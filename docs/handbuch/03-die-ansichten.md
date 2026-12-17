@@ -11,6 +11,7 @@ Satz, der sagt, was sie zeigt und was du dort tun kannst.
 | **Übersicht** (seit 1.6) | Was verdient gerade meine Aufmerksamkeit — und in welchem Zustand ist LaunchKeeper selbst? |
 | **Hintergrund** | Welche App darf was im Hintergrund — und warum ist etwas aus? |
 | **Pakete** | Was hat ein Installationsprogramm hinterlassen? |
+| **Apps** (seit 1.7) | Was gehört zu einer installierten App — und was startet in ihrem Namen? |
 | **App-Reste** | Was blieb von gelöschten Apps übrig? |
 | **Quarantäne** | Was hat LaunchKeeper weggenommen, und wie kommt es zurück? |
 | **Beobachtung** | Was ist neu dazugekommen oder hat sich geändert? |
@@ -161,6 +162,74 @@ was bleibt ([Kapitel 5](05-eintraege-aendern.md)).
 
 > Ein App-Paket, das sich seit der Installation selbst aktualisiert hat, bleibt **ganz** stehen.
 > Die unveränderte Hälfte herauszunehmen hinterließe eine kaputte App.
+
+## Apps
+
+Seit 1.7. Diese Ansicht dreht die Frage um: nicht „Was startet hier?“, sondern „Was gehört zu
+dieser App?“. Sie zeigt jede App aus den Programmordnern (`/Applications` und `~/Applications`)
+— und sie **erklärt nur, sie ändert nichts**.
+
+Beim ersten Öffnen liest LaunchKeeper die Apps und ihre Signaturen („Lese die installierten Apps
+und ihre Signaturen …“); das dauert etwa eine Sekunde. Jede Zeile nennt Namen und Bundle-ID,
+rechts steht, wie viele Einträge des Inventars im Namen der App starten. Heißen zwei Apps gleich,
+steht der Pfad dabei. Das Suchfeld sucht in Name, Bundle-ID, Team und Pfad; **Nur Apps, die
+etwas starten** blendet alle anderen aus. **Apps neu lesen** liest die Programmordner erneut —
+das Inventar liest weiterhin **Neu einlesen** (⌘R).
+
+Unter **Nicht in den Programmordnern** stehen Einträge, deren App woanders liegt (ein
+Hilfsprogramm in der Library, eine App aus Homebrew, ein Entwickler-Build) oder nicht mehr
+existiert (**fehlt**), und ganz unten **Ohne App**: Shell-Profile, Pfad-Einträge und Dienste, die
+zu keinem Bundle gehören. Welche Einträge du hier siehst, richtet sich nach **Apple ausblenden**.
+
+### Die Detailspalte
+
+Oben stehen Bundle-ID, Version, Team und Ort. Darunter folgen zwei Listen.
+
+**Startet automatisch** nennt die Einträge des Inventars, die im Namen der App starten — mit der
+Kategorie, dem Grund und einem Wort dafür, wie sicher die Zuordnung ist. **Im Inventar zeigen**
+öffnet den Eintrag unter **Alle Einträge**; dort stehen Erklärung und Aktionen.
+
+| Grund | Bedeutung | Wie sicher |
+|---|---|---|
+| liegt im Bundle | das Programm oder die Datei des Eintrags liegt in der App | sicher |
+| von der App angemeldet | der Eintrag der Hintergrundaufgaben nennt das Bundle | sicher |
+| die App ist der Wirt | die App trägt die Systemerweiterung oder ist der berechtigte Aufrufer des Hilfsprogramms | sicher |
+| trägt die Bundle-ID | der Eintrag heißt genau wie die App | sicher |
+| unter dem Namen der App angemeldet | macOS nennt nur den Namen, nicht den Ort | wahrscheinlich |
+| Kennung beginnt mit der Bundle-ID | z. B. `com.firma.app.helper` zu `com.firma.app` | wahrscheinlich |
+| einzige App dieses Teams | der Eintrag ist vom selben Team signiert, und das Team hat genau eine App installiert | wahrscheinlich |
+
+**Gehört zur App** ist das Protokoll der App: was auf der Platte zu ihr gehört, in drei Stufen.
+
+| Stufe | Was dort steht |
+|---|---|
+| **Sicher** | Trägt genau die Bundle-ID der App (`Preferences/<Bundle-ID>.plist`, `Caches/<Bundle-ID>` …) ist ein Container, dessen Metadaten sie nennen, oder ein Dienst, der Code aus dem Bundle ausführt oder die App als zugehörig nennt. |
+| **Wahrscheinlich** | Passt über einen Namensanfang, ein Label oder eine App-Gruppe — meist richtig, aber nicht beweisbar. |
+| **Unklar** | Nur der Name stimmt überein. Zum Ansehen aufgeführt, nie als Vorschlag. |
+
+Jede Zeile nennt den Pfad, die Art (Einstellungen, Zwischenspeicher, Container …) und die Regel,
+nach der sie der App zugeordnet ist. Drei Hinweise können dazukommen:
+
+- **Enthält vermutlich deine Daten** — etwa ein Container mit einem Dokumente-Ordner. So etwas
+  wird nie zum Entfernen vorgeschlagen.
+- **Mit Vorbehalt** — die Zuordnung ist nicht eindeutig, etwa weil zwei Apps dieselbe Bundle-ID
+  tragen, die Bundle-ID nur aus zwei Teilen besteht oder der Eintrag eine Verknüpfung ist. Mit
+  Vorbehalt ist eine Zeile höchstens „wahrscheinlich“. Im Expertenmodus steht der Grund dabei.
+- **Liegt in einem Systemordner** — Ändern bräuchte Administratorrechte.
+
+Ein Rechtsklick auf eine Zeile bietet **Im Finder zeigen** und **Pfad kopieren**.
+
+> **Deine Ordner stehen nie in dieser Liste.** Dokumente, Schreibtisch, Downloads, Bilder, Musik,
+> Filme, Öffentlich, iCloud Drive, andere Cloud-Speicher, externe Laufwerke und „Für alle
+> Benutzer“ sind ausgenommen — auch wenn die App dort etwas abgelegt hat. Der Grundsatz dieser
+> Ansicht: lieber zu wenig vorschlagen als zu viel.
+
+Ohne [Festplattenvollzugriff](09-sicherheit-und-datenschutz.md#festplattenvollzugriff) schaut
+LaunchKeeper nicht in die Container anderer Apps — macOS würde sonst nachfragen. Jeder Container
+gilt dann als „enthält deine Daten“.
+
+Entfernen lässt sich aus dieser Ansicht noch nichts. Wer eine App loswerden will, löscht sie wie
+gewohnt; was sie zurücklässt, findet danach die Ansicht [App-Reste](#app-reste).
 
 ## App-Reste
 

@@ -13,6 +13,7 @@ says what it shows and what you can do there.
 | **Overview** (since 1.6) | What deserves my attention right now — and what state is LaunchKeeper itself in? |
 | **Background** | Which app may do what in the background — and why is something off? |
 | **Packages** | What did an installer leave behind? |
+| **Apps** (since 1.7) | What belongs to an installed app — and what starts on its behalf? |
 | **App leftovers** | What remained of deleted apps? |
 | **Quarantine** | What did LaunchKeeper take away, and how does it come back? |
 | **Watch** | What is new or has changed? |
@@ -162,6 +163,74 @@ plan shows beforehand, file by file, what moves and what stays
 
 > An app bundle that has updated itself since installation stays **entirely** in place. Taking
 > out the unchanged half would leave a broken app.
+
+## Apps
+
+Since 1.7. This view turns the question around: not “What starts here?” but “What belongs to
+this app?”. It shows every app from the application folders (`/Applications` and
+`~/Applications`) — and it **only explains, it changes nothing**.
+
+The first time it is opened, LaunchKeeper reads the apps and their signatures (“Reading the
+installed apps and their signatures …”); that takes about a second. Each row gives name and
+bundle ID; on the right is the number of inventory entries that start on the app's behalf. If two
+apps share a name, the path is shown as well. The search field looks in name, bundle ID, team and
+path; **Only apps that start something** hides all others. **Read apps again** reads the
+application folders once more — the inventory is still read by **Rescan** (⌘R).
+
+Under **Not in the application folders** are entries whose app lies elsewhere (a helper in the
+Library, an app from Homebrew, a developer build) or no longer exists (**missing**), and at the
+very bottom **No app**: shell profiles, path entries and services that belong to no bundle. Which
+entries you see here follows **Hide Apple**.
+
+### The detail column
+
+At the top are bundle ID, version, team and location. Two lists follow.
+
+**Starts automatically** names the inventory entries that start on the app's behalf — with the
+category, the reason and a word for how sure the tie is. **Show in inventory** opens the entry
+under **All entries**; explanation and actions are there.
+
+| Reason | Meaning | How sure |
+|---|---|---|
+| lies inside the bundle | the entry's program or file lies inside the app | certain |
+| registered by the app | the background-task record names the bundle | certain |
+| the app is the host | the app carries the system extension or is the authorized client of the helper | certain |
+| carries the bundle ID | the entry is named exactly like the app | certain |
+| registered under the app's name | macOS gives only the name, not the place | likely |
+| identifier starts with the bundle ID | e.g. `com.vendor.app.helper` for `com.vendor.app` | likely |
+| only app of this team | the entry is signed by the same team, and that team has exactly one app installed | likely |
+
+**Belongs to the app** is the app's ledger: what on disk belongs to it, in three levels.
+
+| Level | What it holds |
+|---|---|
+| **Certain** | Carries exactly the app's bundle ID (`Preferences/<bundle ID>.plist`, `Caches/<bundle ID>` …) is a container whose metadata names it, or a service that runs code from the bundle or names the app as associated. |
+| **Likely** | Matches by the start of a name, a label or an app group — usually right, but not provable. |
+| **Unclear** | Only the name matches. Listed for you to look at, never as a suggestion. |
+
+Each line gives the path, the kind (preferences, caches, container …) and the rule that ties it
+to the app. Three notes may be added:
+
+- **Probably holds your data** — a container with a Documents folder, for example. Such a line
+  is never suggested for removal.
+- **With a caveat** — the tie is not unambiguous, for example because two apps carry the same
+  bundle ID, the bundle ID has only two parts, or the entry is a link. With a caveat a line is
+  “likely” at most. In expert mode the reason is shown.
+- **Lies in a system folder** — changing it would need administrator rights.
+
+A right-click on a line offers **Show in Finder** and **Copy path**.
+
+> **Your folders never appear in this list.** Documents, Desktop, Downloads, Pictures, Music,
+> Movies, Public, iCloud Drive, other cloud storage, external volumes and “Shared” are left out —
+> even if the app put something there. The principle of this view: rather suggest too little
+> than too much.
+
+Without [Full Disk Access](09-security-and-privacy.md#full-disk-access) LaunchKeeper does not
+look into other apps' containers — macOS would ask otherwise. Every container then counts as
+“holds your data”.
+
+Nothing can be removed from this view yet. To get rid of an app, delete it as usual; what it
+leaves behind is then found by the [App leftovers](#app-leftovers) view.
 
 ## App leftovers
 

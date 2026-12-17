@@ -41,7 +41,7 @@ final class Marks {
         case .receipts: return packages.count
         case .leftovers: return leftovers.count
         case .quarantine: return quarantine.count
-        case .overview, .watch, .queue, .history: return 0
+        case .overview, .apps, .watch, .queue, .history: return 0
         }
     }
 
@@ -53,7 +53,7 @@ final class Marks {
         case .receipts: packages.removeAll()
         case .leftovers: leftovers.removeAll()
         case .quarantine: quarantine.removeAll()
-        case .overview, .watch, .queue, .history: break
+        case .overview, .apps, .watch, .queue, .history: break
         }
     }
 }
@@ -237,7 +237,7 @@ struct BatchPanel: View {
                                   }, of: marks.quarantine.count)
                     Text("Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.")
                         .font(.caption).foregroundStyle(.secondary)
-                case .overview, .watch, .queue, .history:
+                case .overview, .apps, .watch, .queue, .history:
                     EmptyView()
                 }
             }
@@ -277,6 +277,7 @@ struct BatchPanel: View {
         case .background: return String(localized: "Hintergrund")
         case .receipts: return String(localized: "Pakete")
         case .leftovers: return String(localized: "App-Reste")
+        case .apps: return String(localized: "Apps")
         case .quarantine: return String(localized: "Quarantäne")
         case .watch: return String(localized: "Beobachtung")
         case .queue: return String(localized: "Warteschlange")
