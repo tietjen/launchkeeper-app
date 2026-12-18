@@ -104,7 +104,7 @@ enum HelpContent {
                 .item(symbol: "shippingbox", color: .accentColor, title: String(localized: "Pakete"),
                       text: String(localized: "Mit dem Installationsprogramm installierte Pakete und ihre Dateien. Hier lässt sich ein Paket vollständig deinstallieren oder nur sein Beleg entfernen, wenn die Dateien längst fehlen.")),
                 .item(symbol: "square.grid.3x3", color: .accentColor, title: String(localized: "Apps"),
-                      text: String(localized: "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts.")),
+                      text: String(localized: "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts. Mit dem Protokoll im Hintergrund (Einstellungen › App-Protokoll) steht zusätzlich dabei, seit wann etwas da ist und was gelöschte Apps zurückgelassen haben.")),
                 .item(symbol: "leaf", color: .accentColor, title: String(localized: "App-Reste"),
                       text: String(localized: "Einstellungen, Caches und Hintergrunddienste von Apps, die nicht mehr installiert sind — mit Urteil und Begründung, warum etwas als Rest gilt.")),
                 .item(symbol: "archivebox", color: .accentColor, title: String(localized: "Quarantäne"),

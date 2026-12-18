@@ -150,6 +150,35 @@ keine Pfade, keine Dateinamen. Die App kann dabei keinen Pfad nennen: Das Hilfsp
 nur seinen eigenen Quarantäne-Ordner und folgt keinem Verweis. Für eine Messung nimmt es sich
 höchstens 30 Sekunden.
 
+## Der Protokoll-Dienst
+
+Seit 1.8, und nur wenn du ihn einschaltest (Einstellungen › App-Protokoll). Er ist ein eigenes
+kleines Programm in der App, `LaunchKeeperAgent`, und hat mit dem Hilfsprogramm nichts zu tun:
+
+- **Er läuft als du, nie als root.** Mit Administratorrechten gestartet, beendet er sich sofort.
+- **Er nimmt nichts entgegen.** Keine Verbindung zur App, kein Netzwerk, keine Befehle, keine
+  Einstellungsdatei. Die App schaltet ihn über macOS ein und aus und liest, was er schreibt —
+  mehr Berührung gibt es nicht.
+- **Er liest nur, wo Apps ihre Dinge ablegen:** die Programmordner und die Ordner der Library,
+  nach Namen; dazu die Beschreibungen der Hintergrunddienste. Dokumente, Schreibtisch, Downloads,
+  Bilder, Musik, Filme, iCloud Drive, andere Cloud-Speicher und externe Laufwerke liest er nie.
+- **In die Container anderer Apps schaut er nur mit Festplattenvollzugriff.** macOS vergibt ihn
+  je Programm; ob der Dienst ihn hat, steht unter Einstellungen › App-Protokoll
+  (**Festplattenvollzugriff des Dienstes**). Ohne ihn sieht er nur die Namen der Container, jeder
+  Container gilt als „enthält deine Daten“, und was nur im Inneren eines Containers zu erkennen
+  ist, trägt er weder ein noch aus.
+- **Er beendet sich selbst, wenn die App aktualisiert wurde** — macOS startet dann den Dienst aus
+  der neuen Version. Beim Beenden nimmt er seine Statusdatei mit.
+- **Er schreibt nur sein eigenes Protokoll** in
+  `~/Library/Application Support/launchkeeper/ledger` (Ordner 0700, Dateien 0600). Eine Datei
+  wird fertig geschrieben und dann an ihren Platz geschoben; durch eine Verknüpfung schreibt er
+  nicht.
+- **Er ändert nichts an den Apps.** Er löscht nichts, verschiebt nichts, schaltet nichts ab.
+
+Im Protokoll stehen Pfade aus deiner Library und die Namen deiner Apps. Es bleibt auf dem Mac
+und wird nie gesendet. Schaltest du den Dienst aus, bleibt das Protokoll liegen; wer es loswerden
+will, löscht den Ordner `ledger`.
+
 ## Festplattenvollzugriff
 
 LaunchKeeper braucht den **Festplattenvollzugriff** nicht, um zu laufen, und fragt nicht von sich
@@ -205,6 +234,7 @@ Die Kommandozeile `launchkeeper` enthält selbst keinen Netzwerkcode.
 | `~/Library/Logs/launchkeeper/watch.log` | was die Beobachtung bemerkt hat ([Kapitel 7](07-beobachtung.md)) |
 | `~/Library/Application Support/launchkeeper/` | deine Quarantäne, Sicherungen, Kopien von Konfigurationsdateien |
 | `/Library/Application Support/launchkeeper/` | dasselbe für das Hilfsprogramm (root) |
+| `~/Library/Application Support/launchkeeper/ledger/` | das App-Protokoll (seit 1.8): je App eine Datei mit dem, was zu ihr gehört, und seit wann; dazu der Stand des Dienstes. Nur für dich lesbar (0700/0600), wird nie gesendet |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | die Warteschlange, nur für dich lesbar |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | welche Einträge du schon gesehen hast — für „Neu seit letztem Blick“ (seit 1.6): nur die Schlüssel der Einträge und der Zeitpunkt; nur für dich lesbar angelegt (0600, Ordner 0700), wird nie gesendet |
 

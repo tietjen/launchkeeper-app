@@ -50,14 +50,18 @@ public final class AppsModel {
         public var group: @Sendable ([BackgroundItem], [AppIdentity]) -> [AppGroup]
         /// One app's ledger; the second argument is every installed app.
         public var ledger: @Sendable (AppIdentity, [AppIdentity]) -> [LedgerEntry]
+        /// The kept ledger's records (kit 0.18) — empty when no ledger is kept.
+        public var records: @Sendable () -> [AppLedgerRecord]
 
         /// Creates the sources.
         public init(apps: @escaping @Sendable () -> [AppIdentity],
                     group: @escaping @Sendable ([BackgroundItem], [AppIdentity]) -> [AppGroup],
-                    ledger: @escaping @Sendable (AppIdentity, [AppIdentity]) -> [LedgerEntry]) {
+                    ledger: @escaping @Sendable (AppIdentity, [AppIdentity]) -> [LedgerEntry],
+                    records: @escaping @Sendable () -> [AppLedgerRecord] = { [] }) {
             self.apps = apps
             self.group = group
             self.ledger = ledger
+            self.records = records
         }
 
         /// The real Mac. Containers are looked INTO only with Full Disk
@@ -70,7 +74,8 @@ public final class AppsModel {
             ledger: { app, all in
                 AppAttribution(others: all.filter { $0.path != app.path },
                                inspectContainers: FullDiskAccess.status() == .granted).entries(for: app)
-            })
+            },
+            records: { LedgerStore().contents().records })
     }
 
     /// Every installed app, by name.
@@ -86,7 +91,16 @@ public final class AppsModel {
     public private(set) var ledgers: [String: [LedgerEntry]] = [:]
     /// The group ids whose ledger is being worked out.
     public private(set) var ledgerLoading: Set<String> = []
-    /// The selected row (`AppGroup.id`).
+    /// The kept ledger's record of each installed app, by bundle path —
+    /// empty while no ledger is kept. The view takes dates from it; what
+    /// belongs to the app is always worked out fresh. A record counts only
+    /// for the app it was written for: same path AND same bundle
+    /// identifier (`LedgerStore.key(for:)`) — another app that took the
+    /// path does not inherit the old one's dates.
+    public private(set) var records: [String: AppLedgerRecord] = [:]
+    /// Apps whose bundle is gone but that left something behind, by name.
+    public private(set) var removed: [AppLedgerRecord] = []
+    /// The selected row: `AppGroup.id`, or `removedID(_:)` for a removed app.
     public var selection: String?
     /// Filters the list by name, bundle id, team or path.
     public var search = ""
@@ -117,10 +131,19 @@ public final class AppsModel {
         guard !isLoading else { return }
         isLoading = true
         let read = sources.apps
-        let list = await Task.detached(priority: .userInitiated) { read() }.value
-            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        let readRecords = sources.records
+        let (list, kept) = await Task.detached(priority: .userInitiated) {
+            (read().sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }, readRecords())
+        }.value
         // One step, no await in between: new list, no old ledgers, new generation.
         apps = list
+        let byKey = Dictionary(kept.filter { $0.removedSince == nil }.map { ($0.id, $0) },
+                               uniquingKeysWith: { first, _ in first })
+        records = Dictionary(list.compactMap { app in byKey[LedgerStore.key(for: app)].map { (app.path, $0) } },
+                             uniquingKeysWith: { first, _ in first })
+        // An app that is installed again is not "removed", whatever an older record says.
+        let installedKeys = Set(list.map { LedgerStore.key(for: $0) })
+        removed = kept.filter { $0.removedSince != nil && !installedKeys.contains($0.id) && !$0.existing.isEmpty }
         ledgers = [:]
         ledgerLoading = []
         generation += 1
@@ -190,6 +213,34 @@ public final class AppsModel {
         return apps.first { $0.path == id }.map {
             AppGroup(id: $0.path, kind: .installed, app: $0, name: $0.name, bundlePath: $0.path, present: true)
         }
+    }
+
+    /// The selection id of a removed app's record.
+    public static func removedID(_ record: AppLedgerRecord) -> String { "removed:" + record.id }
+
+    /// The removed apps as rows, filtered by the search.
+    public var removedRows: [AppLedgerRecord] {
+        let needle = search.trimmingCharacters(in: .whitespaces)
+        guard !needle.isEmpty else { return removed }
+        return removed.filter { record in
+            [record.app.name, record.app.path, record.app.bundleIdentifier, record.app.teamIdentifier]
+                .contains { $0?.localizedCaseInsensitiveContains(needle) == true }
+        }
+    }
+
+    /// The removed app behind a selection id, whatever the search hides.
+    /// - Parameter id: The selection.
+    public func removedRecord(for id: String?) -> AppLedgerRecord? {
+        guard let id else { return nil }
+        return removed.first { Self.removedID($0) == id }
+    }
+
+    /// What the kept ledger recorded for one entry of an installed app.
+    /// - Parameters:
+    ///   - path: The entry's path.
+    ///   - appPath: The app's bundle path.
+    public func recorded(_ path: String, of appPath: String) -> LedgerRecordEntry? {
+        records[appPath]?.entries.first { $0.entry.path == path }
     }
 
     /// Apps that carry the same name as another one — their rows show the

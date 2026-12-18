@@ -48,6 +48,7 @@ struct HelperSettingsView: View {
             }
             AccessSettingsSection()
             WatchSettingsSection()
+            LedgerServiceSettingsSection()
             HistorySettingsSection()
             QuarantineSettingsSection()
             HelpSettingsSection()

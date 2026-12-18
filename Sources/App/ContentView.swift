@@ -153,7 +153,7 @@ struct ContentView: View {
         case .all, .recent, .orphans, .category: return store.row(for: store.selectedKey) != nil
         case .receipts: return store.receipts?.rows.contains { $0.id == selectedPackage } == true
         case .leftovers: return leftovers.candidates.contains { $0.bundleIdentifier == selectedLeftover }
-        case .apps: return apps.group(for: apps.selection) != nil
+        case .apps: return apps.group(for: apps.selection) != nil || apps.removedRecord(for: apps.selection) != nil
         case .background: return selectedBackground != nil
         case .quarantine: return quarantine.entries.contains { $0.name == selectedQuarantine }
         case .watch: return watch.records.contains { $0.id == selectedRecord }
@@ -178,7 +178,13 @@ struct ContentView: View {
                 LeftoverDetail(candidate: candidate)
             } else { nothingSelected }
         case .apps:
-            if let group = apps.group(for: apps.selection) { AppDetail(group: group) } else { nothingSelected }
+            if let group = apps.group(for: apps.selection) {
+                AppDetail(group: group)
+            } else if let record = apps.removedRecord(for: apps.selection) {
+                RemovedAppDetail(record: record)
+            } else {
+                nothingSelected
+            }
         case .background:
             if let view = store.background,
                let entry = BackgroundEntry.entries(from: view, items: store.itemsByDisplayID).first(where: { $0.id == selectedBackground }) {

@@ -73,6 +73,28 @@ cat > "$APP/Contents/Library/LaunchDaemons/$HELPER_ID.plist" <<HPLIST
 </dict>
 </plist>
 HPLIST
+# Ledger agent (ledger project, Phase 2): a per-user service, registered by
+# the app with SMAppService.agent(plistName:) — only when the user turns it
+# on. RunAtLoad: it starts at login. KeepAlive only after a crash: a clean
+# exit (SIGTERM at logout or when it is turned off) stays an exit.
+AGENT_ID="de.paranoidsecurity.LaunchKeeper.Agent"
+cp "$BIN/LaunchKeeperAgent" "$APP/Contents/MacOS/LaunchKeeperAgent"
+mkdir -p "$APP/Contents/Library/LaunchAgents"
+cat > "$APP/Contents/Library/LaunchAgents/$AGENT_ID.plist" <<APLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$AGENT_ID</string>
+  <key>BundleProgram</key><string>Contents/MacOS/LaunchKeeperAgent</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>AssociatedBundleIdentifiers</key><array><string>$BUNDLE_ID</string></array>
+</dict>
+</plist>
+APLIST
 # Only the app's own resource bundle — a glob would also ship stale bundles
 # of earlier target names left in .build.
 cp -R "$BIN/launchkeeper-app_LaunchKeeperGUI.bundle" "$APP/Contents/Resources/"
@@ -121,6 +143,7 @@ else
 fi
 # The helper's identifier is what the app's XPC requirement checks.
 codesign "${SIGN_ARGS[@]}" --identifier "$HELPER_ID" "$APP/Contents/MacOS/LaunchKeeperHelper"
+codesign "${SIGN_ARGS[@]}" --identifier "$AGENT_ID" "$APP/Contents/MacOS/LaunchKeeperAgent"
 # Sparkle's parts first (innermost out), all re-signed with our identity,
 # so no library-validation exception is needed.
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"

@@ -7,7 +7,7 @@ import Foundation
 // instead — for changes that land in the kit first.
 let kit: Package.Dependency = ProcessInfo.processInfo.environment["LAUNCHKEEPER_KIT_PATH"]
     .map { .package(path: $0) }
-    ?? .package(url: "https://github.com/tietjen/launchkeeper", from: "0.17.2")
+    ?? .package(url: "https://github.com/tietjen/launchkeeper", from: "0.18.0")
 
 let package = Package(
     name: "launchkeeper-app",
@@ -20,6 +20,7 @@ let package = Package(
         // build-app.sh installs the binary as Contents/MacOS/LaunchKeeper.
         .executable(name: "LaunchKeeperGUI", targets: ["LaunchKeeperGUI"]),
         .executable(name: "LaunchKeeperHelper", targets: ["LaunchKeeperHelper"]),
+        .executable(name: "LaunchKeeperAgent", targets: ["LaunchKeeperAgent"]),
     ],
     dependencies: [
         kit,
@@ -57,6 +58,16 @@ let package = Package(
             exclude: ["Info.plist"],
             linkerSettings: [.unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
                                            "-Xlinker", "Sources/Helper/Info.plist"])]
+        ),
+        // The per-user ledger service (SMAppService.agent): the kit's
+        // LedgerAgent in a process of its own, no privileges, no interface.
+        .executableTarget(
+            name: "LaunchKeeperAgent",
+            dependencies: ["HelperShared", .product(name: "LaunchKeeperKit", package: "launchkeeper")],
+            path: "Sources/Agent",
+            exclude: ["Info.plist"],
+            linkerSettings: [.unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
+                                           "-Xlinker", "Sources/Agent/Info.plist"])]
         ),
         .testTarget(
             name: "HelperCoreTests",

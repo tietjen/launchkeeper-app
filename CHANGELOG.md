@@ -5,6 +5,44 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.8.0] — 2026-12-18
+
+Needs LaunchKeeperKit 0.18.0. The helper stays at 0.3.0; new: the ledger
+agent 0.1.0.
+
+### Added
+- **The app ledger in the background.** Settings › App ledger › **Keep the
+  ledger in the background** turns on a small per-user service
+  (`LaunchKeeperAgent`, registered with macOS as a login item of
+  LaunchKeeper). It starts at login, runs while LaunchKeeper is closed, and
+  remembers for each app what belongs to it and since when: one update at
+  the start, one whenever a name appears or disappears in a folder where
+  apps keep their things, one every six hours. Off by default.
+- **Apps** shows what the ledger adds: **In the ledger since**, a note on
+  every line (**Already there when the app came on record**, **Since the
+  app was new**, **Came later — first seen …**), and a new section
+  **Deleted, with leftovers** — apps whose bundle is gone but that left
+  something on disk, with what still existed at the last update.
+- Overview › State: the tile **App ledger** (off, running with the time of
+  the last update, waiting for approval, older version, not reporting).
+- After an update of the app the service restarts: it quits by itself
+  once its binary was replaced and macOS starts the new one; the app also
+  restarts it at launch when it still runs the older version, and
+  **Restart service** does it by hand. A restart that cannot turn the
+  service on again shows as a problem on the overview, not as "off".
+- Settings › App ledger shows whether the service has Full Disk Access.
+
+### Safety
+- The service runs as the user, exits when started as root, and has no
+  interface: no XPC, no network, no arguments, no configuration. The app
+  turns it on and off through macOS and reads the files it writes.
+- It reads the application folders and the Library by name, never the
+  user's own folders, and other apps' containers only with Full Disk
+  Access. It writes only `~/Library/Application Support/launchkeeper/ledger`
+  (0700/0600) and changes nothing about the apps.
+- "Running" means the service's process exists (same process id, started
+  no later than its status says) — not that a status file is young.
+
 ## [1.7.0] — 2026-12-17
 
 Needs LaunchKeeperKit 0.17.2. The helper stays at 0.3.0.

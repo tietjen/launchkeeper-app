@@ -97,6 +97,8 @@ public struct OverviewTile: Identifiable, Equatable, Sendable {
         case leftoversUnchecked
         /// State: the helper.
         case helperState
+        /// State: the per-user ledger service.
+        case ledgerService
         /// State: Full Disk Access.
         case access
     }
@@ -189,6 +191,12 @@ public struct OverviewInput: Equatable, Sendable {
     public var watchEvents = 0
     /// The helper.
     public var helper = Helper.notSetUp
+    /// The per-user ledger service.
+    public var ledgerService = LedgerServiceModel.Condition.unavailable
+    /// `true` when a restart left the ledger service off (`LedgerServiceModel.restartFailed`).
+    public var ledgerRestartFailed = false
+    /// When the ledger was last brought up to date.
+    public var ledgerUpdated: Date?
     /// The app's Full Disk Access.
     public var access = FullDiskAccess.unknown
 
@@ -299,6 +307,28 @@ public struct OverviewSummary: Equatable, Sendable {
                  version.map { String(localized: "Das Hilfsprogramm ist eingerichtet und aktuell (\($0)).") }
                      ?? String(localized: "Das Hilfsprogramm ist eingerichtet."), .good, .settings)
         }
+        switch input.ledgerService {
+        case .unavailable: break
+        case .off where input.ledgerRestartFailed:
+            show(.ledgerService, "!", String(localized: "Der Protokoll-Dienst ließ sich nach dem Neustart nicht wieder einschalten."),
+                 .problem, .settings)
+        case .off:
+            show(.ledgerService, String(localized: "aus"),
+                 String(localized: "Das App-Protokoll wird nicht im Hintergrund geführt. „Apps“ zeigt dann nur den Stand von jetzt."),
+                 .neutral, .settings)
+        case .needsApproval:
+            show(.ledgerService, "!", String(localized: "Der Protokoll-Dienst wartet auf deine Freigabe."), .problem, .settings)
+        case .silent:
+            show(.ledgerService, "?", String(localized: "Der Protokoll-Dienst ist eingeschaltet, meldet sich aber nicht."),
+                 .attention, .settings)
+        case .outdated:
+            show(.ledgerService, "!", String(localized: "Der Protokoll-Dienst läuft noch in einer älteren Version."),
+                 .attention, .settings)
+        case .running:
+            show(.ledgerService, String(localized: "läuft"),
+                 input.ledgerUpdated.map { String(localized: "Das App-Protokoll wird geführt, zuletzt abgeglichen \(OverviewText.time($0)).") }
+                     ?? String(localized: "Das App-Protokoll wird geführt."), .good, .view(.apps))
+        }
         switch input.access {
         case .granted:
             show(.access, String(localized: "erteilt"),
@@ -328,6 +358,7 @@ public enum OverviewText {
         case .quarantineDue: return String(localized: "Quarantäne: fällig")
         case .leftovers, .leftoversUnchecked: return String(localized: "App-Reste")
         case .helper, .helperState: return String(localized: "Hilfsprogramm")
+        case .ledgerService: return String(localized: "App-Protokoll")
         case .incomplete: return String(localized: "Inventar unvollständig")
         case .inventory: return String(localized: "Inventar")
         case .quarantine: return String(localized: "Quarantäne")
@@ -346,6 +377,7 @@ public enum OverviewText {
         case .quarantineDue: return "clock.badge.xmark"
         case .leftovers, .leftoversUnchecked: return "leaf"
         case .helper, .helperState: return "lock.shield"
+        case .ledgerService: return "clock.arrow.circlepath"
         case .incomplete: return "exclamationmark.circle"
         case .inventory: return "list.bullet"
         case .quarantine: return "archivebox"

@@ -19,6 +19,7 @@ struct OverviewPane: View {
     @Environment(QuarantineModel.self) private var quarantine
     @Environment(LeftoversModel.self) private var leftovers
     @Environment(HelperStatus.self) private var helper
+    @Environment(LedgerServiceModel.self) private var ledgerService
     @Environment(\.openSettings) private var openSettings
     /// The app's own Full Disk Access, probed when the pane appears.
     @State private var access = FullDiskAccess.unknown
@@ -56,6 +57,7 @@ struct OverviewPane: View {
         .task {
             access = FullDiskAccess.status()
             helper.refresh()
+            ledgerService.refresh()
             quarantine.reload()
             await quarantine.measure()
         }
@@ -113,6 +115,9 @@ struct OverviewPane: View {
         input.watching = watch.isRunning
         input.watchEvents = watch.records.filter { !$0.isOwn && $0.event.kind != .removed }.count
         input.access = access
+        input.ledgerService = ledgerService.condition
+        input.ledgerRestartFailed = ledgerService.restartFailed
+        input.ledgerUpdated = ledgerService.ledger?.lastUpdate
         switch helper.status {
         case .requiresApproval: input.helper = .needsApproval
         case .enabled: input.helper = helper.isOutdated ? .outdated(running: helper.version) : .ready(version: helper.version)

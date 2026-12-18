@@ -60,6 +60,7 @@ geprüft sind:
 | **Beobachtung** | **an** oder **aus**; läuft sie, ob und wie viele Änderungen sie bemerkt hat, die nicht von LaunchKeeper stammen ([Kapitel 7](07-beobachtung.md)) | die **Beobachtung** |
 | **App-Reste** | **?** — „Noch nicht geprüft. Ein Klick öffnet die Ansicht und prüft, welche gelöschten Apps Dateien zurückgelassen haben — das dauert etwa eine halbe Minute.“ | **App-Reste**, und die Prüfung beginnt |
 | **Hilfsprogramm** | **aus** (nicht eingerichtet), **!** (wartet auf deine Freigabe oder muss neu gestartet werden) oder **bereit** mit der Version | die **Einstellungen** |
+| **App-Protokoll** (seit 1.8) | **aus**, **läuft** mit dem Zeitpunkt des letzten Abgleichs, **!** (wartet auf deine Freigabe oder läuft noch in einer älteren Version) oder **?** (eingeschaltet, meldet sich aber nicht) — siehe [Das Protokoll im Hintergrund](#das-protokoll-im-hintergrund) | die **Einstellungen**; läuft der Dienst, die Ansicht **Apps** |
 | **Festplattenvollzugriff** | **erteilt**, **nicht erteilt** oder **?**, wenn es sich gerade nicht feststellen lässt ([Kapitel 9](09-sicherheit-und-datenschutz.md#festplattenvollzugriff)) | die **Einstellungen** |
 
 Die Zahl der Einträge richtet sich wie in der Seitenleiste nach **Apple ausblenden**.
@@ -230,6 +231,68 @@ gilt dann als „enthält deine Daten“.
 
 Entfernen lässt sich aus dieser Ansicht noch nichts. Wer eine App loswerden will, löscht sie wie
 gewohnt; was sie zurücklässt, findet danach die Ansicht [App-Reste](#app-reste).
+
+### Das Protokoll im Hintergrund
+
+Seit 1.8. Was oben steht, ist ein Blick auf **jetzt**: LaunchKeeper sucht, was in diesem
+Augenblick zur App gehört. Zwei Dinge kann ein einzelner Blick nicht wissen — **seit wann** etwas
+da ist, und **was eine App zurückgelassen hat, die es nicht mehr gibt**. Dafür gibt es das
+Protokoll im Hintergrund.
+
+Du schaltest es unter **Einstellungen › App-Protokoll** mit **Protokoll im Hintergrund führen**
+ein. Dann startet ein kleiner Dienst bei der Anmeldung und läuft auch, wenn LaunchKeeper
+geschlossen ist. Er gleicht ab
+
+- einmal beim Start,
+- sobald in einem der Ordner, in denen Apps ihre Dinge ablegen, ein **Name** dazukommt oder
+  verschwindet — eine neue Einstellungsdatei, ein neuer Container, ein neuer Hintergrunddienst,
+  eine neue App,
+- und alle sechs Stunden.
+
+Dass eine vorhandene Datei gespeichert wird, löst keinen Abgleich aus. Ein Abgleich dauert wenige
+Sekunden. Was nur der Abgleich alle sechs Stunden bemerkt: eine App, die an Ort und Stelle
+aktualisiert wurde, und Apps in Unterordnern der Programmordner.
+
+Mit laufendem Protokoll zeigt die Ansicht mehr:
+
+- Oben in der Detailspalte steht **Im Protokoll seit**.
+- Jede Zeile unter **Gehört zur App** trägt eine Uhr mit einer von drei Angaben:
+
+  | Angabe | Bedeutung |
+  |---|---|
+  | **Schon da, als die App ins Protokoll kam** | Der Eintrag war da, als das Protokoll die App zum ersten Mal sah — und die App war da schon länger installiert, oder das Protokoll hatte gerade länger als 36 Stunden nicht abgeglichen. Wann der Eintrag entstand, weiß niemand. |
+  | **Seit die App neu dazukam** | Die App tauchte zwischen zwei Abgleichen auf, die höchstens 36 Stunden auseinanderlagen, und das Protokoll kannte sie vorher nicht — auch nicht an anderem Ort. Der Eintrag war beim ersten Abgleich danach da. |
+  | **Später dazugekommen — zuerst gesehen …** | Der Eintrag steht seit diesem Abgleich bei der App. Meist, weil er im Betrieb entstand; es kann aber auch sein, dass ihn erst jetzt eine Regel der App zuordnet — etwa weil der Dienst inzwischen Festplattenvollzugriff hat oder eine andere App mit ähnlicher Kennung gelöscht wurde. |
+
+- Ganz unten in der Liste erscheint **Gelöscht, mit Resten**: Apps, deren Bundle nicht mehr da
+  ist, von denen aber noch etwas auf der Platte liegt. Die Detailspalte nennt die letzte Version,
+  den früheren Ort, wann das Löschen bemerkt wurde, und jede Zeile, die beim letzten Abgleich noch
+  existierte — mit Art, Regel und Stufe wie bei einer installierten App. Ein Rest gilt dabei nicht
+  mehr als **sicher**, sobald er zwischendurch verschwunden war und wiederkam (die App kann ihn
+  nicht angelegt haben) oder sobald eine installierte App ihn für sich beansprucht. Ist nichts mehr übrig, verschwindet die App
+  aus der Liste.
+
+Das Protokoll **rät nicht, wer eine Datei geschrieben hat**. Ein Eintrag steht darin, weil eine
+der Regeln oben ihn der App zuordnet; das Datum sagt, seit wann das so ist. „Zuerst gesehen“
+heißt deshalb genau das: Der Abgleich hat den Eintrag zu diesem Zeitpunkt zum ersten Mal
+gefunden — entstanden sein kann er bis zu sechs Stunden früher, oder länger, wenn der Mac aus
+oder der Dienst abgeschaltet war.
+
+**Zustand** in den Einstellungen sagt, wie es dem Dienst geht:
+
+| Zustand | Bedeutung |
+|---|---|
+| aus | Der Dienst ist nicht eingeschaltet. |
+| läuft | Der Dienst ist da und aktuell. |
+| eingeschaltet, noch keine Rückmeldung | Gerade eingeschaltet — nach einigen Sekunden **Neu prüfen** —, oder der Dienst läuft nicht mehr. |
+| wartet auf deine Freigabe in den Systemeinstellungen | Unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen ist „LaunchKeeper“ abgeschaltet. |
+| läuft noch in der älteren Version … | Nach einem Update der App läuft noch der alte Dienst. LaunchKeeper startet ihn beim Öffnen neu; **Dienst neu starten** tut es von Hand. |
+
+macOS meldet beim Einschalten, dass LaunchKeeper ein Hintergrundobjekt hinzugefügt hat, und führt
+den Dienst unter den Anmeldeobjekten als „LaunchKeeper“. Er steht auch in LaunchKeepers eigenem
+Inventar. Was der Dienst darf und was nicht, steht in
+[Kapitel 9](09-sicherheit-und-datenschutz.md#der-protokoll-dienst). Die Kommandozeile liest und
+führt dasselbe Protokoll: `launchkeeper ledger`.
 
 ## App-Reste
 

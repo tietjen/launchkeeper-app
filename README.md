@@ -115,6 +115,10 @@ Requirements: macOS 14+, Swift 6 (Xcode 16+).
   on its behalf and what on disk belongs to it, in the levels certain, likely and unclear.
   Read-only; user data is marked and never suggested for removal, and the user's own folders
   (Documents, Desktop, Downloads, …) never appear.
+- App ledger in the background (1.8, kit 0.18): an optional per-user service (`LaunchKeeperAgent`,
+  `SMAppService.agent`, off by default) keeps one record per app up to date while the app is
+  closed — what belongs to it, since when, and what a deleted app left behind. No privileges, no
+  interface; it writes only `~/Library/Application Support/launchkeeper/ledger`.
 - Coming: Sparkle updates.
 
 ## Conventions

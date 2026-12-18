@@ -97,6 +97,22 @@
         }
       }
     },
+    "%@ — Apps: %lld, Einträge: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — Apps: %lld, Einträge: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — apps: %lld, entries: %lld"
+          }
+        }
+      }
+    },
     "%@ — legt %lld von %lld markierten Einträgen in die Warteschlange (nur die, zu denen diese Aktion passt). Ausgeführt wird erst dort.": {
       "localizations": {
         "de": {
@@ -1681,6 +1697,22 @@
         }
       }
     },
+    "App-Protokoll": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Protokoll"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App ledger"
+          }
+        }
+      }
+    },
     "App-Reste": {
       "localizations": {
         "de": {
@@ -2609,6 +2641,54 @@
         }
       }
     },
+    "Das App-Protokoll wird geführt, zuletzt abgeglichen %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das App-Protokoll wird geführt, zuletzt abgeglichen %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app ledger is being kept, last brought up to date %@."
+          }
+        }
+      }
+    },
+    "Das App-Protokoll wird geführt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das App-Protokoll wird geführt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app ledger is being kept."
+          }
+        }
+      }
+    },
+    "Das App-Protokoll wird nicht im Hintergrund geführt. „Apps“ zeigt dann nur den Stand von jetzt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das App-Protokoll wird nicht im Hintergrund geführt. „Apps“ zeigt dann nur den Stand von jetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app ledger is not kept in the background. “Apps” then shows only how things are right now."
+          }
+        }
+      }
+    },
     "Das Bundle, auf das die Einträge zeigen, gibt es nicht mehr.": {
       "localizations": {
         "de": {
@@ -2929,6 +3009,22 @@
         }
       }
     },
+    "Das Protokoll wird nicht im Hintergrund geführt: Diese Ansicht zeigt, was jetzt zu einer App gehört. Seit wann, und was gelöschte Apps zurückgelassen haben, steht hier nur so weit, wie das Protokoll zuletzt abgeglichen wurde. Einschalten unter Einstellungen › App-Protokoll.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Protokoll wird nicht im Hintergrund geführt: Diese Ansicht zeigt, was jetzt zu einer App gehört. Seit wann, und was gelöschte Apps zurückgelassen haben, steht hier nur so weit, wie das Protokoll zuletzt abgeglichen wurde. Einschalten unter Einstellungen › App-Protokoll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ledger is not kept in the background: this view shows what belongs to an app now. Since when, and what deleted apps left behind, is shown only as far as the ledger was last updated. Turn it on under Settings › App ledger."
+          }
+        }
+      }
+    },
     "Das erledigst du selbst an der genannten Stelle. „Jetzt prüfen“ liest alles frisch ein — auch die Schalter der Systemeinstellungen, die ⌘R aus dem Zwischenspeicher nimmt — und hakt ab, was verschwunden oder ausgeschaltet ist.": {
       "localizations": {
         "de": {
@@ -3217,6 +3313,22 @@
         }
       }
     },
+    "Der Dienst ließ sich nach dem Neustart nicht wieder einschalten. Schalte ihn hier noch einmal ein.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Dienst ließ sich nach dem Neustart nicht wieder einschalten. Schalte ihn hier noch einmal ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service could not be turned on again after the restart. Turn it on here once more."
+          }
+        }
+      }
+    },
     "Der Eintrag ist im aktuellen Inventar nicht (mehr) vorhanden.": {
       "localizations": {
         "de": {
@@ -3293,6 +3405,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "The space this entry takes up on disk. “at least” means: part of it could not be read."
+          }
+        }
+      }
+    },
+    "Der Protokoll-Dienst ist eingeschaltet, meldet sich aber nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Protokoll-Dienst ist eingeschaltet, meldet sich aber nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ledger service is turned on but does not report back."
+          }
+        }
+      }
+    },
+    "Der Protokoll-Dienst ließ sich nach dem Neustart nicht wieder einschalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Protokoll-Dienst ließ sich nach dem Neustart nicht wieder einschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ledger service could not be turned on again after the restart."
+          }
+        }
+      }
+    },
+    "Der Protokoll-Dienst läuft noch in einer älteren Version.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Protokoll-Dienst läuft noch in einer älteren Version."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ledger service is still running an older version."
+          }
+        }
+      }
+    },
+    "Der Protokoll-Dienst wartet auf deine Freigabe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Protokoll-Dienst wartet auf deine Freigabe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ledger service is waiting for your approval."
           }
         }
       }
@@ -3389,6 +3565,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Views"
+          }
+        }
+      }
+    },
+    "Die App ist nicht mehr da. Das Protokoll weiß noch, was zu ihr gehörte — hier steht, was davon beim letzten Abgleich noch auf der Platte lag. Diese Ansicht ändert nichts; verschieben lässt sich das meiste über „App-Reste“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App ist nicht mehr da. Das Protokoll weiß noch, was zu ihr gehörte — hier steht, was davon beim letzten Abgleich noch auf der Platte lag. Diese Ansicht ändert nichts; verschieben lässt sich das meiste über „App-Reste“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app is gone. The ledger still knows what belonged to it — this is what of it was still on disk at the last update. This view changes nothing; most of it can be moved through “App leftovers”."
           }
         }
       }
@@ -3841,6 +4033,38 @@
         }
       }
     },
+    "Dienst neu starten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst neu starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart service"
+          }
+        }
+      }
+    },
+    "Dienst neu starten — beendet den laufenden Dienst und startet den aus dieser App-Version.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst neu starten — beendet den laufenden Dienst und startet den aus dieser App-Version."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart service — stops the running service and starts the one from this version of the app."
+          }
+        }
+      }
+    },
     "Dienst startet ein Programm aus dem Bundle": {
       "localizations": {
         "de": {
@@ -4125,6 +4349,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A suggestion, nothing more: LaunchKeeper deletes nothing on its own. “Delete Due Entries…” removes these entries for good after asking. The threshold is in Settings under “Quarantine”."
+          }
+        }
+      }
+    },
+    "Ein kleiner Dienst startet bei der Anmeldung und läuft auch, wenn LaunchKeeper geschlossen ist. Er merkt sich je App, was zu ihr gehört und seit wann — und was eine gelöschte App zurückgelassen hat. Er liest nur die Programmordner und die Library, schreibt nur sein eigenes Protokoll, hat keine Administratorrechte und nimmt keine Befehle entgegen. Deine Ordner (Dokumente, Schreibtisch, Downloads …) liest er nie. macOS führt ihn unter Anmeldeobjekte als „LaunchKeeper“, und er steht auch in LaunchKeepers eigenem Inventar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein kleiner Dienst startet bei der Anmeldung und läuft auch, wenn LaunchKeeper geschlossen ist. Er merkt sich je App, was zu ihr gehört und seit wann — und was eine gelöschte App zurückgelassen hat. Er liest nur die Programmordner und die Library, schreibt nur sein eigenes Protokoll, hat keine Administratorrechte und nimmt keine Befehle entgegen. Deine Ordner (Dokumente, Schreibtisch, Downloads …) liest er nie. macOS führt ihn unter Anmeldeobjekte als „LaunchKeeper“, und er steht auch in LaunchKeepers eigenem Inventar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A small service starts at login and keeps running while LaunchKeeper is closed. For each app it remembers what belongs to it and since when — and what a deleted app left behind. It only reads the application folders and the Library, writes only its own ledger, has no administrator rights and takes no commands. It never reads your folders (Documents, Desktop, Downloads …). macOS lists it under Login Items as “LaunchKeeper”, and it also appears in LaunchKeeper’s own inventory."
           }
         }
       }
@@ -5137,6 +5377,22 @@
         }
       }
     },
+    "Festplattenvollzugriff des Dienstes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff des Dienstes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service's Full Disk Access"
+          }
+        }
+      }
+    },
     "Festplattenvollzugriff fehlt — nichts geändert": {
       "localizations": {
         "de": {
@@ -5421,6 +5677,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Belongs to the app"
+          }
+        }
+      }
+    },
+    "Gelöscht bemerkt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöscht bemerkt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noticed as deleted"
+          }
+        }
+      }
+    },
+    "Gelöscht, mit Resten (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöscht, mit Resten (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted, with leftovers (%lld)"
           }
         }
       }
@@ -6273,6 +6561,22 @@
         }
       }
     },
+    "Im Protokoll seit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Protokoll seit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the ledger since"
+          }
+        }
+      }
+    },
     "Im Verlauf zeigen": {
       "localizations": {
         "de": {
@@ -6785,18 +7089,18 @@
         }
       }
     },
-    "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts.": {
+    "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts. Mit dem Protokoll im Hintergrund (Einstellungen › App-Protokoll) steht zusätzlich dabei, seit wann etwas da ist und was gelöschte Apps zurückgelassen haben.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts."
+            "value": "Jede installierte App: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört — in den Stufen sicher, wahrscheinlich und unklar, mit der Regel dahinter. Deine Ordner (Dokumente, Schreibtisch, Downloads …) stehen nie darin. Die Ansicht erklärt nur, sie ändert nichts. Mit dem Protokoll im Hintergrund (Einstellungen › App-Protokoll) steht zusätzlich dabei, seit wann etwas da ist und was gelöschte Apps zurückgelassen haben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every installed app: what starts automatically on its behalf and what on disk belongs to it — in the levels certain, likely and unclear, with the rule behind each. Your folders (Documents, Desktop, Downloads …) never appear in it. The view only explains, it changes nothing."
+            "value": "Every installed app: what starts automatically on its behalf and what on disk belongs to it — in the levels certain, likely and unclear, with the rule behind each. Your folders (Documents, Desktop, Downloads …) never appear in it. The view only explains, it changes nothing. With the ledger in the background (Settings › App ledger) it also says since when something has been there and what deleted apps left behind."
           }
         }
       }
@@ -7213,6 +7517,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "service label starts with the bundle ID"
+          }
+        }
+      }
+    },
+    "Lag in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lag in"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was in"
           }
         }
       }
@@ -7677,6 +7997,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last check incomplete, not compared: %@"
+          }
+        }
+      }
+    },
+    "Letzte Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Version"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last version"
           }
         }
       }
@@ -9185,6 +9521,22 @@
         }
       }
     },
+    "Ohne Festplattenvollzugriff schaut der Dienst nicht in die Container anderer Apps: Was nur dort zu erkennen ist, trägt er nicht ein — und was schon eingetragen ist, lässt er unverändert stehen. macOS vergibt den Zugriff je Programm; taucht der Dienst unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff auf, lässt er sich dort einschalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Festplattenvollzugriff schaut der Dienst nicht in die Container anderer Apps: Was nur dort zu erkennen ist, trägt er nicht ein — und was schon eingetragen ist, lässt er unverändert stehen. macOS vergibt den Zugriff je Programm; taucht der Dienst unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff auf, lässt er sich dort einschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Full Disk Access the service does not look into other apps' containers: what can only be seen there it does not record — and what is already on record it leaves as it is. macOS grants the access per program; if the service shows up under System Settings › Privacy & Security › Full Disk Access, it can be turned on there."
+          }
+        }
+      }
+    },
     "Ohne dein Zutun ändert LaunchKeeper nichts. Jede Änderung zeigt vorher ihren Plan, lässt sich rückgängig machen und wird danach geprüft.": {
       "localizations": {
         "de": {
@@ -9645,6 +9997,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Log"
+          }
+        }
+      }
+    },
+    "Protokoll im Hintergrund führen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokoll im Hintergrund führen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the ledger in the background"
           }
         }
       }
@@ -10145,6 +10513,22 @@
         }
       }
     },
+    "Schon da, als die App ins Protokoll kam": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon da, als die App ins Protokoll kam"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already there when the app came on record"
+          }
+        }
+      }
+    },
     "Schon weg: %@ — hier ist nichts mehr zu tun.": {
       "localizations": {
         "de": {
@@ -10205,6 +10589,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No startup entry has appeared since the last “Mark as seen”."
+          }
+        }
+      }
+    },
+    "Seit die App neu dazukam": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit die App neu dazukam"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since the app was new"
           }
         }
       }
@@ -10465,6 +10865,22 @@
         }
       }
     },
+    "So viele Dinge dieser App liegen noch auf der Platte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So viele Dinge dieser App liegen noch auf der Platte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This many things of the app are still on disk."
+          }
+        }
+      }
+    },
     "So viele Einträge des Inventars starten im Namen dieser App.": {
       "localizations": {
         "de": {
@@ -10557,6 +10973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "As long as Watch is running, an eye sits in the menu bar. With “Launch at login”, LaunchKeeper keeps watching even with the window closed."
+          }
+        }
+      }
+    },
+    "Später dazugekommen — zuerst gesehen %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später dazugekommen — zuerst gesehen %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Came later — first seen %@"
           }
         }
       }
@@ -12145,6 +12577,22 @@
         }
       }
     },
+    "Zuletzt abgeglichen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt abgeglichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last brought up to date"
+          }
+        }
+      }
+    },
     "Zuletzt als gesehen markiert": {
       "localizations": {
         "de": {
@@ -12157,6 +12605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last marked as seen"
+          }
+        }
+      }
+    },
+    "Zuletzt hat keine Regel diesen Eintrag mehr bestätigt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt hat keine Regel diesen Eintrag mehr bestätigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At the last look no rule confirmed this entry any more."
           }
         }
       }
@@ -12721,6 +13185,22 @@
         }
       }
     },
+    "eingeschaltet, aber es läuft kein Dienst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eingeschaltet, aber es läuft kein Dienst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on, but no service is running"
+          }
+        }
+      }
+    },
     "einzige App dieses Teams": {
       "localizations": {
         "de": {
@@ -13245,6 +13725,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "running now"
+          }
+        }
+      }
+    },
+    "läuft noch in der älteren Version %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "läuft noch in der älteren Version %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "still running the older version %@"
           }
         }
       }

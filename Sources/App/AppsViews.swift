@@ -17,6 +17,7 @@ import LaunchKeeperKit
 struct AppsPane: View {
     @Environment(AppsModel.self) private var model
     @Environment(InventoryStore.self) private var store
+    @Environment(LedgerServiceModel.self) private var service
 
     /// What a new grouping depends on: a new scan, or the Apple toggle.
     private struct GroupingKey: Equatable {
@@ -35,12 +36,20 @@ struct AppsPane: View {
             } else {
                 let installed = model.installed
                 let others = model.others
+                let removed = model.removedRows
                 let ambiguous = model.ambiguousNames
                 List(selection: $model.selection) {
                     Section {
                         PaneIntro(text: "Jede App aus den Programmordnern: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört. Zu jeder Zeile steht, woran LaunchKeeper das erkennt und wie sicher es ist. Diese Ansicht erklärt nur — sie ändert nichts.")
                     }
-                    if installed.isEmpty && others.isEmpty {
+                    if !service.isOn {
+                        Section {
+                            Label("Das Protokoll wird nicht im Hintergrund geführt: Diese Ansicht zeigt, was jetzt zu einer App gehört. Seit wann, und was gelöschte Apps zurückgelassen haben, steht hier nur so weit, wie das Protokoll zuletzt abgeglichen wurde. Einschalten unter Einstellungen › App-Protokoll.",
+                                  systemImage: "clock.arrow.circlepath")
+                                .font(.callout).foregroundStyle(.secondary)
+                        }
+                    }
+                    if installed.isEmpty && others.isEmpty && removed.isEmpty {
                         Text("Nichts passt zur Suche oder zum Filter.").foregroundStyle(.secondary)
                     }
                     if !installed.isEmpty {
@@ -54,6 +63,11 @@ struct AppsPane: View {
                     if !others.isEmpty {
                         Section("Nicht in den Programmordnern") {
                             ForEach(others) { group in AppRow(group: group, showPath: true).tag(group.id) }
+                        }
+                    }
+                    if !removed.isEmpty {
+                        Section("Gelöscht, mit Resten (\(removed.count))") {
+                            ForEach(removed) { record in RemovedAppRow(record: record).tag(AppsModel.removedID(record)) }
                         }
                     }
                 }
@@ -159,6 +173,9 @@ struct AppDetail: View {
                          : "Die Einträge zeigen auf ein Bundle außerhalb der Programmordner — etwa ein Hilfsprogramm in der Library, eine App aus Homebrew oder ein Entwickler-Build. Ein Protokoll führt LaunchKeeper nur für Apps in den Programmordnern.")
                         .foregroundStyle(.secondary)
                 }
+                if let record = model.records[group.id] {
+                    LabeledContent("Im Protokoll seit") { Text(AppsText.date(record.firstSeen)) }
+                }
                 if let path = group.bundlePath {
                     LabeledContent("Ort") { Text(path).textSelection(.enabled) }
                     if group.present != false {
@@ -192,7 +209,11 @@ struct AppDetail: View {
         if let entries = model.ledgers[group.id] {
             ForEach(LedgerSection.build(entries)) { section in
                 Section {
-                    ForEach(section.entries, id: \.path) { LedgerRow(entry: $0, expert: expertMode) }
+                    ForEach(section.entries, id: \.path) { entry in
+                        LedgerRow(entry: entry, expert: expertMode,
+                                  since: AppsText.since(model.recorded(entry.path, of: group.id),
+                                                        sawInstall: model.records[group.id]?.sawInstall ?? false))
+                    }
                 } header: {
                     Text(verbatim: "\(AppsText.confidence(section.confidence)) (\(section.entries.count))")
                 } footer: {
@@ -256,6 +277,8 @@ struct MemberRow: View {
 struct LedgerRow: View {
     let entry: LedgerEntry
     let expert: Bool
+    /// Since when the kept ledger knows the entry; `nil` when it does not (yet).
+    var since: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -263,6 +286,9 @@ struct LedgerRow: View {
                 .help(entry.path)
             Text(verbatim: "\(AppsText.kind(entry.kind)) · \(AppsText.rule(entry.rule))")
                 .font(.caption).foregroundStyle(.secondary)
+            if let since {
+                Label(since, systemImage: "clock").font(.caption).foregroundStyle(.secondary)
+            }
             if entry.userData {
                 Label("Enthält vermutlich deine Daten — wird nie zum Entfernen vorgeschlagen.", systemImage: "person.text.rectangle")
                     .font(.caption).foregroundStyle(.blue)
@@ -287,6 +313,72 @@ struct LedgerRow: View {
                 NSPasteboard.general.setString(entry.path, forType: .string)
             }
         }
+    }
+}
+
+/// One line of "Gelöscht, mit Resten": an app whose bundle is gone.
+struct RemovedAppRow: View {
+    let record: AppLedgerRecord
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "app.dashed").resizable().scaledToFit().foregroundStyle(.secondary)
+                .frame(width: 22, height: 22)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(record.app.name)
+                Text(record.app.bundleIdentifier).font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(1).truncationMode(.middle)
+            }
+            Spacer()
+            Text(verbatim: "\(record.existing.count)").font(.callout).monospacedDigit().foregroundStyle(.secondary)
+                .help("So viele Dinge dieser App liegen noch auf der Platte.")
+        }
+    }
+}
+
+/// Detail of a removed app: what the ledger recorded and what is still there.
+struct RemovedAppDetail: View {
+    let record: AppLedgerRecord
+    @AppStorage("expertMode") private var expertMode = false
+
+    var body: some View {
+        Form {
+            Section {
+                HStack(spacing: 10) {
+                    Image(systemName: "app.dashed").resizable().scaledToFit().foregroundStyle(.secondary)
+                        .frame(width: 40, height: 40)
+                    Text(record.app.name).font(.title3).bold()
+                }
+                LabeledContent("Bundle-ID") { Text(record.app.bundleIdentifier).textSelection(.enabled) }
+                if let version = record.app.version { LabeledContent("Letzte Version", value: version) }
+                LabeledContent("Lag in") { Text(record.app.path).textSelection(.enabled) }
+                LabeledContent("Im Protokoll seit") { Text(AppsText.date(record.firstSeen)) }
+                if let removed = record.removedSince {
+                    LabeledContent("Gelöscht bemerkt") { Text(AppsText.date(removed)) }
+                }
+                Text("Die App ist nicht mehr da. Das Protokoll weiß noch, was zu ihr gehörte — hier steht, was davon beim letzten Abgleich noch auf der Platte lag. Diese Ansicht ändert nichts; verschieben lässt sich das meiste über „App-Reste“.")
+                    .foregroundStyle(.secondary)
+            }
+            let existing = record.existing
+            ForEach(LedgerSection.build(existing.map(\.entry))) { section in
+                Section {
+                    ForEach(section.entries, id: \.path) { entry in
+                        let kept = existing.first { $0.entry.path == entry.path }
+                        LedgerRow(entry: entry, expert: expertMode,
+                                  since: AppsText.since(kept, sawInstall: record.sawInstall))
+                        if kept?.unconfirmedSince != nil {
+                            Label("Zuletzt hat keine Regel diesen Eintrag mehr bestätigt.", systemImage: "questionmark.circle")
+                                .font(.caption).foregroundStyle(.orange)
+                        }
+                    }
+                } header: {
+                    Text(verbatim: "\(AppsText.confidence(section.confidence)) (\(section.entries.count))")
+                } footer: {
+                    Text(AppsText.explain(section.confidence))
+                }
+            }
+        }
+        .formStyle(.grouped)
     }
 }
 
@@ -320,6 +412,25 @@ enum AppsText {
     static func short(_ path: String) -> String {
         let home = NSHomeDirectory()
         return path == home || path.hasPrefix(home + "/") ? "~" + path.dropFirst(home.count) : path
+    }
+
+    /// A date as the ledger shows it.
+    static func date(_ date: Date) -> String {
+        date.formatted(date: .abbreviated, time: .shortened)
+    }
+
+    /// Since when the kept ledger knows an entry, in words.
+    /// - Parameters:
+    ///   - recorded: The entry's record; `nil` when the ledger does not know it (yet).
+    ///   - sawInstall: Whether the app was new to this Mac when the ledger first saw it.
+    static func since(_ recorded: LedgerRecordEntry?, sawInstall: Bool) -> String? {
+        guard let recorded else { return nil }
+        if recorded.initial {
+            return sawInstall ? String(localized: "Seit die App neu dazukam")
+                : String(localized: "Schon da, als die App ins Protokoll kam")
+        }
+        guard let first = recorded.entry.firstSeen else { return nil }
+        return String(localized: "Später dazugekommen — zuerst gesehen \(date(first))")
     }
 
     /// A confidence level in one word.

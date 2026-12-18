@@ -146,6 +146,35 @@ the helper: the entry's name, the bytes, the number of files and whether the mea
 complete — no paths, no file names. The app cannot name a path here: the helper measures only
 its own quarantine folder and follows no link. It spends at most 30 seconds on one measurement.
 
+## The ledger service
+
+Since 1.8, and only if you turn it on (Settings › App ledger). It is a small program of its own
+inside the app, `LaunchKeeperAgent`, and has nothing to do with the helper:
+
+- **It runs as you, never as root.** Started with administrator rights, it exits at once.
+- **It accepts nothing.** No connection to the app, no network, no commands, no configuration
+  file. The app turns it on and off through macOS and reads what it writes — there is no other
+  contact.
+- **It only reads where apps keep their things:** the application folders and the Library's
+  folders, by name; and the descriptions of the background services. It never reads Documents,
+  Desktop, Downloads, Pictures, Music, Movies, iCloud Drive, other cloud storage or external
+  drives.
+- **It looks into other apps' containers only with Full Disk Access.** macOS grants it per
+  program; whether the service has it is shown under Settings › App ledger (**The service's Full
+  Disk Access**). Without it, it sees only the containers' names, every container counts as
+  “holds your data”, and what can only be told from the inside of a container it neither puts
+  on record nor takes off.
+- **It quits by itself once the app was updated** — macOS then starts the service of the new
+  version. When it quits, it takes its status file along.
+- **It writes only its own ledger** in `~/Library/Application Support/launchkeeper/ledger`
+  (folder 0700, files 0600). A file is written completely and then moved into place; it does not
+  write through a link.
+- **It changes nothing about the apps.** It deletes nothing, moves nothing, turns nothing off.
+
+The ledger holds paths from your Library and the names of your apps. It stays on the Mac and is
+never sent. If you turn the service off, the ledger stays where it is; to get rid of it, delete
+the `ledger` folder.
+
 ## Full Disk Access
 
 LaunchKeeper does not need **Full Disk Access** to run, and does not ask for it on its own.
@@ -199,6 +228,7 @@ The `launchkeeper` command line contains no network code itself.
 | `~/Library/Logs/launchkeeper/watch.log` | what the watch noticed ([chapter 7](07-watch.md)) |
 | `~/Library/Application Support/launchkeeper/` | your quarantine, backups, copies of configuration files |
 | `/Library/Application Support/launchkeeper/` | the same for the helper (root) |
+| `~/Library/Application Support/launchkeeper/ledger/` | the app ledger (since 1.8): one file per app with what belongs to it and since when; and the service's state. Readable only by you (0700/0600), never sent |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | the queue, readable only by you |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | which entries you have already seen — for “New since last look” (since 1.6): only the keys of the entries and the time; created readable only by you (0600, folder 0700), never sent anywhere |
 

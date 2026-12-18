@@ -12,6 +12,20 @@ import Foundation
 
 // MARK: - Identities
 
+/// The identity of the per-user ledger service, shared by the app (which
+/// registers it) and the agent binary (which reports its version).
+public enum AgentIdentity {
+    /// The agent's code-signing identifier; also its launchd label.
+    public static let agentID = "de.paranoidsecurity.LaunchKeeper.Agent"
+    /// The launchd plist inside the app bundle (`Contents/Library/LaunchAgents/`).
+    public static let agentPlistName = agentID + ".plist"
+    /// The agent's build version. Compiled into both sides: the app
+    /// compares it with what the running agent wrote into its status and
+    /// restarts the service when they differ (an app update replaces the
+    /// binary, but the old process keeps running).
+    public static let version = "0.1.0"
+}
+
 /// Bundle ids, team and the requirements each side demands of the other.
 public enum HelperIdentity {
     /// The app's bundle identifier.

@@ -62,6 +62,7 @@ have not been checked:
 | **Watch** | **on** or **off**; when it is running, whether and how many changes it noticed that were not LaunchKeeper's ([chapter 7](07-watch.md)) | the **Watch** |
 | **App leftovers** | **?** — “Not checked yet. A click opens the view and checks which deleted apps left files behind — that takes about half a minute.” | **App leftovers**, and the check starts |
 | **Helper** | **off** (not set up), **!** (waiting for your approval, or needs a restart) or **ready** with the version | **Settings** |
+| **App ledger** (since 1.8) | **off**, **running** with the time of the last update, **!** (waiting for your approval, or still running an older version) or **?** (turned on but not reporting back) — see [The ledger in the background](#the-ledger-in-the-background) | **Settings**; while the service runs, the **Apps** view |
 | **Full Disk Access** | **granted**, **not granted** or **?** when it cannot be told right now ([chapter 9](09-security-and-privacy.md#full-disk-access)) | **Settings** |
 
 As in the sidebar, the number of entries follows **Hide Apple**.
@@ -231,6 +232,65 @@ look into other apps' containers — macOS would ask otherwise. Every container 
 
 Nothing can be removed from this view yet. To get rid of an app, delete it as usual; what it
 leaves behind is then found by the [App leftovers](#app-leftovers) view.
+
+### The ledger in the background
+
+Since 1.8. What stands above is a look at **now**: LaunchKeeper searches for what belongs to the
+app at this moment. Two things a single look cannot know — **since when** something has been
+there, and **what an app left behind that no longer exists**. That is what the ledger in the
+background is for.
+
+You turn it on under **Settings › App ledger** with **Keep the ledger in the background**. A
+small service then starts at login and keeps running while LaunchKeeper is closed. It brings the
+ledger up to date
+
+- once when it starts,
+- as soon as a **name** appears or disappears in one of the folders where apps keep their
+  things — a new preferences file, a new container, a new background service, a new app,
+- and every six hours.
+
+Saving an existing file does not cause an update. One update takes a few seconds. Only the
+update every six hours notices an app that was updated in place, and apps in subfolders of the
+application folders.
+
+With the ledger running, the view shows more:
+
+- At the top of the detail column: **In the ledger since**.
+- Every line under **Belongs to the app** carries a clock with one of three notes:
+
+  | Note | Meaning |
+  |---|---|
+  | **Already there when the app came on record** | The entry was there when the ledger first saw the app — and the app had been installed for longer by then, or the ledger had just gone more than 36 hours without an update. Nobody knows when the entry came into being. |
+  | **Since the app was new** | The app turned up between two updates no more than 36 hours apart, and the ledger had not known it before — not in another place either. The entry was there at the first update after that. |
+  | **Came later — first seen …** | The entry has been with the app since that update. Mostly because it came into being while the app was in use; but it may also be that a rule ties it to the app only now — because the service has Full Disk Access by now, say, or another app with a similar identifier was deleted. |
+
+- At the very bottom of the list, **Deleted, with leftovers** appears: apps whose bundle is gone
+  but of which something still lies on disk. The detail column names the last version, where the
+  app was, when the deletion was noticed, and every line that still existed at the last update —
+  with kind, rule and level as for an installed app. A leftover no longer counts as **certain**
+  once it was gone in between and came back (the app cannot have made it) or once an installed
+  app lays claim to it. Once nothing is left, the app disappears from the list.
+
+The ledger **does not guess who wrote a file**. An entry is in it because one of the rules above
+ties it to the app; the date says since when that has been the case. “First seen” therefore
+means exactly that: the update found the entry for the first time at that moment — it may have
+come into being up to six hours earlier, or longer if the Mac was off or the service turned off.
+
+**State** in Settings says how the service is doing:
+
+| State | Meaning |
+|---|---|
+| off | The service is not turned on. |
+| running | The service is there and current. |
+| turned on, no report yet | Just turned on — click **Check again** after a few seconds —, or the service no longer runs. |
+| waiting for your approval in System Settings | “LaunchKeeper” is switched off under System Settings › General › Login Items & Extensions. |
+| still running the older version … | After an update of the app the old service is still running. LaunchKeeper restarts it when it opens; **Restart service** does it by hand. |
+
+When you turn it on, macOS reports that LaunchKeeper added a background item, and lists the
+service under Login Items as “LaunchKeeper”. It also appears in LaunchKeeper's own inventory.
+What the service may and may not do is in
+[chapter 9](09-security-and-privacy.md#the-ledger-service). The command line reads and keeps the
+same ledger: `launchkeeper ledger`.
 
 ## App leftovers
 

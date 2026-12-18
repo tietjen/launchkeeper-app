@@ -38,6 +38,8 @@ struct LaunchKeeperApp: App {
     @State private var leftovers = LeftoversModel(sources: { LivePresence.sources() })
     /// The installed apps with their ledgers (kit 0.17).
     @State private var apps = AppsModel()
+    /// The per-user ledger service (ledger project, Phase 2).
+    @State private var ledgerService = LedgerServiceModel(control: LedgerServiceControl())
     /// Quarantine entries shared with the CLI.
     @State private var quarantine: QuarantineModel = {
         let model = QuarantineModel()
@@ -96,6 +98,7 @@ struct LaunchKeeperApp: App {
                 .modifier(RegisterWindowOpener(router: router))
                 .environment(leftovers)
                 .environment(apps)
+                .environment(ledgerService)
                 .environment(quarantine)
                 .environment(history)
                 .environment(helper)
@@ -105,6 +108,8 @@ struct LaunchKeeperApp: App {
                 .frame(minWidth: 980, minHeight: 560)
                 // First scan on launch; a full one, so the BTM dump is fresh.
                 .task { await store.refresh(reason: .launch) }
+                // After an update the old agent process would run on until the next login.
+                .task { await ledgerService.restartIfOutdated() }
         }
         // ⌘R reuses the session's BTM dump (seconds), ⇧⌘R asks the daemon
         // again (can take minutes after it sat idle).
@@ -132,7 +137,7 @@ struct LaunchKeeperApp: App {
         }
         // ⌘, — the privileged helper's state and controls.
         Settings {
-            HelperSettingsView(updater: updater.updater).environment(helper).environment(history).environment(quarantine).environment(loginItem).environment(notifier)
+            HelperSettingsView(updater: updater.updater).environment(helper).environment(ledgerService).environment(history).environment(quarantine).environment(loginItem).environment(notifier)
                 .environment(tour).environment(helpRouter)
         }
         // While the watch is on: an eye in the menu bar, also with no window open.
