@@ -152,9 +152,16 @@ Since 1.8, and only if you turn it on (Settings › App ledger). It is a small p
 inside the app, `LaunchKeeperAgent`, and has nothing to do with the helper:
 
 - **It runs as you, never as root.** Started with administrator rights, it exits at once.
-- **It accepts nothing.** No connection to the app, no network, no commands, no configuration
-  file. The app turns it on and off through macOS and reads what it writes — there is no other
-  contact.
+- **It accepts next to nothing.** No connection to the app, no network, no commands. The app
+  turns it on and off through macOS and reads what it writes. Since 1.9 it reads exactly one
+  file the app writes: two switches for the watch while the app is closed
+  (`watch/settings.json`: watch yes/no, notifications yes/no). That file can do no more than
+  these two switches.
+- **When it watches (since 1.9, only if turned on), it also reads the autostart locations** —
+  the same as the app, but without macOS's background tasks (that would raise a Touch ID
+  prompt), without checking signatures and without opening a file in your folders. It shows
+  notifications with the permission you gave LaunchKeeper; it never asks itself. Details in
+  [chapter 7](07-watch.md#watching-while-launchkeeper-is-closed).
 - **It only reads where apps keep their things:** the application folders and the Library's
   folders, by name; and the descriptions of the background services. It never reads Documents,
   Desktop, Downloads, Pictures, Music, Movies, iCloud Drive, other cloud storage or external
@@ -228,6 +235,7 @@ The `launchkeeper` command line contains no network code itself.
 | `~/Library/Logs/launchkeeper/watch.log` | what the watch noticed ([chapter 7](07-watch.md)) |
 | `~/Library/Application Support/launchkeeper/` | your quarantine, backups, copies of configuration files |
 | `/Library/Application Support/launchkeeper/` | the same for the helper (root) |
+| `~/Library/Application Support/launchkeeper/watch/` | the watch while the app is closed (since 1.9): the reference of the autostart entries, the two switches, the service's state and the note “LaunchKeeper is running”. Readable only by you (0700/0600), never sent |
 | `~/Library/Application Support/launchkeeper/ledger/` | the app ledger (since 1.8): one file per app with what belongs to it and since when; and the service's state. Readable only by you (0700/0600), never sent |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | the queue, readable only by you |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | which entries you have already seen — for “New since last look” (since 1.6): only the keys of the entries and the time; created readable only by you (0600, folder 0700), never sent anywhere |

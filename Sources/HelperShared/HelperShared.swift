@@ -23,7 +23,7 @@ public enum AgentIdentity {
     /// compares it with what the running agent wrote into its status and
     /// restarts the service when they differ (an app update replaces the
     /// binary, but the old process keeps running).
-    public static let version = "0.1.0"
+    public static let version = "0.2.0"
 }
 
 /// Bundle ids, team and the requirements each side demands of the other.

@@ -203,6 +203,8 @@ enum HelpContent {
                       text: String(localized: "Was LaunchKeeper selbst geändert hat, steht mit „durch LaunchKeeper“ in der Liste und wird nicht gemeldet. Entfernungen werden nur aufgelistet.")),
                 .item(symbol: "eye", color: .secondary, title: String(localized: "Menüleiste und Anmeldung"),
                       text: String(localized: "Solange die Beobachtung läuft, steht ein Auge in der Menüleiste. Mit „Bei der Anmeldung starten“ beobachtet LaunchKeeper auch mit geschlossenem Fenster.")),
+                .item(symbol: "moon", color: .accentColor, title: String(localized: "Bei geschlossener App"),
+                      text: String(localized: "Ist LaunchKeeper ganz beendet, kann der Dienst aus den Einstellungen weiter beobachten (Einstellungen › Beobachtung bei geschlossener App). Er meldet auch, was dazukam, während du abgemeldet warst. Die Hintergrundaufgaben von macOS liest er nicht — das würde nach Touch ID fragen.")),
             ]),
             HelpSection(title: String(localized: "Mitteilungen"), blocks: [
                 .text(String(localized: "Ein Klick auf eine Mitteilung öffnet den Eintrag. In den Einstellungen zeigt **Mitteilungen laut macOS**, was macOS erlaubt; **Test-Mitteilung senden** prüft den Weg, und jeder Eintrag der Beobachtung sagt unter **Mitteilung**, was aus seiner Mitteilung wurde.")),

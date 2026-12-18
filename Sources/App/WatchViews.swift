@@ -337,8 +337,21 @@ struct WatchPane: View {
 /// One line on the watch's state: running, baseline, last check, problems.
 struct WatchStatusLine: View {
     @Environment(WatchModel.self) private var watch
+    @Environment(BackgroundWatchModel.self) private var background
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            own
+            // Only when the user turned it on: who watches once the app is closed.
+            if background.settings.background {
+                Label("Bei geschlossener App: \(BackgroundWatchText.state(background.condition))", systemImage: "moon")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+        }
+        .onAppear { background.refresh() }
+    }
+
+    private var own: some View {
         Group {
             if !watch.isRunning {
                 Label("Aus", systemImage: "eye.slash")
@@ -539,21 +552,44 @@ struct WatchSettingsSection: View {
 @MainActor
 final class WatchController {
     private let watch: WatchModel
-    private var observer: NSObjectProtocol?
+    private let background: BackgroundWatchModel
+    private var observers: [NSObjectProtocol] = []
 
     /// Creates the controller and applies the stored setting (starts the watch at launch).
-    /// - Parameter watch: The watch to start and stop.
-    init(watch: WatchModel) {
+    /// - Parameters:
+    ///   - watch: The watch to start and stop.
+    ///   - background: The service's watch, which gets the notification switch.
+    init(watch: WatchModel, background: BackgroundWatchModel) {
         self.watch = watch
-        observer = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil,
-                                                          queue: .main) { [weak self] _ in
+        self.background = background
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: UserDefaults.didChangeNotification, object: nil,
+                                            queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.apply() }
-        }
+        })
+        // Back in front: take in what the service noted meanwhile.
+        observers.append(center.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil,
+                                            queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.watch.mergeHistory()
+                self?.background.refresh()
+            }
+        })
+        // Quitting: the service must not go on thinking the app watches.
+        observers.append(center.addObserver(forName: NSApplication.willTerminateNotification, object: nil,
+                                            queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.watch.retirePresence() }
+        })
         apply()
     }
 
     /// Starts or stops the watch to match the setting.
     func apply() {
+        // One "Mitteilung" switch for both watches, carried over only
+        // once the user uses the service's watch.
+        if background.settings.background {
+            background.setNotify(UserDefaults.standard.bool(forKey: WatchSettings.notify))
+        }
         let enabled = UserDefaults.standard.bool(forKey: WatchSettings.enabled)
         if enabled && !watch.isRunning {
             WatchNotifier.requestPermission()

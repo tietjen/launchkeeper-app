@@ -178,6 +178,52 @@ im selben Format. Eigene Änderungen der App tragen dort einen Vermerk, damit si
 Neustart als „durch LaunchKeeper“ erkannt werden. Beim Start liest die App die letzten 200
 Änderungen aus dieser Datei in ihre Liste — auch solche, die `launchkeeper watch` notiert hat.
 
+## Beobachten, wenn LaunchKeeper geschlossen ist
+
+Seit 1.9. Die Beobachtung der App endet mit der App. Damit auch dann jemand hinsieht, kann der
+Dienst aus [Kapitel 3](03-die-ansichten.md#das-protokoll-im-hintergrund) — derselbe, der das
+App-Protokoll führt — die Autostart-Stellen beobachten.
+
+**Einschalten:** Einstellungen › **Beobachtung bei geschlossener App** › **Auch beobachten, wenn
+LaunchKeeper geschlossen ist**. Der Dienst selbst muss laufen (Einstellungen › App-Protokoll ›
+**Protokoll im Hintergrund führen**). Standard: aus.
+
+**Was er tut:**
+
+- Er merkt sich den Stand der Autostart-Einträge **auf der Platte**. Deshalb fällt auch auf, was
+  installiert wurde, während du abgemeldet warst oder der Mac neu startete: Die erste Prüfung
+  nach der Anmeldung vergleicht mit der letzten davor.
+- Er prüft, sobald eine Autostart-Stelle geschrieben wird (nach fünf Sekunden Ruhe, höchstens
+  einmal je Minute), sonst alle 30 Minuten.
+- Neues und Geändertes meldet er als **Mitteilung von LaunchKeeper** — mit der Erlaubnis, die
+  du LaunchKeeper gegeben hast; er fragt nie selbst. Ein Klick öffnet LaunchKeeper beim Eintrag.
+  Findet eine Prüfung mehr als drei Änderungen, gibt es eine Mitteilung für alle zusammen.
+  Entferntes steht nur in der Liste.
+- Alles steht danach in der Liste der Ansicht **Beobachtung** und in `watch.log`.
+
+**Wer meldet wann:**
+
+| LaunchKeeper | Es meldet |
+|---|---|
+| geschlossen | der Dienst |
+| offen, Beobachtung **an** | die App — der Dienst zieht nur seinen Vergleichsstand nach |
+| offen, Beobachtung **aus** | der Dienst; was du in LaunchKeeper selbst geändert hast, listet er als „durch LaunchKeeper“ und meldet es nicht |
+
+**Was er nicht sieht:** Der Dienst liest die Liste der Hintergrundaufgaben von macOS nicht —
+macOS würde dafür nach Touch ID fragen, aus dem Nichts, für ein Programm ohne Fenster. Er prüft
+auch keine Signaturen und öffnet nichts in deinen Ordnern (eine Shell-Startdatei, die eine Datei
+aus „Dokumente“ einbindet, nennt er, liest die eingebundene Datei aber nicht). Ein Eintrag, der
+nur in den Hintergrundaufgaben steht, fällt also erst auf, wenn LaunchKeeper das nächste Mal
+einliest. Launch-Agenten, Daemons, Hilfsprogramme, Erweiterungen, Anmelde-Hooks, cron und die
+Shell-Startdateien sieht er.
+
+**Ausschalten** vergisst den Vergleichsstand: Was sich ändert, während niemand hinsehen sollte,
+wird später nicht nachgemeldet.
+
+Den Zustand zeigen die Einstellungen (**Zustand**, **Zuletzt geprüft**, **Letzte Mitteilung des
+Dienstes**) und, wenn eingeschaltet, eine Zeile in der Ansicht Beobachtung („Bei geschlossener
+App: …“).
+
 ## Weiter
 
 - [Kapitel 8 — Quarantäne und Rückwege](08-quarantaene-und-rueckwege.md)

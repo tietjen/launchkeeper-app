@@ -113,6 +113,22 @@
         }
       }
     },
+    "%@ — Einträge im Vergleichsstand: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — Einträge im Vergleichsstand: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — entries in the reference: %lld"
+          }
+        }
+      }
+    },
     "%@ — legt %lld von %lld markierten Einträgen in die Warteschlange (nur die, zu denen diese Aktion passt). Ausgeführt wird erst dort.": {
       "localizations": {
         "de": {
@@ -413,6 +429,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld selected"
+          }
+        }
+      }
+    },
+    "%lld neue oder geänderte Autostart-Einträge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld neue oder geänderte Autostart-Einträge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld new or changed autostart entries"
           }
         }
       }
@@ -1873,6 +1905,22 @@
         }
       }
     },
+    "Auch beobachten, wenn LaunchKeeper geschlossen ist": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch beobachten, wenn LaunchKeeper geschlossen ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also watch while LaunchKeeper is closed"
+          }
+        }
+      }
+    },
     "Auch vorhandene/unklare zeigen": {
       "localizations": {
         "de": {
@@ -2305,6 +2353,38 @@
         }
       }
     },
+    "Bei geschlossener App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei geschlossener App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the app is closed"
+          }
+        }
+      }
+    },
+    "Bei geschlossener App: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei geschlossener App: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the app is closed: %@"
+          }
+        }
+      }
+    },
     "Beim Anmelden öffnen": {
       "localizations": {
         "de": {
@@ -2477,6 +2557,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn off watch"
+          }
+        }
+      }
+    },
+    "Beobachtung bei geschlossener App": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beobachtung bei geschlossener App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch while the app is closed"
           }
         }
       }
@@ -3089,6 +3185,22 @@
         }
       }
     },
+    "Das übernimmt der Dienst aus dem Abschnitt „App-Protokoll“ — schalte dort „Protokoll im Hintergrund führen“ ein.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das übernimmt der Dienst aus dem Abschnitt „App-Protokoll“ — schalte dort „Protokoll im Hintergrund führen“ ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service from the section “App ledger” does this — turn on “Keep the ledger in the background” there."
+          }
+        }
+      }
+    },
     "Dateien": {
       "localizations": {
         "de": {
@@ -3101,6 +3213,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files"
+          }
+        }
+      }
+    },
+    "Dateiereignisse stehen dem Dienst nicht zur Verfügung — er prüft nur alle 30 Minuten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiereignisse stehen dem Dienst nicht zur Verfügung — er prüft nur alle 30 Minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File events are not available to the service — it only checks every 30 minutes."
           }
         }
       }
@@ -3329,6 +3457,22 @@
         }
       }
     },
+    "Der Dienst merkt sich den Stand der Autostart-Einträge auf der Platte und vergleicht ihn bei jeder Änderung an einer Autostart-Stelle, alle 30 Minuten und nach jeder Anmeldung — auch was installiert wurde, während du abgemeldet warst, fällt so auf. Neues und Geändertes meldet er als Mitteilung von LaunchKeeper; ein Klick öffnet den Eintrag (bei mehr als drei Änderungen auf einmal gibt es eine Mitteilung für alle, sie öffnet die Ansicht Beobachtung). Solange LaunchKeepers eigene Beobachtung läuft, überlässt er ihr das Melden. Er sieht etwas weniger als die App: Die Liste der Anmeldeobjekte von macOS (Hintergrundaufgaben) liest er nicht, weil macOS dafür nach Touch ID fragen würde, und er prüft keine Signaturen und öffnet nichts in deinen Ordnern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Dienst merkt sich den Stand der Autostart-Einträge auf der Platte und vergleicht ihn bei jeder Änderung an einer Autostart-Stelle, alle 30 Minuten und nach jeder Anmeldung — auch was installiert wurde, während du abgemeldet warst, fällt so auf. Neues und Geändertes meldet er als Mitteilung von LaunchKeeper; ein Klick öffnet den Eintrag (bei mehr als drei Änderungen auf einmal gibt es eine Mitteilung für alle, sie öffnet die Ansicht Beobachtung). Solange LaunchKeepers eigene Beobachtung läuft, überlässt er ihr das Melden. Er sieht etwas weniger als die App: Die Liste der Anmeldeobjekte von macOS (Hintergrundaufgaben) liest er nicht, weil macOS dafür nach Touch ID fragen würde, und er prüft keine Signaturen und öffnet nichts in deinen Ordnern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service keeps the state of the autostart entries on disk and compares it whenever an autostart location changes, every 30 minutes and after every login — so what was installed while you were logged out is noticed, too. It reports what is new or changed as a notification from LaunchKeeper; a click opens the entry (more than three changes at once come as one notification for all of them, which opens the Watch view). While LaunchKeeper’s own watch runs, it leaves the reporting to it. It sees a little less than the app: it does not read macOS’s list of login items (background tasks), because macOS would ask for Touch ID, and it checks no signatures and opens nothing in your folders."
+          }
+        }
+      }
+    },
     "Der Eintrag ist im aktuellen Inventar nicht (mehr) vorhanden.": {
       "localizations": {
         "de": {
@@ -3469,6 +3613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The ledger service is waiting for your approval."
+          }
+        }
+      }
+    },
+    "Der Vergleichsstand ließ sich nicht speichern: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Vergleichsstand ließ sich nicht speichern: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reference could not be saved: %@"
           }
         }
       }
@@ -7057,6 +7217,22 @@
         }
       }
     },
+    "Ist LaunchKeeper ganz beendet, kann der Dienst aus den Einstellungen weiter beobachten (Einstellungen › Beobachtung bei geschlossener App). Er meldet auch, was dazukam, während du abgemeldet warst. Die Hintergrundaufgaben von macOS liest er nicht — das würde nach Touch ID fragen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist LaunchKeeper ganz beendet, kann der Dienst aus den Einstellungen weiter beobachten (Einstellungen › Beobachtung bei geschlossener App). Er meldet auch, was dazukam, während du abgemeldet warst. Die Hintergrundaufgaben von macOS liest er nicht — das würde nach Touch ID fragen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When LaunchKeeper has quit completely, the service from Settings can go on watching (Settings › Watch while the app is closed). It also reports what was added while you were logged out. It does not read macOS’s background tasks — that would ask for Touch ID."
+          }
+        }
+      }
+    },
     "Jede App aus den Programmordnern: was in ihrem Namen automatisch startet und was auf der Platte zu ihr gehört. Zu jeder Zeile steht, woran LaunchKeeper das erkennt und wie sicher es ist. Diese Ansicht erklärt nur — sie ändert nichts.": {
       "localizations": {
         "de": {
@@ -7981,6 +8157,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading the installed apps and their signatures …"
+          }
+        }
+      }
+    },
+    "Letzte Mitteilung des Dienstes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Mitteilung des Dienstes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service’s last notification"
           }
         }
       }
@@ -12609,6 +12801,22 @@
         }
       }
     },
+    "Zuletzt geprüft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt geprüft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last checked"
+          }
+        }
+      }
+    },
     "Zuletzt hat keine Regel diesen Eintrag mehr bestätigt.": {
       "localizations": {
         "de": {
@@ -12785,6 +12993,22 @@
         }
       }
     },
+    "an macOS übergeben": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "an macOS übergeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "handed over to macOS"
+          }
+        }
+      }
+    },
     "an macOS übergeben um %@ (Mitteilungszentrale für LaunchKeeper aus — ob sie erschien, lässt sich nicht prüfen).": {
       "localizations": {
         "de": {
@@ -12945,6 +13169,22 @@
         }
       }
     },
+    "beobachtet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beobachtet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "watching"
+          }
+        }
+      }
+    },
     "bereit": {
       "localizations": {
         "de": {
@@ -12973,6 +13213,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ready · Touch ID"
+          }
+        }
+      }
+    },
+    "bereit — gerade meldet LaunchKeepers eigene Beobachtung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bereit — gerade meldet LaunchKeepers eigene Beobachtung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ready — LaunchKeeper’s own watch is reporting right now"
           }
         }
       }
@@ -13181,6 +13437,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "set up and allowed"
+          }
+        }
+      }
+    },
+    "eingeschaltet — der Dienst liest das erste Inventar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eingeschaltet — der Dienst liest das erste Inventar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on — the service is reading the first inventory"
           }
         }
       }
@@ -13649,6 +13921,22 @@
         }
       }
     },
+    "letzte Prüfung unvollständig, nicht verglichen: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "letzte Prüfung unvollständig, nicht verglichen: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last check incomplete, not compared: %@"
+          }
+        }
+      }
+    },
     "liegt im Bundle": {
       "localizations": {
         "de": {
@@ -13997,6 +14285,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "not sent: notifications are switched off in LaunchKeeper"
+          }
+        }
+      }
+    },
+    "nicht gesendet: macOS erlaubt LaunchKeeper keine Mitteilungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht gesendet: macOS erlaubt LaunchKeeper keine Mitteilungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not sent: macOS does not allow LaunchKeeper to notify"
           }
         }
       }

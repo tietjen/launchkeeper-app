@@ -44,6 +44,13 @@ public struct WatchRecord: Identifiable, Equatable, Sendable {
         !isOwn && (event.kind == .added || event.kind == .changed)
     }
 
+    /// The headline of one notification that stands for several changes
+    /// (the service found them in one check, e.g. after a login).
+    /// - Parameter count: How many entries are new or changed.
+    public static func summaryHeadline(count: Int) -> String {
+        String(localized: "\(count) neue oder geänderte Autostart-Einträge")
+    }
+
     /// A short German headline for lists and notifications.
     public var headline: String {
         let name = event.displayName ?? event.key ?? "?"
@@ -100,6 +107,16 @@ public final class WatchModel {
     public let historyLimit = 200
 
     private let store: InventoryStore
+    /// Where the app says "I run, my watch is on/off, I am executing an
+    /// action" for the per-user service, which steps back accordingly.
+    private let presence: AutostartWatchStore?
+    /// When this model was made — stands for the app's start.
+    private let launched = Date()
+    /// When the watch took its reference inventory; `nil` while it has
+    /// none. The service steps back only for a watch that has one.
+    private var baselineTaken: Date?
+    /// When the list was last cleared: nothing older comes back from the log.
+    private var clearedAt: Date?
     private let logPath: String?
     private let now: () -> Date
     /// Hands the store's report to `InventoryWatcher.tick`, which scans
@@ -141,15 +158,51 @@ public final class WatchModel {
     /// - Parameters:
     ///   - store: The inventory store; the watch scans through it and gets every scan.
     ///   - logPath: JSON-lines log shared with the CLI's `watch`; `nil` = none (tests).
+    ///   - presence: The service's watch files; `nil` = the app says nothing about itself (tests).
     ///   - now: The clock (tests).
     public init(store: InventoryStore,
                 logPath: String? = LaunchKeeperPaths.logs(home: NSHomeDirectory()) + "/watch.log",
+                presence: AutostartWatchStore? = nil,
                 now: @escaping () -> Date = Date.init) {
         self.store = store
+        self.presence = presence
         self.logPath = logPath
         self.now = now
         self.watcher = Self.makeWatcher(slot: slot)
         records = logPath.map { Self.loadHistory(path: $0, limit: historyLimit) } ?? []
+        writePresence()
+    }
+
+    // MARK: Next to the service
+
+    /// Tells the per-user service what it needs to know about the app.
+    private func writePresence() {
+        presence?.save(WatchAppPresence(pid: getpid(), started: launched, watching: isRunning,
+                                        actionsActive: ownActions, lastActionEnd: lastOwnActionEnd,
+                                        baselineTaken: baselineTaken))
+    }
+
+    /// Takes the app's word away — its last act before it quits. (After a
+    /// crash the file stays; the service sees that the process is gone.)
+    public func retirePresence() {
+        presence?.removeAppPresence()
+    }
+
+    /// Takes in what others wrote into the shared log meanwhile — the
+    /// service, while the app was closed or its own watch was off.
+    /// Records already listed keep their identity (and with it the note on
+    /// what became of their notification).
+    public func mergeHistory() {
+        guard let logPath else { return }
+        func mark(_ record: WatchRecord) -> String {
+            "\(record.event.timestamp)|\(record.event.kind.rawValue)|\(record.event.key ?? "")"
+        }
+        let known = Set(records.map(mark))
+        let fresh = Self.loadHistory(path: logPath, limit: historyLimit).filter { record in
+            !known.contains(mark(record)) && (clearedAt.map { record.date > $0 } ?? true)
+        }
+        guard !fresh.isEmpty else { return }
+        records = Array((records + fresh).sorted { $0.date > $1.date }.prefix(historyLimit))
     }
 
     private static func makeWatcher(slot: ReportSlot) -> InventoryWatcher {
@@ -169,6 +222,7 @@ public final class WatchModel {
         guard !isRunning else { return }
         isRunning = true
         store.onScan = { [weak self] report, reason in self?.observe(report, reason: reason) }
+        writePresence()
         if fileEvents {
             let fs = FileSystemTriggers(paths: WatchPaths(), queue: DispatchQueue(label: "de.paranoidsecurity.LaunchKeeper.watch")) {
                 [weak self] path in
@@ -209,19 +263,25 @@ public final class WatchModel {
         watcher = Self.makeWatcher(slot: slot)
         baselineCount = nil
         lastSkipReason = nil
+        baselineTaken = nil
+        writePresence()
     }
 
     // MARK: Own actions
 
     /// Call when LaunchKeeper starts executing an action: differences seen
     /// until shortly after `ownActionFinished()` are its own.
-    public func ownActionStarted() { ownActions += 1 }
+    public func ownActionStarted() {
+        ownActions += 1
+        writePresence()
+    }
 
     /// Call when the action has finished; rescans at once so the result
     /// is compared (and labelled) as LaunchKeeper's own.
     public func ownActionFinished() {
         ownActions = max(0, ownActions - 1)
         lastOwnActionEnd = now()
+        writePresence()
         Task { await store.refresh(reuseBTM: true, reason: .action) }
     }
 
@@ -273,6 +333,10 @@ public final class WatchModel {
             case .baseline:
                 baselineCount = report.items.filter { !ListFilter.isAppleInternal($0) }.count
                 lastSkipReason = nil
+                // From here on this watch reports what changes — say so
+                // to the service, which until now reported by itself.
+                baselineTaken = date
+                writePresence()
             case .skipped:
                 lastSkipReason = event.note
             case .added, .removed, .changed:
@@ -289,26 +353,22 @@ public final class WatchModel {
     }
 
     /// Clears the list (the log file stays).
-    public func clearHistory() { records.removeAll() }
+    public func clearHistory() {
+        records.removeAll()
+        clearedAt = now()
+    }
 
     // MARK: Log
 
     /// Note stored with events LaunchKeeper caused, so the history knows after a restart.
-    static let ownNote = "caused by a LaunchKeeper app action"
+    static let ownNote = WatchEvent.ownActionNote
 
     /// Appends one event to the shared JSON-lines log (the CLI writes the same format).
     private func append(_ event: WatchEvent) {
-        guard let logPath, let data = try? JSONEncoder().encode(event) else { return }
-        let line = data + Data("\n".utf8)
-        let fm = FileManager.default
-        try? fm.createDirectory(atPath: (logPath as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
-        if let handle = FileHandle(forWritingAtPath: logPath) {
-            defer { try? handle.close() }
-            _ = try? handle.seekToEnd()
-            try? handle.write(contentsOf: line)
-        } else {
-            fm.createFile(atPath: logPath, contents: line)
-        }
+        guard let logPath else { return }
+        // The kit's writer: appended in one write, never through a link —
+        // the service and `launchkeeper watch` write the same file.
+        WatchEventLog(path: logPath).append(event)
     }
 
     /// Reads the latest changes from the log, newest first.

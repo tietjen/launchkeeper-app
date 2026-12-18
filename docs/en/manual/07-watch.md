@@ -172,6 +172,50 @@ same format. The app's own changes carry a marker there, so that they are recogn
 LaunchKeeper” even after a restart. At launch, the app reads the last 200 changes from this file
 into its list — including those that `launchkeeper watch` recorded.
 
+## Watching while LaunchKeeper is closed
+
+Since 1.9. The app's watch ends with the app. So that someone still looks, the service from
+[chapter 3](03-the-views.md) — the one that keeps the app ledger — can watch the autostart
+locations.
+
+**Turning it on:** Settings › **Watch while the app is closed** › **Also watch while LaunchKeeper
+is closed**. The service itself must run (Settings › App ledger › **Keep the ledger in the
+background**). Default: off.
+
+**What it does:**
+
+- It keeps the state of the autostart entries **on disk**. So what was installed while you were
+  logged out, or while the Mac restarted, is noticed as well: the first check after a login
+  compares with the last one before.
+- It checks as soon as an autostart location is written (after five quiet seconds, at most once
+  a minute), otherwise every 30 minutes.
+- It reports what is new or changed as a **notification from LaunchKeeper** — with the
+  permission you gave LaunchKeeper; it never asks itself. A click opens LaunchKeeper at the
+  entry. When one check finds more than three changes, there is one notification for all of
+  them. What was removed is only listed.
+- Everything is then in the list of the **Watch** view and in `watch.log`.
+
+**Who reports when:**
+
+| LaunchKeeper | Reported by |
+|---|---|
+| closed | the service |
+| open, watch **on** | the app — the service only moves its reference on |
+| open, watch **off** | the service; what you changed in LaunchKeeper yourself it lists as “by LaunchKeeper” and does not notify |
+
+**What it does not see:** the service does not read macOS's list of background tasks — macOS
+would ask for Touch ID, out of nowhere, for a program without a window. It also checks no
+signatures and opens nothing in your folders (a shell startup file that sources a file from
+Documents is named, but the sourced file is not read). An entry that exists only in the
+background tasks is therefore noticed when LaunchKeeper next reads the inventory. Launch agents,
+daemons, helper tools, extensions, login hooks, cron and the shell startup files it does see.
+
+**Turning it off** forgets the reference: what changes while nobody was asked to look is not
+reported later.
+
+The state is shown in Settings (**State**, **Last checked**, **The service's last
+notification**) and, when turned on, in a line of the Watch view (“While the app is closed: …”).
+
 ## Next
 
 - [Chapter 8 — Quarantine and ways back](08-quarantine-and-undo.md)

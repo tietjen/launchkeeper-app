@@ -46,11 +46,21 @@ final class LedgerServiceControl: LedgerServiceControlling {
 /// Settings section "App-Protokoll": turns the service on and off and says how it is doing.
 struct LedgerServiceSettingsSection: View {
     @Environment(LedgerServiceModel.self) private var service
+    @Environment(BackgroundWatchModel.self) private var background
 
     var body: some View {
         Section("App-Protokoll") {
             Toggle("Protokoll im Hintergrund führen",
-                   isOn: Binding(get: { service.isOn }, set: { on in Task { await service.set(on) } }))
+                   isOn: Binding(get: { service.isOn }, set: { on in
+                       Task {
+                           await service.set(on)
+                           // Nobody watches without the service: its reference goes,
+                           // so a later start does not report what happened in between.
+                           // (Only when it really went off — a failed attempt
+                           // leaves the service running and its reference in use.)
+                           if !on && !service.isOn { background.serviceTurnedOff() }
+                       }
+                   }))
                 .disabled(service.registration == .unavailable)
             LabeledContent("Zustand", value: LedgerServiceText.state(service.condition))
             if service.condition == .running || service.condition.isOutdated, let status = service.status {
@@ -84,6 +94,88 @@ struct LedgerServiceSettingsSection: View {
             if let error = service.lastError { Text(error).foregroundStyle(.red).font(.callout) }
         }
         .onAppear { service.refresh() }
+    }
+}
+
+/// Settings section "Beobachtung bei geschlossener App": the service's
+/// autostart watch — its switch and what it says about itself.
+struct BackgroundWatchSettingsSection: View {
+    @Environment(LedgerServiceModel.self) private var service
+    @Environment(BackgroundWatchModel.self) private var background
+
+    var body: some View {
+        Section("Beobachtung bei geschlossener App") {
+            Toggle("Auch beobachten, wenn LaunchKeeper geschlossen ist",
+                   isOn: Binding(get: { background.settings.background }, set: { on in
+                       background.setBackground(on)
+                       guard on else { return }
+                       // The service shows notifications with the app's permission
+                       // and never asks itself — so the app asks now, and hands
+                       // over its "Mitteilung" switch.
+                       WatchNotifier.requestPermission()
+                       background.setNotify(UserDefaults.standard.bool(forKey: WatchSettings.notify))
+                   }))
+                .disabled(!service.isOn && !background.settings.background)
+            if !service.isOn {
+                Text("Das übernimmt der Dienst aus dem Abschnitt „App-Protokoll“ — schalte dort „Protokoll im Hintergrund führen“ ein.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            LabeledContent("Zustand", value: BackgroundWatchText.state(background.condition))
+            if background.settings.background, let status = background.status, background.condition != .noService {
+                if let last = status.lastCheck {
+                    LabeledContent("Zuletzt geprüft") {
+                        Text(status.entries.map { String(localized: "\(AppsText.date(last)) — Einträge im Vergleichsstand: \($0)") }
+                             ?? AppsText.date(last))
+                    }
+                }
+                if let outcome = status.notifications {
+                    LabeledContent("Letzte Mitteilung des Dienstes", value: BackgroundWatchText.notification(outcome))
+                }
+                if !status.fileEvents {
+                    Text("Dateiereignisse stehen dem Dienst nicht zur Verfügung — er prüft nur alle 30 Minuten.")
+                        .font(.callout).foregroundStyle(.orange)
+                }
+                if let failure = status.lastFailure {
+                    Text("Der Vergleichsstand ließ sich nicht speichern: \(failure)").font(.callout).foregroundStyle(.orange)
+                }
+            }
+            Text("Der Dienst merkt sich den Stand der Autostart-Einträge auf der Platte und vergleicht ihn bei jeder Änderung an einer Autostart-Stelle, alle 30 Minuten und nach jeder Anmeldung — auch was installiert wurde, während du abgemeldet warst, fällt so auf. Neues und Geändertes meldet er als Mitteilung von LaunchKeeper; ein Klick öffnet den Eintrag (bei mehr als drei Änderungen auf einmal gibt es eine Mitteilung für alle, sie öffnet die Ansicht Beobachtung). Solange LaunchKeepers eigene Beobachtung läuft, überlässt er ihr das Melden. Er sieht etwas weniger als die App: Die Liste der Anmeldeobjekte von macOS (Hintergrundaufgaben) liest er nicht, weil macOS dafür nach Touch ID fragen würde, und er prüft keine Signaturen und öffnet nichts in deinen Ordnern.")
+                .font(.callout).foregroundStyle(.secondary)
+            if let error = background.lastError { Text(error).foregroundStyle(.red).font(.callout) }
+        }
+        // While the section is shown: the service answers a switch a
+        // moment later, and its state must not stand still until then.
+        .task {
+            while !Task.isCancelled {
+                background.refresh()
+                try? await Task.sleep(for: .seconds(3))
+            }
+        }
+    }
+}
+
+/// The background watch's states in words.
+enum BackgroundWatchText {
+    /// One line for Settings and the watch view.
+    static func state(_ condition: BackgroundWatchModel.Condition) -> String {
+        switch condition {
+        case .off: return String(localized: "aus")
+        case .noService: return String(localized: "eingeschaltet, aber es läuft kein Dienst")
+        case .starting: return String(localized: "eingeschaltet — der Dienst liest das erste Inventar")
+        case .skipped(let reason): return String(localized: "letzte Prüfung unvollständig, nicht verglichen: \(reason)")
+        case .following: return String(localized: "bereit — gerade meldet LaunchKeepers eigene Beobachtung")
+        case .watching: return String(localized: "beobachtet")
+        }
+    }
+
+    /// What became of the service's last notification, from its status code.
+    static func notification(_ outcome: String) -> String {
+        switch outcome {
+        case "handed-over": return String(localized: "an macOS übergeben")
+        case "not-allowed": return String(localized: "nicht gesendet: macOS erlaubt LaunchKeeper keine Mitteilungen")
+        case "no-bundle": return String(localized: "nicht verfügbar (kein App-Bundle)")
+        default: return String(localized: "von macOS abgelehnt: \(outcome)")
+        }
     }
 }
 

@@ -40,6 +40,8 @@ struct LaunchKeeperApp: App {
     @State private var apps = AppsModel()
     /// The per-user ledger service (ledger project, Phase 2).
     @State private var ledgerService = LedgerServiceModel(control: LedgerServiceControl())
+    /// The service's autostart watch (v2 Phase 6): its switch and state.
+    @State private var backgroundWatch: BackgroundWatchModel
     /// Quarantine entries shared with the CLI.
     @State private var quarantine: QuarantineModel = {
         let model = QuarantineModel()
@@ -66,7 +68,11 @@ struct LaunchKeeperApp: App {
         store.selection = .overview
         // Fresh BTM dumps through the helper, without Touch ID, when it is set up.
         store.quietBTMReader = { HelperClient.readBTM() }
-        let watch = WatchModel(store: store)
+        // The app tells the service that it runs and whether its own watch
+        // is on; the service then leaves the reporting to the app.
+        let watch = WatchModel(store: store, presence: AutostartWatchStore())
+        let backgroundWatch = BackgroundWatchModel()
+        _backgroundWatch = State(initialValue: backgroundWatch)
         let router = EntryRouter(store: store)
         let notifier = WatchNotifier(router: router) { UserDefaults.standard.bool(forKey: WatchSettings.notify) }
         watch.notifier = notifier
@@ -82,7 +88,7 @@ struct LaunchKeeperApp: App {
         let tour = TourModel()
         tour.bringMainWindowToFront = { router.bringToFront() }
         _tour = State(initialValue: tour)
-        watchController = WatchController(watch: watch)
+        watchController = WatchController(watch: watch, background: backgroundWatch)
     }
 
     var body: some Scene {
@@ -99,6 +105,7 @@ struct LaunchKeeperApp: App {
                 .environment(leftovers)
                 .environment(apps)
                 .environment(ledgerService)
+                .environment(backgroundWatch)
                 .environment(quarantine)
                 .environment(history)
                 .environment(helper)
@@ -137,7 +144,7 @@ struct LaunchKeeperApp: App {
         }
         // ⌘, — the privileged helper's state and controls.
         Settings {
-            HelperSettingsView(updater: updater.updater).environment(helper).environment(ledgerService).environment(history).environment(quarantine).environment(loginItem).environment(notifier)
+            HelperSettingsView(updater: updater.updater).environment(helper).environment(ledgerService).environment(backgroundWatch).environment(history).environment(quarantine).environment(loginItem).environment(notifier)
                 .environment(tour).environment(helpRouter)
         }
         // While the watch is on: an eye in the menu bar, also with no window open.

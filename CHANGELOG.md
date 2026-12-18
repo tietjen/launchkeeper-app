@@ -5,6 +5,43 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.9.0] — 2026-12-18
+
+Needs LaunchKeeperKit 0.19.0. The helper stays at 0.3.0; the service
+(`LaunchKeeperAgent`) is 0.2.0 — the app restarts a running 0.1.0 at launch.
+
+### Added
+- **The watch while LaunchKeeper is closed.** Settings › Watch while the
+  app is closed › **Also watch while LaunchKeeper is closed** lets the
+  per-user service (the one that keeps the app ledger) look for new and
+  changed autostart entries: whenever an autostart location is written,
+  every 30 minutes, and at every login — what was installed while you were
+  logged out is noticed, too. It reports as a notification from
+  LaunchKeeper; a click opens the entry. Off by default; needs the service
+  (Settings › App ledger).
+- While LaunchKeeper's own watch runs, the service leaves the reporting to
+  it. What LaunchKeeper changed itself is listed, not notified — also by
+  the service.
+- The watch view lists what the service noted while the app was closed
+  (taken in when the app comes to the front) and says who watches once the
+  app is closed.
+
+### Fixed
+- **A queue with many app leftovers seemed to hang** ("Plan wird für alle
+  Einträge berechnet …", then a run that did not move): for every item the
+  engine measured the leftovers of every app, twice. With kit 0.19.0 an
+  item looks at its own app only.
+
+### Safety
+- The service's watch never reads macOS's Background Task Management — it
+  would make macOS ask for Touch ID out of nowhere — checks no signatures
+  and opens nothing in your folders. It therefore sees a little less than
+  the app's own watch.
+- It takes exactly one thing from outside: two switches the app writes
+  into `~/Library/Application Support/launchkeeper/watch/settings.json`.
+  It never asks for the notification permission itself; it uses the one
+  you gave LaunchKeeper.
+
 ## [1.8.0] — 2026-12-18
 
 Needs LaunchKeeperKit 0.18.0. The helper stays at 0.3.0; new: the ledger

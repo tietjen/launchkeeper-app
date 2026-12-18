@@ -119,6 +119,10 @@ Requirements: macOS 14+, Swift 6 (Xcode 16+).
   `SMAppService.agent`, off by default) keeps one record per app up to date while the app is
   closed — what belongs to it, since when, and what a deleted app left behind. No privileges, no
   interface; it writes only `~/Library/Application Support/launchkeeper/ledger`.
+- Watch while the app is closed (1.9, kit 0.19): the same service can watch the autostart
+  locations (opt-in). Its reference inventory is kept on disk, so changes made while logged out
+  are reported at the next login. No Background Task Management (it would ask for Touch ID), no
+  signature checks; it steps back while the app's own watch runs.
 - Coming: Sparkle updates.
 
 ## Conventions

@@ -7,7 +7,7 @@ import Foundation
 // instead — for changes that land in the kit first.
 let kit: Package.Dependency = ProcessInfo.processInfo.environment["LAUNCHKEEPER_KIT_PATH"]
     .map { .package(path: $0) }
-    ?? .package(url: "https://github.com/tietjen/launchkeeper", from: "0.18.0")
+    ?? .package(url: "https://github.com/tietjen/launchkeeper", from: "0.19.0")
 
 let package = Package(
     name: "launchkeeper-app",
@@ -63,7 +63,7 @@ let package = Package(
         // LedgerAgent in a process of its own, no privileges, no interface.
         .executableTarget(
             name: "LaunchKeeperAgent",
-            dependencies: ["HelperShared", .product(name: "LaunchKeeperKit", package: "launchkeeper")],
+            dependencies: ["AppCore", "HelperShared", .product(name: "LaunchKeeperKit", package: "launchkeeper")],
             path: "Sources/Agent",
             exclude: ["Info.plist"],
             linkerSettings: [.unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",

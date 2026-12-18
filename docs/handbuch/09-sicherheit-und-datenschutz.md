@@ -156,9 +156,16 @@ Seit 1.8, und nur wenn du ihn einschaltest (Einstellungen › App-Protokoll). Er
 kleines Programm in der App, `LaunchKeeperAgent`, und hat mit dem Hilfsprogramm nichts zu tun:
 
 - **Er läuft als du, nie als root.** Mit Administratorrechten gestartet, beendet er sich sofort.
-- **Er nimmt nichts entgegen.** Keine Verbindung zur App, kein Netzwerk, keine Befehle, keine
-  Einstellungsdatei. Die App schaltet ihn über macOS ein und aus und liest, was er schreibt —
-  mehr Berührung gibt es nicht.
+- **Er nimmt fast nichts entgegen.** Keine Verbindung zur App, kein Netzwerk, keine Befehle. Die
+  App schaltet ihn über macOS ein und aus und liest, was er schreibt. Seit 1.9 liest er genau
+  eine Datei, die die App schreibt: zwei Schalter für die Beobachtung bei geschlossener App
+  (`watch/settings.json`: beobachten ja/nein, Mitteilungen ja/nein). Mehr als diese zwei
+  Schalter kann die Datei nicht bewirken.
+- **Beobachtet er (seit 1.9, nur wenn eingeschaltet), liest er zusätzlich die
+  Autostart-Stellen** — dieselben wie die App, aber ohne die Hintergrundaufgaben von macOS (das
+  würde eine Touch-ID-Abfrage auslösen), ohne Signaturprüfung und ohne eine Datei in deinen
+  Ordnern zu öffnen. Mitteilungen zeigt er mit der Erlaubnis, die du LaunchKeeper gegeben hast;
+  er fragt nie selbst. Einzelheiten in [Kapitel 7](07-beobachtung.md#beobachten-wenn-launchkeeper-geschlossen-ist).
 - **Er liest nur, wo Apps ihre Dinge ablegen:** die Programmordner und die Ordner der Library,
   nach Namen; dazu die Beschreibungen der Hintergrunddienste. Dokumente, Schreibtisch, Downloads,
   Bilder, Musik, Filme, iCloud Drive, andere Cloud-Speicher und externe Laufwerke liest er nie.
@@ -234,6 +241,7 @@ Die Kommandozeile `launchkeeper` enthält selbst keinen Netzwerkcode.
 | `~/Library/Logs/launchkeeper/watch.log` | was die Beobachtung bemerkt hat ([Kapitel 7](07-beobachtung.md)) |
 | `~/Library/Application Support/launchkeeper/` | deine Quarantäne, Sicherungen, Kopien von Konfigurationsdateien |
 | `/Library/Application Support/launchkeeper/` | dasselbe für das Hilfsprogramm (root) |
+| `~/Library/Application Support/launchkeeper/watch/` | die Beobachtung bei geschlossener App (seit 1.9): der Vergleichsstand der Autostart-Einträge, die zwei Schalter, der Stand des Dienstes und der Vermerk „LaunchKeeper läuft“. Nur für dich lesbar (0700/0600), wird nie gesendet |
 | `~/Library/Application Support/launchkeeper/ledger/` | das App-Protokoll (seit 1.8): je App eine Datei mit dem, was zu ihr gehört, und seit wann; dazu der Stand des Dienstes. Nur für dich lesbar (0700/0600), wird nie gesendet |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/queue.json` | die Warteschlange, nur für dich lesbar |
 | `~/Library/Application Support/de.paranoidsecurity.LaunchKeeper/seen.json` | welche Einträge du schon gesehen hast — für „Neu seit letztem Blick“ (seit 1.6): nur die Schlüssel der Einträge und der Zeitpunkt; nur für dich lesbar angelegt (0600, Ordner 0700), wird nie gesendet |
