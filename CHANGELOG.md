@@ -5,6 +5,44 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.10.0] — 2026-12-23
+
+Needs LaunchKeeperKit 0.20.2. Helper (0.3.0) and service (0.2.0) are
+unchanged.
+
+### Added
+- **Apps: which apps have a newer version.** "Nach Updates suchen" in the
+  toolbar of the Apps view asks each app's update source — the vendor's
+  Sparkle feed, the Mac App Store, Homebrew — whether a newer version
+  exists. A row with a newer version carries "Update"; "Nur Apps mit
+  Update" filters; a line above the list sums up the check.
+- **The pre-check.** The detail's new "Update" section shows installed →
+  offered version, the source, how to install the update (in the app, in
+  the App Store, or the Homebrew command to copy), the date and a link to
+  the release notes — and whether the update could be verified before it
+  replaces the app (HTTPS, an update key in the installed app, a signature
+  or checksum for the download), with the reasons when it could not.
+- **Overview:** a tile "Updates" under "Zu tun" — only after a check the
+  user started, and only when it found something.
+- Help and manual (chapter 3 "Updates anderer Apps", chapter 9 "Was den
+  Mac verlässt").
+
+### Safety
+- **Asked only on a click.** The check tells every vendor that its app is
+  installed here, so it never runs by itself. The first click shows how
+  many apps and lists every address that would be asked. Where an app's updates
+  come from, and who would be asked, is read locally and shown before
+  any request.
+- **Display only.** Nothing is downloaded, nothing is replaced.
+- An answer counts only while the app's local facts are the ones that
+  were asked about (path, identifier, version, build, feed, cask
+  version): after an update or a replaced bundle the old notice does not
+  stick. What is asked is exactly what the explanation showed.
+- A release-notes link is opened only for HTTPS and a plain public host
+  name; the host is shown as text, never as markup.
+- Links from a feed are opened only when they are HTTPS; the store link
+  only when it is the App Store's own scheme and host.
+
 ## [1.9.0] — 2026-12-18
 
 Needs LaunchKeeperKit 0.19.0. The helper stays at 0.3.0; the service

@@ -216,6 +216,7 @@ in [chapter 5](05-changing-entries.md#app-leftovers-and-full-disk-access).
 | Overview, inventory, “New since last look”, views, watch, queue | **no**, everything is local |
 | Notifications | no — they go to macOS's Notification Center |
 | Checking for updates | yes: to GitHub, where the update catalog of the latest version is kept. By default LaunchKeeper checks by itself; switch it off under Settings › **Updates** › **Check for updates automatically**. **Check for Updates …** in the app menu checks when you choose it |
+| Checking other apps for updates (*Apps* view, since 1.10) | yes, **only on your click**: to each vendor's update feed, to Apple (the identifiers of your App Store apps and the store's country) and to `formulae.brew.sh` (the names of your casks). Every address learns that the app is installed here — including one a feed redirects to. Before the first check it says who would be asked. Nothing is downloaded; answers are capped at 16 MiB, redirects away from HTTPS or into your local network are refused |
 | Hash for VirusTotal | **no** — **Copy hash** only puts the SHA-256 checksum on the clipboard. Whether you paste it into VirusTotal is up to you |
 | Manual | only if you click the link to the manual in the help — it opens GitHub in the browser |
 | Telemetry, crash reports, usage statistics | **do not exist** |
@@ -224,7 +225,10 @@ Every update is signed and is checked against LaunchKeeper's signing key before 
 The helper comes with the update and starts in the new version after one minute of idle time;
 until then, the app runs nothing through an older version.
 
-The `launchkeeper` command line contains no network code itself.
+The `launchkeeper` command line reaches the network with one command only: `launchkeeper
+updates` (since kit 0.20) asks the same questions as **Check for updates** in the *Apps* view;
+`launchkeeper updates --offline` shows beforehand who would be asked. All other commands work
+locally only.
 
 ## Where things are kept
 

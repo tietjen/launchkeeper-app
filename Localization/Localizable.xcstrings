@@ -689,6 +689,22 @@
         }
       }
     },
+    "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. LaunchKeeper lädt dabei nichts herunter und ändert nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. LaunchKeeper lädt dabei nichts herunter und ändert nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Check for updates** in the toolbar of “Apps” asks each app's update source — the vendor's feed (Sparkle), the App Store or Homebrew — whether there is a newer version. The app's row then carries **Update**; on the right it says where it would come from, how you install it and whether it **could be verified before it replaces the app**. The check runs only on your click: every address that is asked learns that the app is installed here. LaunchKeeper downloads nothing and changes nothing."
+          }
+        }
+      }
+    },
     ", zuletzt geprüft %@": {
       "localizations": {
         "de": {
@@ -913,6 +929,22 @@
         }
       }
     },
+    "Adressen, die gefragt würden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adressen, die gefragt würden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Addresses that would be asked"
+          }
+        }
+      }
+    },
     "Aktion": {
       "localizations": {
         "de": {
@@ -989,6 +1021,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enable restores the previous state."
+          }
+        }
+      }
+    },
+    "Aktualisieren: in der App selbst — öffne sie und wähle dort „Nach Updates suchen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren: in der App selbst — öffne sie und wähle dort „Nach Updates suchen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To update: in the app itself — open it and choose “Check for Updates” there."
+          }
+        }
+      }
+    },
+    "Aktualisieren: mit Homebrew im Terminal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren: mit Homebrew im Terminal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To update: with Homebrew in the Terminal."
+          }
+        }
+      }
+    },
+    "Aktualisieren: über den App Store.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren: über den App Store."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To update: through the App Store."
+          }
+        }
+      }
+    },
+    "Aktuell: Die Quelle bietet nichts Neueres an.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuell: Die Quelle bietet nichts Neueres an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current: the source offers nothing newer."
           }
         }
       }
@@ -1633,6 +1729,22 @@
         }
       }
     },
+    "App Store (iPhone- oder iPad-App)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store (iPhone- oder iPad-App)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store (iPhone or iPad app)"
+          }
+        }
+      }
+    },
     "App ohne Installationsbeleg": {
       "localizations": {
         "de": {
@@ -1837,6 +1949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apps"
+          }
+        }
+      }
+    },
+    "Apps mit einer neueren Version, geprüft %@. „Apps“ zeigt, woher sie käme und ob sie sich prüfen ließe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps mit einer neueren Version, geprüft %@. „Apps“ zeigt, woher sie käme und ob sie sich prüfen ließe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps with a newer version, checked %@. “Apps” shows where it would come from and whether it could be verified."
           }
         }
       }
@@ -3425,6 +3553,38 @@
         }
       }
     },
+    "Der App Store prüft und installiert seine Updates selbst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der App Store prüft und installiert seine Updates selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The App Store verifies and installs its own updates."
+          }
+        }
+      }
+    },
+    "Der Cask nennt keine Prüfsumme für den Download.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Cask nennt keine Prüfsumme für den Download."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cask states no checksum for the download."
+          }
+        }
+      }
+    },
     "Der Dienst hinter den Hintergrundaufgaben von macOS prüft nach längerer Ruhe beim ersten Abfragen alle registrierten Programme neu. Danach geht es in Sekunden.": {
       "localizations": {
         "de": {
@@ -3473,6 +3633,22 @@
         }
       }
     },
+    "Der Download kommt nicht über eine sichere Verbindung (HTTPS).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download kommt nicht über eine sichere Verbindung (HTTPS)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download does not come over a secure connection (HTTPS)."
+          }
+        }
+      }
+    },
     "Der Eintrag ist im aktuellen Inventar nicht (mehr) vorhanden.": {
       "localizations": {
         "de": {
@@ -3517,6 +3693,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "The entry points to a program or file that no longer exists — usually a leftover from an uninstalled app. It no longer starts anything useful; the detail column says what is missing and usually offers to remove it — with a way back the plan names beforehand."
+          }
+        }
+      }
+    },
+    "Der Feed kommt nicht über eine sichere Verbindung (HTTPS): Unterwegs könnte jemand ein Update verstecken oder unterschieben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Feed kommt nicht über eine sichere Verbindung (HTTPS): Unterwegs könnte jemand ein Update verstecken oder unterschieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The feed does not come over a secure connection (HTTPS): someone on the way could hide or forge an update."
+          }
+        }
+      }
+    },
+    "Der Feed nennt keine Signatur für den Download.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Feed nennt keine Signatur für den Download."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The feed names no signature for the download."
+          }
+        }
+      }
+    },
+    "Der Feed nennt keinen Download.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Feed nennt keinen Download."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The feed names no download."
           }
         }
       }
@@ -3725,6 +3949,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Views"
+          }
+        }
+      }
+    },
+    "Die App aktualisiert sich auch selbst. Homebrews Eintrag hinkt dann hinterher — vielleicht ist sie schon neuer, als Homebrew weiß.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App aktualisiert sich auch selbst. Homebrews Eintrag hinkt dann hinterher — vielleicht ist sie schon neuer, als Homebrew weiß."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app also updates itself. Homebrew's record then lags behind — it may already be newer than Homebrew knows."
+          }
+        }
+      }
+    },
+    "Die App hat sich seit der letzten Prüfung geändert — „Apps neu lesen“ und erneut suchen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App hat sich seit der letzten Prüfung geändert — „Apps neu lesen“ und erneut suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app has changed since the last check — “Read apps again” and check once more."
           }
         }
       }
@@ -4157,6 +4413,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The saved queue could not be read (probably written by a newer version)."
+          }
+        }
+      }
+    },
+    "Die installierte App enthält keinen Update-Schlüssel, gegen den sich ein Download prüfen ließe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die installierte App enthält keinen Update-Schlüssel, gegen den sich ein Download prüfen ließe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The installed app carries no update key a download could be verified against."
           }
         }
       }
@@ -5441,6 +5713,22 @@
         }
       }
     },
+    "Feed des Herstellers (Sparkle)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed des Herstellers (Sparkle)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vendor's feed (Sparkle)"
+          }
+        }
+      }
+    },
     "Fehlen": {
       "localizations": {
         "de": {
@@ -5597,6 +5885,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Full Disk Access: LaunchKeeper can also move the leftovers of deleted apps in ~/Library/Containers."
+          }
+        }
+      }
+    },
+    "Frage die Update-Quellen von %lld Apps …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage die Update-Quellen von %lld Apps …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking the update sources of %lld apps …"
           }
         }
       }
@@ -5777,6 +6081,38 @@
         }
       }
     },
+    "Gefragt wurde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefragt wurde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked"
+          }
+        }
+      }
+    },
+    "Gefragt würde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefragt würde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Would be asked"
+          }
+        }
+      }
+    },
     "Geht so nicht: %@ ist gesperrt (Schutzattribut) — erst entsperren.": {
       "localizations": {
         "de": {
@@ -5933,6 +6269,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scheduled wake or power-on"
+          }
+        }
+      }
+    },
+    "Geprüft %@: %lld mit Update, %lld aktuell, %lld ohne Antwort, %lld ohne bekannte Quelle. Nichts wurde heruntergeladen oder geändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft %@: %lld mit Update, %lld aktuell, %lld ohne Antwort, %lld ohne bekannte Quelle. Nichts wurde heruntergeladen oder geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %@: %lld with an update, %lld current, %lld without an answer, %lld without a known source. Nothing was downloaded or changed."
           }
         }
       }
@@ -6577,6 +6929,38 @@
         }
       }
     },
+    "Homebrew": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "Homebrew (Cask %@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew (Cask %@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew (cask %@)"
+          }
+        }
+      }
+    },
     "Häufige Fragen": {
       "localizations": {
         "de": {
@@ -6589,6 +6973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frequently Asked Questions"
+          }
+        }
+      }
+    },
+    "Im App Store zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im App Store zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in the App Store"
           }
         }
       }
@@ -7473,6 +7873,38 @@
         }
       }
     },
+    "Keine bekannte Update-Quelle: Die App hat keinen Sparkle-Feed, stammt nicht aus dem App Store und wurde nicht mit Homebrew installiert. LaunchKeeper fragt für sie nirgends nach.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine bekannte Update-Quelle: Die App hat keinen Sparkle-Feed, stammt nicht aus dem App Store und wurde nicht mit Homebrew installiert. LaunchKeeper fragt für sie nirgends nach."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No known update source: the app has no Sparkle feed, is not from the App Store and was not installed with Homebrew. LaunchKeeper asks nowhere about it."
+          }
+        }
+      }
+    },
+    "Keine brauchbare Antwort der Quelle.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine brauchbare Antwort der Quelle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No usable answer from the source."
+          }
+        }
+      }
+    },
     "Keine neuen Einträge, nichts Verwaistes, keine offenen Aufträge, nichts Fälliges in der Quarantäne.": {
       "localizations": {
         "de": {
@@ -7773,6 +8205,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quit LaunchKeeper"
+          }
+        }
+      }
+    },
+    "LaunchKeeper fragt die unten stehenden Adressen (%lld), ob es für deine Apps mit bekannter Update-Quelle (%lld) eine neuere Version gibt. Jede Adresse erfährt dabei, dass die App auf einem Mac mit deiner IP-Adresse installiert ist; Apple bekommt die Kennungen deiner App-Store-Apps in einer Anfrage. Leitet eine Adresse weiter, erfährt es auch das Ziel. Apps ohne bekannte Quelle (%lld) werden nirgends angefragt. Es wird nichts heruntergeladen und nichts geändert. Die Prüfung läuft nur, wenn du sie startest.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper fragt die unten stehenden Adressen (%lld), ob es für deine Apps mit bekannter Update-Quelle (%lld) eine neuere Version gibt. Jede Adresse erfährt dabei, dass die App auf einem Mac mit deiner IP-Adresse installiert ist; Apple bekommt die Kennungen deiner App-Store-Apps in einer Anfrage. Leitet eine Adresse weiter, erfährt es auch das Ziel. Apps ohne bekannte Quelle (%lld) werden nirgends angefragt. Es wird nichts heruntergeladen und nichts geändert. Die Prüfung läuft nur, wenn du sie startest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper asks the addresses below (%1$lld) whether there is a newer version of your apps with a known update source (%2$lld). Each address learns that the app is installed on a Mac with your IP address; Apple receives the identifiers of your App Store apps in one request. If an address redirects, the target learns it too. Apps without a known source (%3$lld) are not asked about anywhere. Nothing is downloaded and nothing is changed. The check runs only when you start it."
           }
         }
       }
@@ -8161,6 +8609,22 @@
         }
       }
     },
+    "Lese, woher die Updates dieser App kommen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lese, woher die Updates dieser App kommen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading where this app's updates come from …"
+          }
+        }
+      }
+    },
     "Letzte Mitteilung des Dienstes": {
       "localizations": {
         "de": {
@@ -8349,6 +8813,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deletes the orphaned launch file; a backup is made first."
+          }
+        }
+      }
+    },
+    "Mac App Store": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac App Store"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac App Store"
           }
         }
       }
@@ -8689,6 +9169,38 @@
         }
       }
     },
+    "Nach Updates suchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Updates suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates"
+          }
+        }
+      }
+    },
+    "Nach Updates suchen — fragt die Update-Quellen der Apps (Feed des Herstellers, App Store, Homebrew), ob es eine neuere Version gibt. Lädt nichts herunter und ändert nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Updates suchen — fragt die Update-Quellen der Apps (Feed des Herstellers, App Store, Homebrew), ob es eine neuere Version gibt. Lädt nichts herunter und ändert nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates — asks the apps' update sources (vendor's feed, App Store, Homebrew) whether there is a newer version. Downloads nothing and changes nothing."
+          }
+        }
+      }
+    },
     "Nach Updates suchen …": {
       "localizations": {
         "de": {
@@ -8701,6 +9213,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check for Updates …"
+          }
+        }
+      }
+    },
+    "Nach Updates suchen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Updates suchen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates?"
           }
         }
       }
@@ -9073,6 +9601,22 @@
         }
       }
     },
+    "Nicht prüfbar: Dieses Update ließe sich nicht prüfen, bevor es die App ersetzt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht prüfbar: Dieses Update ließe sich nicht prüfen, bevor es die App ersetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not verifiable: this update could not be verified before it replaces the app."
+          }
+        }
+      }
+    },
     "Nicht sicher zuzuordnen": {
       "localizations": {
         "de": {
@@ -9377,6 +9921,22 @@
         }
       }
     },
+    "Noch nicht geprüft. „Nach Updates suchen“ in der Symbolleiste fragt die Quellen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht geprüft. „Nach Updates suchen“ in der Symbolleiste fragt die Quellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked yet. “Check for updates” in the toolbar asks the sources."
+          }
+        }
+      }
+    },
     "Noch nichts bemerkt": {
       "localizations": {
         "de": {
@@ -9453,6 +10013,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only actions that pass the same check as the command line are offered. Entries from Apple and everything under /System stay untouched."
+          }
+        }
+      }
+    },
+    "Nur Apps mit Update": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Apps mit Update"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only apps with an update"
+          }
+        }
+      }
+    },
+    "Nur Apps mit Update — zeigt nur Apps, für die die letzte Prüfung eine neuere Version gefunden hat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Apps mit Update — zeigt nur Apps, für die die letzte Prüfung eine neuere Version gefunden hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only apps with an update — shows only apps for which the last check found a newer version."
           }
         }
       }
@@ -10801,6 +11393,22 @@
         }
       }
     },
+    "Seitdem dazugekommen oder geändert und noch nicht geprüft: %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seitdem dazugekommen oder geändert und noch nicht geprüft: %lld."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added or changed since then and not checked yet: %lld."
+          }
+        }
+      }
+    },
     "Selbsttest: welche Quellen antworten": {
       "localizations": {
         "de": {
@@ -11329,6 +11937,22 @@
         }
       }
     },
+    "Suchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        }
+      }
+    },
     "System- und Kernel-Erweiterungen": {
       "localizations": {
         "de": {
@@ -11761,6 +12385,38 @@
         }
       }
     },
+    "Update": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Update von %@ auf %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update von %@ auf %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update from %@ to %@"
+          }
+        }
+      }
+    },
     "Updates": {
       "localizations": {
         "de": {
@@ -11773,6 +12429,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Updates"
+          }
+        }
+      }
+    },
+    "Updates anderer Apps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates anderer Apps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates of other apps"
           }
         }
       }
@@ -12033,6 +12705,22 @@
         }
       }
     },
+    "Veröffentlicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veröffentlicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Published"
+          }
+        }
+      }
+    },
     "Vollständig neu einlesen": {
       "localizations": {
         "de": {
@@ -12141,6 +12829,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Present, but doesn't start."
+          }
+        }
+      }
+    },
+    "Vorprüfung bestanden: Dieses Update ließe sich prüfen, bevor es die App ersetzt — sichere Verbindung, Schlüssel in der installierten App, Signatur oder Prüfsumme für den Download. Heruntergeladen und geprüft wurde noch nichts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorprüfung bestanden: Dieses Update ließe sich prüfen, bevor es die App ersetzt — sichere Verbindung, Schlüssel in der installierten App, Signatur oder Prüfsumme für den Download. Heruntergeladen und geprüft wurde noch nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-check passed: this update could be verified before it replaces the app — secure connection, a key in the installed app, a signature or checksum for the download. Nothing has been downloaded or verified yet."
           }
         }
       }
@@ -12445,6 +13149,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "What does “Orphaned” mean?"
+          }
+        }
+      }
+    },
+    "Was ist neu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist neu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new"
           }
         }
       }

@@ -38,6 +38,8 @@ struct LaunchKeeperApp: App {
     @State private var leftovers = LeftoversModel(sources: { LivePresence.sources() })
     /// The installed apps with their ledgers (kit 0.17).
     @State private var apps = AppsModel()
+    /// Which apps have a newer version (kit 0.20) — asked only on a click.
+    @State private var updates = UpdatesModel()
     /// The per-user ledger service (ledger project, Phase 2).
     @State private var ledgerService = LedgerServiceModel(control: LedgerServiceControl())
     /// The service's autostart watch (v2 Phase 6): its switch and state.
@@ -104,6 +106,7 @@ struct LaunchKeeperApp: App {
                 .modifier(RegisterWindowOpener(router: router))
                 .environment(leftovers)
                 .environment(apps)
+                .environment(updates)
                 .environment(ledgerService)
                 .environment(backgroundWatch)
                 .environment(quarantine)

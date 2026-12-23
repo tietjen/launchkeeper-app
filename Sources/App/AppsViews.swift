@@ -18,6 +18,9 @@ struct AppsPane: View {
     @Environment(AppsModel.self) private var model
     @Environment(InventoryStore.self) private var store
     @Environment(LedgerServiceModel.self) private var service
+    @Environment(UpdatesModel.self) private var updates
+    /// Shows what the first update check would ask.
+    @State private var askingUpdates = false
 
     /// What a new grouping depends on: a new scan, or the Apple toggle.
     private struct GroupingKey: Equatable {
@@ -34,9 +37,10 @@ struct AppsPane: View {
                     Text("Lese die installierten Apps und ihre Signaturen …").foregroundStyle(.secondary)
                 }
             } else {
-                let installed = model.installed
-                let others = model.others
-                let removed = model.removedRows
+                let installed = model.installed.filter { !updates.onlyAvailable || updates.hasUpdate($0.app) }
+                // "Only apps with an update" means only those: rows without an installed app have none.
+                let others = updates.onlyAvailable ? [] : model.others
+                let removed = updates.onlyAvailable ? [] : model.removedRows
                 let ambiguous = model.ambiguousNames
                 List(selection: $model.selection) {
                     Section {
@@ -49,13 +53,17 @@ struct AppsPane: View {
                                 .font(.callout).foregroundStyle(.secondary)
                         }
                     }
+                    if updates.isChecking || updates.checkedAt != nil {
+                        Section { UpdateSummaryRow() }
+                    }
                     if installed.isEmpty && others.isEmpty && removed.isEmpty {
                         Text("Nichts passt zur Suche oder zum Filter.").foregroundStyle(.secondary)
                     }
                     if !installed.isEmpty {
                         Section("Installiert (\(installed.count))") {
                             ForEach(installed) { group in
-                                AppRow(group: group, showPath: ambiguous.contains(group.name.lowercased()))
+                                AppRow(group: group, showPath: ambiguous.contains(group.name.lowercased()),
+                                       update: updates.status(for: group.app))
                                     .tag(group.id)
                             }
                         }
@@ -75,13 +83,18 @@ struct AppsPane: View {
             }
         }
         .toolbar {
+            UpdateToolbarItems(asking: $askingUpdates)
             Toggle(isOn: $model.onlyWithEntries) { Label("Nur Apps, die etwas starten", systemImage: "bolt") }
                 .help("Nur Apps, die etwas starten — blendet Apps aus, in deren Namen nichts automatisch startet.")
             Button { Task { await model.reload() } } label: { Label("Apps neu lesen", systemImage: "arrow.clockwise") }
                 .disabled(model.isLoading)
                 .help("Apps neu lesen — liest die Programmordner und die Signaturen erneut; das Inventar liest „Neu einlesen“ weiter links (⌘R).")
         }
+        .sheet(isPresented: $askingUpdates) { UpdateConsentSheet() }
         .task { if !model.loaded { await model.reload() } }
+        // Local facts only — where each app's updates come from. Asking
+        // the sources is the user's click (UpdateToolbarItems).
+        .task(id: model.generation) { if model.loaded { await updates.prepare(model.apps) } }
         // A new scan or the Apple toggle changes what stands under the apps.
         .task(id: GroupingKey(scan: store.lastScan, hideApple: store.hideApple)) {
             await model.regroup(store.rows.filter { !(store.hideApple && $0.isAppleInternal) }.map(\.item))
@@ -96,6 +109,8 @@ struct AppRow: View {
     /// Shows the path under the name — for names that occur twice and for
     /// bundles outside the application folders.
     let showPath: Bool
+    /// What the update check knows about the app; `nil` for rows without one.
+    var update: AppUpdateStatus?
 
     var body: some View {
         HStack(spacing: 8) {
@@ -105,6 +120,7 @@ struct AppRow: View {
                 Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer()
+            if let update, update.state == .available { UpdateBadge(status: update) }
             if group.present == false {
                 Text("fehlt").font(.caption).foregroundStyle(.orange)
                     .help("Das Bundle, auf das die Einträge zeigen, gibt es nicht mehr.")
@@ -183,6 +199,7 @@ struct AppDetail: View {
                     }
                 }
             }
+            if group.kind == .installed, let app = group.app { UpdateSection(app: app) }
             Section(group.members.isEmpty ? "Startet automatisch" : "Startet automatisch (\(group.members.count))") {
                 if group.members.isEmpty {
                     Text(store.rows.isEmpty

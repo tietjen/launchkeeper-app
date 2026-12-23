@@ -83,6 +83,8 @@ public struct OverviewTile: Identifiable, Equatable, Sendable {
         case quarantineDue
         /// Apps that are gone but left files behind.
         case leftovers
+        /// Apps with a newer version on offer — only after a check the user started.
+        case updates
         /// The helper needs the user: a restart after an update, or approval.
         case helper
         /// The inventory misses a source.
@@ -199,6 +201,10 @@ public struct OverviewInput: Equatable, Sendable {
     public var ledgerUpdated: Date?
     /// The app's Full Disk Access.
     public var access = FullDiskAccess.unknown
+    /// When the user last had the update sources asked; `nil` = never in this run.
+    public var updatesChecked: Date?
+    /// Apps with a newer version, as that check found.
+    public var updatesAvailable = 0
 
     /// Creates an input with nothing known yet.
     public init() {}
@@ -256,6 +262,11 @@ public struct OverviewSummary: Equatable, Sendable {
             add(.leftovers, "\(leftovers)",
                 String(localized: "Gelöschte Apps mit zurückgelassenen Dateien: Einstellungen, Caches, App-Daten."),
                 .attention, .view(.leftovers))
+        }
+        if let checked = input.updatesChecked, input.updatesAvailable > 0 {
+            add(.updates, "\(input.updatesAvailable)",
+                String(localized: "Apps mit einer neueren Version, geprüft \(OverviewText.time(checked)). „Apps“ zeigt, woher sie käme und ob sie sich prüfen ließe."),
+                .attention, .view(.apps))
         }
         switch input.helper {
         case .needsApproval:
@@ -357,6 +368,7 @@ public enum OverviewText {
         case .queuePending: return String(localized: "Aufträge offen")
         case .quarantineDue: return String(localized: "Quarantäne: fällig")
         case .leftovers, .leftoversUnchecked: return String(localized: "App-Reste")
+        case .updates: return String(localized: "Updates")
         case .helper, .helperState: return String(localized: "Hilfsprogramm")
         case .ledgerService: return String(localized: "App-Protokoll")
         case .incomplete: return String(localized: "Inventar unvollständig")
@@ -376,6 +388,7 @@ public enum OverviewText {
         case .queuePending: return "tray.full"
         case .quarantineDue: return "clock.badge.xmark"
         case .leftovers, .leftoversUnchecked: return "leaf"
+        case .updates: return "arrow.down.circle"
         case .helper, .helperState: return "lock.shield"
         case .ledgerService: return "clock.arrow.circlepath"
         case .incomplete: return "exclamationmark.circle"

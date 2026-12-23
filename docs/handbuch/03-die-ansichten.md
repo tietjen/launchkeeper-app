@@ -31,6 +31,7 @@ Hier steht eine Kachel nur, wenn etwas dahintersteckt — in dieser Reihenfolge:
 
 | Kachel | Was sie sagt | Ein Klick öffnet |
 |---|---|---|
+| **Updates** | wie viele Apps eine neuere Version haben — nur nach einer Prüfung, die du in „Apps“ gestartet hast | [Apps](#updates-anderer-apps) |
 | **Inventar unvollständig** | welche Quelle beim Einlesen nicht geantwortet hat; ⇧⌘R versucht es erneut ([Kapitel 2](02-das-inventar.md#wenn-das-inventar-unvollständig-ist)) | nichts — die Kachel informiert nur |
 | **Neu seit letztem Blick** | wie viele Einträge dazugekommen sind, seit du das Inventar zuletzt als gesehen markiert hast ([Kapitel 2](02-das-inventar.md#neu-seit-letztem-blick)) | die Liste **Neu seit letztem Blick** im Inventar |
 | **Verwaist** | wie viele Einträge auf ein Programm zeigen, das es nicht mehr gibt | **Verwaist** im Inventar |
@@ -231,6 +232,49 @@ gilt dann als „enthält deine Daten“.
 
 Entfernen lässt sich aus dieser Ansicht noch nichts. Wer eine App loswerden will, löscht sie wie
 gewohnt; was sie zurücklässt, findet danach die Ansicht [App-Reste](#app-reste).
+
+### Updates anderer Apps
+
+Seit 1.10 sagt die Ansicht auch, für welche Apps es eine neuere Version gibt. **Nach Updates
+suchen** in der Symbolleiste fragt die Update-Quelle jeder App:
+
+| Quelle | Woran LaunchKeeper sie erkennt | Gefragt wird |
+|---|---|---|
+| **Feed des Herstellers (Sparkle)** | die App nennt in ihrem Bundle einen Update-Feed | der Server des Herstellers, je App eine Anfrage |
+| **Mac App Store** | im Bundle liegt ein Beleg des App Store | Apple, mit den Kennungen aller Store-Apps in einer Anfrage |
+| **Homebrew** | ein Cask hat die App installiert | `formulae.brew.sh`, je Cask eine Anfrage |
+
+Apps ohne erkennbare Quelle werden nirgends angefragt; bei ihnen steht „Keine bekannte
+Update-Quelle“.
+
+**Die Prüfung läuft nur, wenn du sie startest** — nie von selbst, nicht beim Start, nicht nach
+Zeit. Der Grund: Jede gefragte Adresse erfährt, dass die App auf einem Mac mit deiner IP-Adresse
+installiert ist. Vor der ersten Prüfung zeigt LaunchKeeper deshalb, wie viele Apps und welche
+Adressen gefragt würden — jede einzelne, in einer Liste. Schon vorher, ohne jede Anfrage, steht in der Detailspalte jeder App,
+woher ihre Updates kämen und wer gefragt würde.
+
+Nach der Prüfung:
+
+- Über der Liste steht das Ergebnis: wie viele Apps ein Update haben, wie viele aktuell sind, wie
+  viele Quellen nicht geantwortet haben.
+- Die Zeile einer App mit neuerer Version trägt **Update**. **Nur Apps mit Update** in der
+  Symbolleiste blendet alles andere aus; gibt es keine mehr, schaltet er sich selbst ab.
+- Die Detailspalte zeigt im Abschnitt **Update** die installierte und die angebotene Version, die
+  Quelle, wie du das Update einspielst (in der App selbst, im App Store, oder mit dem
+  Homebrew-Befehl zum Kopieren) und — wenn die Quelle sie nennt — Datum und Link zu den
+  Neuerungen.
+- **Vorprüfung:** LaunchKeeper sagt dazu, ob sich das Update **prüfen ließe, bevor es die App
+  ersetzt**. „Bestanden“ heißt: Feed und Download kommen über HTTPS, die installierte App enthält
+  einen Update-Schlüssel, und der Feed nennt eine Signatur (bei Homebrew: der Cask eine
+  Prüfsumme). „Nicht prüfbar“ nennt, was fehlt. Die Vorprüfung liest nur, was die Quellen angeben —
+  heruntergeladen und wirklich geprüft wird noch nichts.
+
+LaunchKeeper spielt selbst kein Update ein. Die Ergebnisse gelten bis zum Beenden der App; nach
+einem Update liest **Apps neu lesen** die neue Version, und die alte Meldung verschwindet.
+
+Bei Apps, die sich selbst aktualisieren, aber über Homebrew installiert wurden, kennt Homebrew
+oft nur die Version von damals. LaunchKeeper vergleicht deshalb mit der Version, die die App
+selbst nennt, und sagt dazu, dass sie sich auch selbst aktualisiert.
 
 ### Das Protokoll im Hintergrund
 

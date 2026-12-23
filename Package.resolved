@@ -1,13 +1,13 @@
 {
-  "originHash" : "2341177dc204b7531f27abe1e3a8a2d4b60699e74a61c7d694f0a24e98820376",
+  "originHash" : "f7f373f9b444063c17cbee05d3f893a4470ccc520e2890f99ba5f301fbe31db7",
   "pins" : [
     {
       "identity" : "launchkeeper",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tietjen/launchkeeper",
       "state" : {
-        "revision" : "18cd78e88aea0c4e404af8d5680fa9961976a3eb",
-        "version" : "0.19.0"
+        "revision" : "dec2f158db1a8bc5d0d9689d8d34c784e004503d",
+        "version" : "0.20.2"
       }
     },
     {

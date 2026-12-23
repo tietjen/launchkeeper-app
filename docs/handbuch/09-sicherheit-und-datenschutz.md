@@ -222,6 +222,7 @@ in [Kapitel 5](05-eintraege-aendern.md#app-reste-und-der-festplattenvollzugriff)
 | Übersicht, Inventar, „Neu seit letztem Blick“, Ansichten, Beobachtung, Warteschlange | **nein**, alles lokal |
 | Mitteilungen | nein — sie gehen an die Mitteilungszentrale von macOS |
 | Updates suchen | ja: zu GitHub, wo der Update-Katalog der neuesten Version liegt. Ab Werk sucht LaunchKeeper selbst; abschalten unter Einstellungen › **Updates** › **Automatisch nach Updates suchen**. **Nach Updates suchen …** im App-Menü fragt, wenn du es wählst |
+| Updates anderer Apps suchen (Ansicht *Apps*, seit 1.10) | ja, **nur auf deinen Klick**: an den Update-Feed jedes Herstellers, an Apple (die Kennungen deiner App-Store-Apps und das Land des Stores) und an `formulae.brew.sh` (die Namen deiner Casks). Jede Adresse erfährt, dass die App hier installiert ist — auch eine, zu der ein Feed weiterleitet. Vor der ersten Prüfung steht da, wer gefragt würde. Heruntergeladen wird nichts; Antworten sind auf 16 MiB begrenzt, Weiterleitungen weg von HTTPS oder in dein lokales Netz werden abgelehnt |
 | Hash für VirusTotal | **nein** — **Hash kopieren** legt die SHA-256-Prüfsumme nur in die Zwischenablage. Ob du sie bei VirusTotal einfügst, entscheidest du |
 | Handbuch | nur wenn du in der Hilfe den Link zum Handbuch anklickst — er öffnet GitHub im Browser |
 | Telemetrie, Absturzberichte, Nutzungsstatistik | **gibt es nicht** |
@@ -230,7 +231,10 @@ Jedes Update ist signiert und wird vor der Installation gegen LaunchKeepers Sign
 geprüft. Das Hilfsprogramm kommt mit dem Update und startet nach einer Minute Leerlauf in der
 neuen Version; bis dahin führt die App über eine ältere Version nichts aus.
 
-Die Kommandozeile `launchkeeper` enthält selbst keinen Netzwerkcode.
+Die Kommandozeile `launchkeeper` geht nur mit einem einzigen Befehl ins Netz: `launchkeeper
+updates` (seit Kit 0.20) stellt dieselben Fragen wie **Nach Updates suchen** in der Ansicht
+*Apps*; `launchkeeper updates --offline` zeigt vorher, wer gefragt würde. Alle anderen Befehle
+arbeiten nur lokal.
 
 ## Was wo liegt
 

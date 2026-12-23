@@ -20,6 +20,7 @@ struct OverviewPane: View {
     @Environment(LeftoversModel.self) private var leftovers
     @Environment(HelperStatus.self) private var helper
     @Environment(LedgerServiceModel.self) private var ledgerService
+    @Environment(UpdatesModel.self) private var updates
     @Environment(\.openSettings) private var openSettings
     /// The app's own Full Disk Access, probed when the pane appears.
     @State private var access = FullDiskAccess.unknown
@@ -118,6 +119,8 @@ struct OverviewPane: View {
         input.ledgerService = ledgerService.condition
         input.ledgerRestartFailed = ledgerService.restartFailed
         input.ledgerUpdated = ledgerService.ledger?.lastUpdate
+        input.updatesChecked = updates.checkedAt
+        input.updatesAvailable = updates.availableCount
         switch helper.status {
         case .requiresApproval: input.helper = .needsApproval
         case .enabled: input.helper = helper.isOutdated ? .outdated(running: helper.version) : .ready(version: helper.version)

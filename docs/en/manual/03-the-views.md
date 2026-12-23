@@ -33,6 +33,7 @@ A tile appears here only when something is behind it — in this order:
 
 | Tile | What it says | A click opens |
 |---|---|---|
+| **Updates** | how many apps have a newer version — only after a check you started in “Apps” | [Apps](#updates-of-other-apps) |
 | **Inventory incomplete** | which source did not answer during the scan; ⇧⌘R tries again ([chapter 2](02-the-inventory.md#when-the-inventory-is-incomplete)) | nothing — the tile only informs |
 | **New since last look** | how many entries have appeared since you last marked the inventory as seen ([chapter 2](02-the-inventory.md#new-since-last-look)) | the list **New since last look** in the inventory |
 | **Orphaned** | how many entries point to a program that no longer exists | **Orphaned** in the inventory |
@@ -232,6 +233,48 @@ look into other apps' containers — macOS would ask otherwise. Every container 
 
 Nothing can be removed from this view yet. To get rid of an app, delete it as usual; what it
 leaves behind is then found by the [App leftovers](#app-leftovers) view.
+
+### Updates of other apps
+
+Since 1.10 the view also says which apps have a newer version. **Check for updates** in the
+toolbar asks each app's update source:
+
+| Source | How LaunchKeeper recognises it | Who is asked |
+|---|---|---|
+| **The vendor's feed (Sparkle)** | the app names an update feed in its bundle | the vendor's server, one request per app |
+| **Mac App Store** | the bundle holds an App Store receipt | Apple, with the identifiers of all store apps in one request |
+| **Homebrew** | a cask installed the app | `formulae.brew.sh`, one request per cask |
+
+Apps without a recognisable source are not asked about anywhere; they say “No known update
+source”.
+
+**The check runs only when you start it** — never by itself, not at launch, not on a timer. The
+reason: every address that is asked learns that the app is installed on a Mac with your IP
+address. Before the first check LaunchKeeper therefore shows how many apps and which addresses
+would be asked — every single one, in a list. Even before that, without any request, each app's detail column says where its
+updates would come from and who would be asked.
+
+After the check:
+
+- Above the list stands the result: how many apps have an update, how many are current, how many
+  sources did not answer.
+- The row of an app with a newer version carries **Update**. **Only apps with an update** in the
+  toolbar hides everything else; when none is left, it switches itself off.
+- The detail column's **Update** section shows the installed and the offered version, the source,
+  how you install the update (in the app itself, in the App Store, or with the Homebrew command to
+  copy) and — when the source names them — the date and a link to what is new.
+- **Pre-check:** LaunchKeeper adds whether the update **could be verified before it replaces the
+  app**. “Passed” means: feed and download come over HTTPS, the installed app carries an update
+  key, and the feed names a signature (for Homebrew: the cask a checksum). “Not verifiable” names
+  what is missing. The pre-check only reads what the sources state — nothing is downloaded or
+  actually verified yet.
+
+LaunchKeeper installs no update itself. The results last until you quit the app; after an update,
+**Read apps again** reads the new version and the old notice disappears.
+
+For apps that update themselves but were installed through Homebrew, Homebrew often knows only
+the version of back then. LaunchKeeper therefore compares with the version the app itself states
+and adds that it also updates itself.
 
 ### The ledger in the background
 
