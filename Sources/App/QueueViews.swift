@@ -223,7 +223,9 @@ struct BatchPanel: View {
                     let ticked = quarantine.entries.filter { marks.quarantine.contains($0.name) && quarantine.isMarkable($0) }
                         .sorted { $0.name < $1.name }
                     addButton(title: String(localized: "Aus der Quarantäne wiederherstellen"),
-                              items: ticked.map {
+                              // An update's entry goes back by a swap (its own
+                              // button in the detail), not by a plain move.
+                              items: ticked.filter { $0.kind != "update" }.map {
                                   QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
                                             action: .restore(quarantine: $0.name))
                               }, of: marks.quarantine.count)

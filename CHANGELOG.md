@@ -5,6 +5,46 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.11.0] — 2026-12-24
+
+Needs LaunchKeeperKit 0.21.0. Helper (0.3.0) and service (0.2.0) are
+unchanged.
+
+### Added
+- **Apps: update an app.** Where an update can be verified, the "Update"
+  section offers "Aktualisieren…" — for Sparkle apps with a passed
+  pre-check and for Homebrew casks; never for App Store apps. The dialog
+  explains first, then offers "Nur prüfen" (download, every check,
+  discard) and "Aktualisieren". The app is replaced only if every check
+  holds: the download carries the signature of the key in the installed
+  app, it is the same app from the same maker in a newer version, and it
+  is notarized. Each check is shown on its own line.
+- **Quarantine: bring the old version back.** The replaced version is
+  kept as an entry of the kind "App aktualisiert (alte Version)";
+  "Alte Version zurückholen…" swaps the two versions again — the plan
+  first, then the swap.
+- Help and manual (chapter 3 "Aktualisieren", chapter 9 "Was den Mac
+  verlässt").
+
+### Safety
+- Nothing runs before the click in the dialog; one run at a time, not
+  while the queue runs; the dialog cannot be closed during a run; Return
+  starts neither the update nor the swap.
+- Right before a run the app is read again from disk; another app at
+  that place is refused before anything is downloaded.
+- Everything the kit, a feed or Homebrew says is shown as plain text.
+
+### Fixed
+- The help's answer to "Sendet LaunchKeeper Daten ins Internet?" named
+  only LaunchKeeper's own update check; it now names the checks and
+  downloads for other apps as well.
+
+### Known limits
+- Quitting LaunchKeeper during a run is not prevented, and a running
+  download cannot be cancelled.
+- The new dialogs were built and unit-tested, not looked at on screen
+  before the release.
+
 ## [1.10.0] — 2026-12-23
 
 Needs LaunchKeeperKit 0.20.2. Helper (0.3.0) and service (0.2.0) are

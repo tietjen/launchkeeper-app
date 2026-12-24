@@ -217,6 +217,7 @@ in [chapter 5](05-changing-entries.md#app-leftovers-and-full-disk-access).
 | Notifications | no — they go to macOS's Notification Center |
 | Checking for updates | yes: to GitHub, where the update catalog of the latest version is kept. By default LaunchKeeper checks by itself; switch it off under Settings › **Updates** › **Check for updates automatically**. **Check for Updates …** in the app menu checks when you choose it |
 | Checking other apps for updates (*Apps* view, since 1.10) | yes, **only on your click**: to each vendor's update feed, to Apple (the identifiers of your App Store apps and the store's country) and to `formulae.brew.sh` (the names of your casks). Every address learns that the app is installed here — including one a feed redirects to. Before the first check it says who would be asked. Nothing is downloaded; answers are capped at 16 MiB, redirects away from HTTPS or into your local network are refused |
+| Updating other apps (*Apps* view, since 1.11) | yes, **only on your click** in the dialog: the app's feed is asked once more and the update is downloaded from the vendor's server (HTTPS only, public addresses only); for Homebrew, `brew` downloads itself. The vendor learns that you fetch the update. Nothing is uploaded |
 | Hash for VirusTotal | **no** — **Copy hash** only puts the SHA-256 checksum on the clipboard. Whether you paste it into VirusTotal is up to you |
 | Manual | only if you click the link to the manual in the help — it opens GitHub in the browser |
 | Telemetry, crash reports, usage statistics | **do not exist** |

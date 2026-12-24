@@ -21,6 +21,7 @@ struct AppsPane: View {
     @Environment(UpdatesModel.self) private var updates
     /// Shows what the first update check would ask.
     @State private var askingUpdates = false
+    @Environment(UpdateInstallModel.self) private var installer
 
     /// What a new grouping depends on: a new scan, or the Apple toggle.
     private struct GroupingKey: Equatable {
@@ -30,6 +31,7 @@ struct AppsPane: View {
 
     var body: some View {
         @Bindable var model = model
+        @Bindable var installer = installer
         Group {
             if !model.loaded {
                 VStack(spacing: 10) {
@@ -91,6 +93,10 @@ struct AppsPane: View {
                 .help("Apps neu lesen — liest die Programmordner und die Signaturen erneut; das Inventar liest „Neu einlesen“ weiter links (⌘R).")
         }
         .sheet(isPresented: $askingUpdates) { UpdateConsentSheet() }
+        // The update sheet hangs on the pane, not on the detail: with "Nur
+        // Apps mit Update" the updated app leaves the list, and its detail
+        // with it — the sheet has to stay and show what happened.
+        .sheet(item: $installer.target) { UpdateInstallSheet(app: $0.app, status: $0.status) }
         .task { if !model.loaded { await model.reload() } }
         // Local facts only — where each app's updates come from. Asking
         // the sources is the user's click (UpdateToolbarItems).

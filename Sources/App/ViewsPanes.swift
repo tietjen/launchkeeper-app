@@ -681,6 +681,9 @@ struct QuarantineDetail: View {
     @Environment(QueueModel.self) private var queue
     /// The open restore or purge sheet.
     @State private var sheet: QuarantineSheet?
+    /// The open "bring the old version back" sheet of an update's entry.
+    @State private var undoing = false
+    @Environment(UpdateInstallModel.self) private var installer
 
     var body: some View {
         let holding = model.holding(of: entry)
@@ -723,7 +726,22 @@ struct QuarantineDetail: View {
                 }
             }
             Section {
-                if Self.terminalOnly(entry, system: system) {
+                if QuarantineModel.holdsSwappedVersion(entry) {
+                    Text("Dieser Eintrag hält die neuere Version, die beim Zurückholen der alten ersetzt wurde. Zurücklegen lässt sie sich nicht — aktualisiere die App neu, wenn du sie wieder willst. Der Eintrag kann gelöscht werden.")
+                        .font(.callout).foregroundStyle(.secondary)
+                } else if Self.swapsBack(entry) {
+                    // The old version of an updated app does not go back by a
+                    // plain move — the new version lies at its place. The kit
+                    // swaps the two after checking seal and maker again.
+                    if holding != .empty && entry.status == "applied-ok" {
+                        Button("Alte Version zurückholen…") { undoing = true }
+                            .disabled(installer.isBusy)
+                            .help("Alte Version zurückholen — zeigt erst den Plan. Die Version in der Quarantäne und die installierte tauschen die Plätze.")
+                    } else {
+                        Text("An ihrem Platz liegt eine App, und dieser Eintrag ist nicht als vollständig vermerkt — LaunchKeeper tauscht hier nichts. „Im Finder zeigen“ führt zur alten Version; lege sie selbst zurück, wenn du sie brauchst.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                } else if Self.terminalOnly(entry, system: system) {
                     // The helper restores only entries it keeps itself (root-owned tree);
                     // this one is in the user's quarantine and needs root → Terminal.
                     // Why this row has no checkbox and no button (TJ, 2026-12-12).
@@ -748,6 +766,7 @@ struct QuarantineDetail: View {
             }
         }
         .formStyle(.grouped)
+        .sheet(isPresented: $undoing) { UpdateUndoSheet(entry: entry) }
         .sheet(item: $sheet) { target in
             ActionSheet(request: target.request, performer: Performer.make(store: store)) {
                 // After the sheet is gone: a purged entry takes this detail
@@ -762,6 +781,13 @@ struct QuarantineDetail: View {
             .environment(watch)
             .environment(queue)
         }
+    }
+
+    /// An update's entry whose app still has something at its place: the
+    /// way back is the kit's swap. When the place is free (the new version
+    /// was thrown away), the entry goes back like any other — by a move.
+    static func swapsBack(_ entry: QuarantineManifest) -> Bool {
+        entry.kind == "update" && entry.moves.contains { QuarantineModel.exists($0.original) }
     }
 
     /// An entry of the user's quarantine that moves something outside the
@@ -788,6 +814,7 @@ struct QuarantineDetail: View {
         case "app-leftovers": return String(localized: "App-Reste")
         case "uninstall": return String(localized: "Paket deinstalliert")
         case "remove": return String(localized: "Eintrag entfernt")
+        case "update": return String(localized: "App aktualisiert (alte Version)")
         default: return kind
         }
     }

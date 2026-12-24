@@ -269,8 +269,33 @@ After the check:
   what is missing. The pre-check only reads what the sources state — nothing is downloaded or
   actually verified yet.
 
-LaunchKeeper installs no update itself. The results last until you quit the app; after an update,
-**Read apps again** reads the new version and the old notice disappears.
+The results last until you quit the app; after an update, **Read apps again** reads the new
+version and the old notice disappears.
+
+#### Updating
+
+Since 1.11. Where an update can be verified, the **Update** section has the button **Update…**:
+for apps with a Sparkle feed when the pre-check passed, and for Homebrew apps when the cask is
+known. App Store apps are updated by the App Store. The button opens a dialog that first says what
+will happen; nothing runs before your click there.
+
+- **Verify only** (Sparkle) downloads the update, runs every check and discards it again. The app
+  is not touched.
+- **Update** downloads, verifies and replaces the app — only if every check holds: the download
+  carries the signature of the key in the **installed** app, it is the same app from the same
+  maker in a newer version, its signature is valid, and macOS accepts it as notarized. The dialog
+  shows each check on its own line, in the tool's words (English, as `launchkeeper update` prints
+  them).
+- The old version goes into the **Quarantine** (kind "App updated (old version)"). There, **Bring
+  back the old version…** swaps the two versions again — the plan first, then the swap. Data the
+  new version already converted does not come back.
+- For Homebrew, LaunchKeeper runs `brew upgrade --cask`: with no way to pass a password and no
+  way back, because Homebrew keeps no old version.
+
+The app must not be running. macOS checks the new version once more at its first launch and asks
+whether you want to open it; macOS may first ask for the "App Management" permission for
+LaunchKeeper. Refused: running apps, other users' apps, installer packages, feeds without a key,
+and LaunchKeeper itself.
 
 For apps that update themselves but were installed through Homebrew, Homebrew often knows only
 the version of back then. LaunchKeeper therefore compares with the version the app itself states

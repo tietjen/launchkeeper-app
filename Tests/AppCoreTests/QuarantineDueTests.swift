@@ -44,6 +44,28 @@ final class QuarantineDueTests: XCTestCase {
         return manifest
     }
 
+    /// An update that was undone holds the newer version the swap put into
+    /// the entry — it is not "only the protocol", and its space counts.
+    func testAnUndoneUpdateStillHoldsAnApp() throws {
+        let store = QuarantineStore(root: userRoot)
+        let name = "2026-12-01-100000Z-update-com.vendor.x"
+        let quarantined = store.quarantinedPath(name, original: "/Applications/X.app")
+        func manifest(kind: String) -> QuarantineManifest {
+            QuarantineManifest(name: name, kind: kind, createdAt: "2026-12-01T10:00:00Z", toolVersion: "0.21.0",
+                               packageIdentifier: nil, version: "1.0",
+                               moves: [QuarantineMove(original: "/Applications/X.app", quarantined: quarantined, kind: "directory")],
+                               receiptCopies: [], forgot: false, status: "restored", notes: ["com.vendor.x"])
+        }
+        let model = model()
+        XCTAssertEqual(model.holding(of: manifest(kind: "update")), .restored, "nothing lies in the entry yet")
+        try FileManager.default.createDirectory(atPath: quarantined, withIntermediateDirectories: true)
+        XCTAssertTrue(QuarantineModel.holdsSwappedVersion(manifest(kind: "update")))
+        XCTAssertEqual(model.holding(of: manifest(kind: "update")), .complete)
+        // Any other restored entry stays what it was: the protocol of a move back.
+        XCTAssertFalse(QuarantineModel.holdsSwappedVersion(manifest(kind: "remove")))
+        XCTAssertEqual(model.holding(of: manifest(kind: "remove")), .restored)
+    }
+
     private func model() -> QuarantineModel {
         let model = QuarantineModel(roots: [userRoot, systemRoot], expiry: QuarantineExpiry(home: base))
         let now = self.now

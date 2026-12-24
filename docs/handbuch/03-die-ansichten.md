@@ -269,8 +269,33 @@ Nach der Prüfung:
   Prüfsumme). „Nicht prüfbar“ nennt, was fehlt. Die Vorprüfung liest nur, was die Quellen angeben —
   heruntergeladen und wirklich geprüft wird noch nichts.
 
-LaunchKeeper spielt selbst kein Update ein. Die Ergebnisse gelten bis zum Beenden der App; nach
-einem Update liest **Apps neu lesen** die neue Version, und die alte Meldung verschwindet.
+Die Ergebnisse gelten bis zum Beenden der App; nach einem Update liest **Apps neu lesen** die neue
+Version, und die alte Meldung verschwindet.
+
+#### Aktualisieren
+
+Seit 1.11. Wo sich ein Update prüfen lässt, steht im Abschnitt **Update** der Knopf
+**Aktualisieren…**: bei Apps mit Sparkle-Feed, wenn die Vorprüfung bestanden ist, und bei Apps aus
+Homebrew, wenn der Cask bekannt ist. App-Store-Apps aktualisiert der App Store. Der Knopf öffnet
+einen Dialog, der erst sagt, was geschieht; nichts läuft vor deinem Klick dort.
+
+- **Nur prüfen** (Sparkle) lädt das Update, führt alle Prüfungen durch und verwirft es wieder. Die
+  App wird nicht angefasst.
+- **Aktualisieren** lädt, prüft und ersetzt die App — nur wenn jede Prüfung besteht: Der Download
+  trägt die Signatur des Schlüssels in der **installierten** App, es ist dieselbe App vom selben
+  Hersteller in einer neueren Version, ihre Signatur ist gültig, und macOS erkennt sie als
+  notarisiert an. Der Dialog zeigt jede Prüfung einzeln, in den Worten des Werkzeugs (englisch,
+  wie `launchkeeper update` sie ausgibt).
+- Die alte Version kommt in die **Quarantäne** (Art „App aktualisiert (alte Version)“). Dort tauscht
+  **Alte Version zurückholen…** beide Versionen wieder — erst mit Plan, dann der Tausch. Daten,
+  die die neue Version schon umgewandelt hat, kommen dabei nicht zurück.
+- Bei Homebrew lässt LaunchKeeper `brew upgrade --cask` laufen: ohne Passwortweg und ohne
+  Rückweg, denn Homebrew hebt keine alte Version auf.
+
+Die App darf dabei nicht laufen. macOS prüft die neue Version beim ersten Start noch einmal und
+fragt, ob du sie öffnen willst; möglicherweise bittet macOS vorher um die Erlaubnis
+„App-Verwaltung“ für LaunchKeeper. Abgelehnt werden laufende Apps, Apps anderer Benutzer,
+Installationspakete, Feeds ohne Schlüssel und LaunchKeeper selbst.
 
 Bei Apps, die sich selbst aktualisieren, aber über Homebrew installiert wurden, kennt Homebrew
 oft nur die Version von damals. LaunchKeeper vergleicht deshalb mit der Version, die die App

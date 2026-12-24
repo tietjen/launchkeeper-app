@@ -65,6 +65,22 @@
         }
       }
     },
+    "%@ aktualisieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update %@"
+          }
+        }
+      }
+    },
     "%@ im Finder zeigen": {
       "localizations": {
         "de": {
@@ -689,18 +705,18 @@
         }
       }
     },
-    "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. LaunchKeeper lädt dabei nichts herunter und ändert nichts.": {
+    "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. Die Suche selbst lädt nichts herunter und ändert nichts. Wo sich ein Update prüfen lässt, bietet der Abschnitt **Aktualisieren…** an: LaunchKeeper lädt es dann, prüft Signatur, Hersteller und Apples Notarisierung und ersetzt die App nur, wenn alles besteht. Die alte Version liegt danach in der Quarantäne; dort holt **Alte Version zurückholen…** sie zurück. Homebrew-Apps aktualisiert Homebrew selbst — ohne Rückweg.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. LaunchKeeper lädt dabei nichts herunter und ändert nichts."
+            "value": "**Nach Updates suchen** in der Symbolleiste von „Apps“ fragt die Update-Quelle jeder App — den Feed des Herstellers (Sparkle), den App Store oder Homebrew —, ob es eine neuere Version gibt. Die Zeile der App trägt dann **Update**; rechts steht, woher es käme, wie du es einspielst und ob es sich **prüfen ließe, bevor es die App ersetzt**. Die Prüfung läuft nur auf deinen Klick: Jede gefragte Adresse erfährt, dass die App hier installiert ist. Die Suche selbst lädt nichts herunter und ändert nichts. Wo sich ein Update prüfen lässt, bietet der Abschnitt **Aktualisieren…** an: LaunchKeeper lädt es dann, prüft Signatur, Hersteller und Apples Notarisierung und ersetzt die App nur, wenn alles besteht. Die alte Version liegt danach in der Quarantäne; dort holt **Alte Version zurückholen…** sie zurück. Homebrew-Apps aktualisiert Homebrew selbst — ohne Rückweg."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "**Check for updates** in the toolbar of “Apps” asks each app's update source — the vendor's feed (Sparkle), the App Store or Homebrew — whether there is a newer version. The app's row then carries **Update**; on the right it says where it would come from, how you install it and whether it **could be verified before it replaces the app**. The check runs only on your click: every address that is asked learns that the app is installed here. LaunchKeeper downloads nothing and changes nothing."
+            "value": "**Check for updates** in the toolbar of “Apps” asks each app's update source — the vendor's feed (Sparkle), the App Store or Homebrew — whether there is a newer version. The app's row then carries **Update**; on the right it says where it would come from, how you install it and whether it **could be verified before it replaces the app**. The check runs only on your click: every address that is asked learns that the app is installed here. The check itself downloads nothing and changes nothing. Where an update can be verified, the section offers **Update…**: LaunchKeeper then downloads it, checks signature, maker and Apple's notarization, and replaces the app only if everything holds. The old version is then in the quarantine; there, **Bring back the old version…** restores it. Homebrew apps are updated by Homebrew itself — with no way back."
           }
         }
       }
@@ -913,6 +929,22 @@
         }
       }
     },
+    "Abgelehnt — nichts wurde geändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelehnt — nichts wurde geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refused — nothing was changed."
+          }
+        }
+      }
+    },
     "Ablage": {
       "localizations": {
         "de": {
@@ -1025,6 +1057,70 @@
         }
       }
     },
+    "Aktualisieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Aktualisieren — zeigt erst, was geschieht. LaunchKeeper lädt das Update, prüft es und ersetzt die App nur, wenn alle Prüfungen bestehen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren — zeigt erst, was geschieht. LaunchKeeper lädt das Update, prüft es und ersetzt die App nur, wenn alle Prüfungen bestehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update — shows first what will happen. LaunchKeeper downloads the update, verifies it and replaces the app only if every check holds."
+          }
+        }
+      }
+    },
+    "Aktualisieren: LaunchKeeper kann Homebrew das Update installieren lassen — oder du nimmst den Befehl im Terminal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren: LaunchKeeper kann Homebrew das Update installieren lassen — oder du nimmst den Befehl im Terminal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To update: LaunchKeeper can have Homebrew install the update — or you use the command in Terminal."
+          }
+        }
+      }
+    },
+    "Aktualisieren: LaunchKeeper kann das Update laden, prüfen und die App ersetzen — oder du aktualisierst in der App selbst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren: LaunchKeeper kann das Update laden, prüfen und die App ersetzen — oder du aktualisierst in der App selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To update: LaunchKeeper can download the update, verify it and replace the app — or you update in the app itself."
+          }
+        }
+      }
+    },
     "Aktualisieren: in der App selbst — öffne sie und wähle dort „Nach Updates suchen“.": {
       "localizations": {
         "de": {
@@ -1041,22 +1137,6 @@
         }
       }
     },
-    "Aktualisieren: mit Homebrew im Terminal.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualisieren: mit Homebrew im Terminal."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To update: with Homebrew in the Terminal."
-          }
-        }
-      }
-    },
     "Aktualisieren: über den App Store.": {
       "localizations": {
         "de": {
@@ -1069,6 +1149,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "To update: through the App Store."
+          }
+        }
+      }
+    },
+    "Aktualisieren…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update…"
           }
         }
       }
@@ -1457,6 +1553,54 @@
         }
       }
     },
+    "Alte Version zurückholen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Version zurückholen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back the old version"
+          }
+        }
+      }
+    },
+    "Alte Version zurückholen — zeigt erst den Plan. Die Version in der Quarantäne und die installierte tauschen die Plätze.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Version zurückholen — zeigt erst den Plan. Die Version in der Quarantäne und die installierte tauschen die Plätze."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back the old version — shows the plan first. The version in the quarantine and the installed one swap places."
+          }
+        }
+      }
+    },
+    "Alte Version zurückholen…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Version zurückholen…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back the old version…"
+          }
+        }
+      }
+    },
     "Ampel, ein Satz in Klartext, die Fakten — und die **Nächsten Schritte**: nur Aktionen, die hier sicher möglich sind.\n\n**Ausführen…** zeigt erst den Plan; ein zweiter Klick führt aus. Änderungen am System fragen nach Touch ID.": {
       "localizations": {
         "de": {
@@ -1469,6 +1613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A status light, a plain-language sentence, the facts — and **Next steps**: only actions that are safely possible here.\n\n**Run…** shows the plan first; a second click carries it out. Changes to the system ask for Touch ID."
+          }
+        }
+      }
+    },
+    "An ihrem Platz liegt eine App, und dieser Eintrag ist nicht als vollständig vermerkt — LaunchKeeper tauscht hier nichts. „Im Finder zeigen“ führt zur alten Version; lege sie selbst zurück, wenn du sie brauchst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ihrem Platz liegt eine App, und dieser Eintrag ist nicht als vollständig vermerkt — LaunchKeeper tauscht hier nichts. „Im Finder zeigen“ führt zur alten Version; lege sie selbst zurück, wenn du sie brauchst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An app lies at its place, and this entry is not recorded as complete — LaunchKeeper swaps nothing here. “Show in Finder” leads to the old version; put it back yourself if you need it."
           }
         }
       }
@@ -1741,6 +1901,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "App Store (iPhone or iPad app)"
+          }
+        }
+      }
+    },
+    "App aktualisiert (alte Version)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App aktualisiert (alte Version)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App updated (old version)"
           }
         }
       }
@@ -3969,6 +4145,22 @@
         }
       }
     },
+    "Die App darf nicht laufen. Der Hersteller erfährt durch den Download, dass du das Update lädst. macOS prüft die neue Version beim ersten Start noch einmal und fragt dich, ob du sie öffnen willst. Möglicherweise bittet macOS vorher um die Erlaubnis, dass LaunchKeeper andere Apps ändern darf („App-Verwaltung“).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App darf nicht laufen. Der Hersteller erfährt durch den Download, dass du das Update lädst. macOS prüft die neue Version beim ersten Start noch einmal und fragt dich, ob du sie öffnen willst. Möglicherweise bittet macOS vorher um die Erlaubnis, dass LaunchKeeper andere Apps ändern darf („App-Verwaltung“)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app must not be running. The download tells the vendor that you are fetching the update. macOS checks the new version once more at its first launch and asks whether you want to open it. macOS may first ask for permission to let LaunchKeeper change other apps (“App Management”)."
+          }
+        }
+      }
+    },
     "Die App hat sich seit der letzten Prüfung geändert — „Apps neu lesen“ und erneut suchen.": {
       "localizations": {
         "de": {
@@ -4305,6 +4497,22 @@
         }
       }
     },
+    "Die Version in der Quarantäne und die installierte tauschen die Plätze: Die neuere liegt danach in diesem Quarantäne-Eintrag. Daten, die die neue Version schon umgewandelt hat, kommen dabei nicht zurück. Die App darf nicht laufen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Version in der Quarantäne und die installierte tauschen die Plätze: Die neuere liegt danach in diesem Quarantäne-Eintrag. Daten, die die neue Version schon umgewandelt hat, kommen dabei nicht zurück. Die App darf nicht laufen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The version in the quarantine and the installed one swap places: afterwards the newer one lies in this quarantine entry. Data the new version has already converted does not come back. The app must not be running."
+          }
+        }
+      }
+    },
     "Die Warteschlange": {
       "localizations": {
         "de": {
@@ -4349,6 +4557,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The queue is running — this can run afterwards."
+          }
+        }
+      }
+    },
+    "Die alte Version liegt in der Quarantäne. Dort holt „Alte Version zurückholen…“ sie wieder an ihren Platz.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die alte Version liegt in der Quarantäne. Dort holt „Alte Version zurückholen…“ sie wieder an ihren Platz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The old version is in the quarantine. There, “Bring back the old version…” puts it back in its place."
           }
         }
       }
@@ -4621,6 +4845,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS manages this switch itself: System Settings › General › Login Items & Extensions, switch it off at the app or developer — or delete the app."
+          }
+        }
+      }
+    },
+    "Dieser Eintrag hält die neuere Version, die beim Zurückholen der alten ersetzt wurde. Zurücklegen lässt sie sich nicht — aktualisiere die App neu, wenn du sie wieder willst. Der Eintrag kann gelöscht werden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Eintrag hält die neuere Version, die beim Zurückholen der alten ersetzt wurde. Zurücklegen lässt sie sich nicht — aktualisiere die App neu, wenn du sie wieder willst. Der Eintrag kann gelöscht werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry holds the newer version that was replaced when the old one was brought back. It cannot be put back — update the app again if you want it. The entry can be deleted."
           }
         }
       }
@@ -5777,6 +6017,22 @@
         }
       }
     },
+    "Fehlgeschlagen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlgeschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed."
+          }
+        }
+      }
+    },
     "Fensterzustand": {
       "localizations": {
         "de": {
@@ -6225,6 +6481,22 @@
         }
       }
     },
+    "Geplant — noch nichts geändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geplant — noch nichts geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planned — nothing changed yet."
+          }
+        }
+      }
+    },
     "Geplante Aufgabe (cron)": {
       "localizations": {
         "de": {
@@ -6289,6 +6561,22 @@
         }
       }
     },
+    "Geprüft: Das Update besteht alle Prüfungen. Nichts wurde geändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft: Das Update besteht alle Prüfungen. Nichts wurde geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verified: the update holds every check. Nothing was changed."
+          }
+        }
+      }
+    },
     "Gerade aktiv.": {
       "localizations": {
         "de": {
@@ -6301,6 +6589,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Currently active."
+          }
+        }
+      }
+    },
+    "Gerade läuft ein anderer Vorgang. Schließe diesen Dialog und versuche es danach noch einmal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade läuft ein anderer Vorgang. Schließe diesen Dialog und versuche es danach noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another operation is running right now. Close this dialog and try again afterwards."
           }
         }
       }
@@ -6961,6 +7265,22 @@
         }
       }
     },
+    "Homebrew hebt keine alte Version auf — hier gibt es keinen Rückweg über die Quarantäne. Die App darf nicht laufen. Wo dein Mac für sudo kein Passwort verlangt, kann ein Schritt des Casks trotzdem mit Administratorrechten laufen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew hebt keine alte Version auf — hier gibt es keinen Rückweg über die Quarantäne. Die App darf nicht laufen. Wo dein Mac für sudo kein Passwort verlangt, kann ein Schritt des Casks trotzdem mit Administratorrechten laufen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew keeps no old version — there is no way back through the quarantine here. The app must not be running. Where your Mac asks for no password for sudo, a step of the cask can still run with administrator rights."
+          }
+        }
+      }
+    },
     "Häufige Fragen": {
       "localizations": {
         "de": {
@@ -7517,6 +7837,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installed (%lld)"
+          }
+        }
+      }
+    },
+    "Installiert: Version %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert: Version %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed: version %@."
           }
         }
       }
@@ -8129,6 +8465,38 @@
         }
       }
     },
+    "Lade herunter und prüfe … Das kann einige Minuten dauern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade herunter und prüfe … Das kann einige Minuten dauern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading and verifying … This can take a few minutes."
+          }
+        }
+      }
+    },
+    "Lade herunter, prüfe und ersetze … Das kann einige Minuten dauern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade herunter, prüfe und ersetze … Das kann einige Minuten dauern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading, verifying and replacing … This can take a few minutes."
+          }
+        }
+      }
+    },
     "Lag in": {
       "localizations": {
         "de": {
@@ -8253,6 +8621,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "LaunchKeeper cannot change this entry."
+          }
+        }
+      }
+    },
+    "LaunchKeeper lädt das Update vom Hersteller und ersetzt die App nur, wenn alle Prüfungen bestehen: Der Download trägt die Signatur des Schlüssels in der installierten App, es ist dieselbe App vom selben Hersteller in einer neueren Version, und macOS erkennt sie als von Apple geprüft (notarisiert) an. Die alte Version kommt in die Quarantäne und lässt sich von dort zurückholen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper lädt das Update vom Hersteller und ersetzt die App nur, wenn alle Prüfungen bestehen: Der Download trägt die Signatur des Schlüssels in der installierten App, es ist dieselbe App vom selben Hersteller in einer neueren Version, und macOS erkennt sie als von Apple geprüft (notarisiert) an. Die alte Version kommt in die Quarantäne und lässt sich von dort zurückholen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper downloads the update from the vendor and replaces the app only if every check holds: the download carries the signature of the key in the installed app, it is the same app from the same maker in a newer version, and macOS accepts it as checked by Apple (notarized). The old version goes into the quarantine and can be brought back from there."
+          }
+        }
+      }
+    },
+    "LaunchKeeper lässt Homebrew das Update laden und installieren (brew upgrade --cask %@). Dabei laufen die Schritte, die der Cask selbst vorsieht. LaunchKeeper fragt nach keinem Passwort und gibt keines weiter; braucht ein Schritt eines, bricht er ab.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper lässt Homebrew das Update laden und installieren (brew upgrade --cask %@). Dabei laufen die Schritte, die der Cask selbst vorsieht. LaunchKeeper fragt nach keinem Passwort und gibt keines weiter; braucht ein Schritt eines, bricht er ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper has Homebrew download and install the update (brew upgrade --cask %@). The steps the cask itself defines are run. LaunchKeeper asks for no password and passes none on; a step that needs one stops."
           }
         }
       }
@@ -9313,22 +9713,6 @@
         }
       }
     },
-    "Nein. Nur die Suche nach Updates fragt bei GitHub nach einer neuen Version; jedes Update ist signiert und wird vor der Installation geprüft. Den Hash für VirusTotal kopiert LaunchKeeper nur in die Zwischenablage.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nein. Nur die Suche nach Updates fragt bei GitHub nach einer neuen Version; jedes Update ist signiert und wird vor der Installation geprüft. Den Hash für VirusTotal kopiert LaunchKeeper nur in die Zwischenablage."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No. Only the check for updates asks GitHub for a new version; every update is signed and verified before installation. LaunchKeeper only copies the hash for VirusTotal to the clipboard."
-          }
-        }
-      }
-    },
     "Netzwerk": {
       "localizations": {
         "de": {
@@ -9661,6 +10045,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Incomplete: %@"
+          }
+        }
+      }
+    },
+    "Nicht von selbst über deine Daten. Die Suche nach einer neuen Version von LaunchKeeper fragt bei GitHub; jedes Update ist signiert und wird vor der Installation geprüft. Die Suche nach Updates anderer Apps und ihr Aktualisieren laufen nur auf deinen Klick und fragen dann die Update-Quellen dieser Apps — die erfahren dabei, dass die App hier installiert ist. Den Hash für VirusTotal kopiert LaunchKeeper nur in die Zwischenablage.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht von selbst über deine Daten. Die Suche nach einer neuen Version von LaunchKeeper fragt bei GitHub; jedes Update ist signiert und wird vor der Installation geprüft. Die Suche nach Updates anderer Apps und ihr Aktualisieren laufen nur auf deinen Klick und fragen dann die Update-Quellen dieser Apps — die erfahren dabei, dass die App hier installiert ist. Den Hash für VirusTotal kopiert LaunchKeeper nur in die Zwischenablage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not by itself, and nothing about your data. The check for a new version of LaunchKeeper asks GitHub; every update is signed and verified before installation. Checking other apps for updates and updating them runs only on your click and then asks those apps' update sources — they learn that the app is installed here. LaunchKeeper only copies the hash for VirusTotal to the clipboard."
           }
         }
       }
@@ -10157,6 +10557,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only a leftover record — harmless, macOS cleans it up itself"
+          }
+        }
+      }
+    },
+    "Nur prüfen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify only"
+          }
+        }
+      }
+    },
+    "Nur prüfen — lädt das Update, führt alle Prüfungen durch und verwirft es wieder. Die App wird nicht angefasst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur prüfen — lädt das Update, führt alle Prüfungen durch und verwirft es wieder. Die App wird nicht angefasst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify only — downloads the update, runs every check and discards it again. The app is not touched."
           }
         }
       }
@@ -12113,6 +12545,22 @@
         }
       }
     },
+    "Tausche die Versionen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tausche die Versionen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swapping the versions …"
+          }
+        }
+      }
+    },
     "Team": {
       "localizations": {
         "de": {
@@ -13633,6 +14081,38 @@
         }
       }
     },
+    "Zurückgeholt: Version %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurückgeholt: Version %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brought back: version %@."
+          }
+        }
+      }
+    },
+    "Zurückholen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurückholen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring back"
+          }
+        }
+      }
+    },
     "Zustand": {
       "localizations": {
         "de": {
@@ -13949,6 +14429,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ready — LaunchKeeper’s own watch is reporting right now"
+          }
+        }
+      }
+    },
+    "bestanden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bestanden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passed"
           }
         }
       }
@@ -14893,6 +15389,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "not run — authentication cancelled"
+          }
+        }
+      }
+    },
+    "nicht bestanden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht bestanden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not passed"
           }
         }
       }

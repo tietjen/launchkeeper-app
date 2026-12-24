@@ -4,8 +4,10 @@
 //  Phase 2; kit 0.20): which apps have a newer version, where it would
 //  come from, and whether that update could be verified.
 //
-//  Display only. The check asks the vendors' servers, so it runs only on
-//  the user's click — and the first click says first whom it would ask.
+//  The check asks the vendors' servers, so it runs only on the user's
+//  click — and the first click says first whom it would ask. Where the
+//  update can be verified, the section offers to install it (Phase 3,
+//  `UpdateInstallViews.swift`).
 //
 
 import SwiftUI
@@ -115,6 +117,7 @@ struct UpdateBadge: View {
 struct UpdateSection: View {
     let app: AppIdentity
     @Environment(UpdatesModel.self) private var updates
+    @Environment(UpdateInstallModel.self) private var installer
 
     var body: some View {
         Section("Update") {
@@ -185,11 +188,25 @@ struct UpdateSection: View {
         }
     }
 
-    /// How the update would be installed — by the user, not by LaunchKeeper.
+    /// The button that opens the update sheet; nothing runs before the
+    /// sheet's own button.
+    private func installButton(_ status: AppUpdateStatus) -> some View {
+        Button("Aktualisieren…") { installer.target = UpdateInstallModel.Target(app: app, status: status) }
+            .disabled(installer.isBusy)
+            .help("Aktualisieren — zeigt erst, was geschieht. LaunchKeeper lädt das Update, prüft es und ersetzt die App nur, wenn alle Prüfungen bestehen.")
+    }
+
+    /// How the update is installed: by LaunchKeeper where it can be
+    /// verified, otherwise by the user.
     @ViewBuilder private func how(_ status: AppUpdateStatus) -> some View {
         switch status.source {
         case .sparkle:
-            Text("Aktualisieren: in der App selbst — öffne sie und wähle dort „Nach Updates suchen“.")
+            if UpdateInstallModel.canInstall(status) {
+                Text("Aktualisieren: LaunchKeeper kann das Update laden, prüfen und die App ersetzen — oder du aktualisierst in der App selbst.")
+                installButton(status)
+            } else {
+                Text("Aktualisieren: in der App selbst — öffne sie und wähle dort „Nach Updates suchen“.")
+            }
         case .appStore:
             Text("Aktualisieren: über den App Store.")
             if let link = status.download.flatMap(UpdateLinks.store) {
@@ -198,7 +215,8 @@ struct UpdateSection: View {
         case .homebrew:
             if let token = status.facts.cask {
                 let command = "brew upgrade --cask \(token)"
-                Text("Aktualisieren: mit Homebrew im Terminal.")
+                Text("Aktualisieren: LaunchKeeper kann Homebrew das Update installieren lassen — oder du nimmst den Befehl im Terminal.")
+                if UpdateInstallModel.canInstall(status) { installButton(status) }
                 HStack {
                     Text(verbatim: command).font(.body.monospaced()).textSelection(.enabled)
                     Spacer()

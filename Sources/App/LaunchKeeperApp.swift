@@ -40,6 +40,8 @@ struct LaunchKeeperApp: App {
     @State private var apps = AppsModel()
     /// Which apps have a newer version (kit 0.20) — asked only on a click.
     @State private var updates = UpdatesModel()
+    /// Verifying and replacing an app, and the way back (kit 0.21) — only on a click.
+    @State private var updateInstaller = UpdateInstallModel()
     /// The per-user ledger service (ledger project, Phase 2).
     @State private var ledgerService = LedgerServiceModel(control: LedgerServiceControl())
     /// The service's autostart watch (v2 Phase 6): its switch and state.
@@ -107,6 +109,7 @@ struct LaunchKeeperApp: App {
                 .environment(leftovers)
                 .environment(apps)
                 .environment(updates)
+                .environment(updateInstaller)
                 .environment(ledgerService)
                 .environment(backgroundWatch)
                 .environment(quarantine)

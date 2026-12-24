@@ -266,11 +266,19 @@ public final class QuarantineModel {
     /// - Parameter entry: A listed entry.
     /// - Returns: Its holding, by the presence of each quarantined path.
     public func holding(of entry: QuarantineManifest) -> Holding {
-        if entry.status == "restored" { return .restored }
+        // An update's entry that was undone is not empty: the swap put the
+        // newer version here. It holds a whole app until it is deleted.
+        if entry.status == "restored" && !Self.holdsSwappedVersion(entry) { return .restored }
         let held = entry.moves.filter { Self.exists($0.quarantined) }.count
         let receipts = entry.receiptCopies.contains(where: Self.exists)
         if held == 0 && !receipts { return .empty }
         return held == entry.moves.count ? .complete : .partial(held: held, of: entry.moves.count)
+    }
+
+    /// Whether an entry is an update that was undone and still holds the
+    /// newer version the swap put into it.
+    nonisolated public static func holdsSwappedVersion(_ entry: QuarantineManifest) -> Bool {
+        entry.kind == "update" && entry.status == "restored" && entry.moves.contains { exists($0.quarantined) }
     }
 
     /// `true` for a path that is there — a link counts, it is not followed.
