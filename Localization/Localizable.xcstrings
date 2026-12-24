@@ -97,6 +97,54 @@
         }
       }
     },
+    "%@ in den Papierkorb legen und die Erweiterung entfernen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in den Papierkorb legen und die Erweiterung entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move %@ to the Trash and remove the extension?"
+          }
+        }
+      }
+    },
+    "%@ liegt im Papierkorb, aber macOS führt %@ weiter. Lege die App aus dem Papierkorb zurück und entferne die Erweiterung in der App selbst — oder ziehe die App von Hand in den Papierkorb.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ liegt im Papierkorb, aber macOS führt %@ weiter. Lege die App aus dem Papierkorb zurück und entferne die Erweiterung in der App selbst — oder ziehe die App von Hand in den Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in the Trash, but macOS still lists %@. Put the app back from the Trash and remove the extension in the app itself — or drag the app to the Trash by hand."
+          }
+        }
+      }
+    },
+    "%@ liegt im Papierkorb. Ob macOS %@ entfernt hat, ließ sich nicht lesen — „Jetzt prüfen“ zeigt den Stand.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ liegt im Papierkorb. Ob macOS %@ entfernt hat, ließ sich nicht lesen — „Jetzt prüfen“ zeigt den Stand."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in the Trash. Whether macOS removed %@ could not be read — “Check now” shows the state."
+          }
+        }
+      }
+    },
     "%@ und %lld weitere": {
       "localizations": {
         "de": {
@@ -1921,6 +1969,38 @@
         }
       }
     },
+    "App im Finder zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App im Finder zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show app in Finder"
+          }
+        }
+      }
+    },
+    "App im Papierkorb — Ergebnis ungeprüft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App im Papierkorb — Ergebnis ungeprüft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App in the Trash — result unchecked"
+          }
+        }
+      }
+    },
     "App ohne Installationsbeleg": {
       "localizations": {
         "de": {
@@ -1949,6 +2029,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The app and the command line see the same quarantine. What the helper put there lies in a folder owned by root — the command line changes it only with `sudo`, that is, after your password."
+          }
+        }
+      }
+    },
+    "App öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open app"
           }
         }
       }
@@ -2061,6 +2157,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check app leftovers again — searches only for leftovers of deleted apps again; the inventory is read by “Rescan” further left (⌘R)."
+          }
+        }
+      }
+    },
+    "App: %@\nErweiterungen, die macOS mit entfernt: %@\n\nDer Finder legt die App in den Papierkorb; macOS fragt nach dem Administrator-Passwort und entfernt die Erweiterung. Beim ersten Mal fragt macOS außerdem, ob LaunchKeeper den Finder steuern darf. Geräte, die diesen Treiber oder diese Erweiterung brauchen, funktionieren danach nicht mehr.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App: %@\nErweiterungen, die macOS mit entfernt: %@\n\nDer Finder legt die App in den Papierkorb; macOS fragt nach dem Administrator-Passwort und entfernt die Erweiterung. Beim ersten Mal fragt macOS außerdem, ob LaunchKeeper den Finder steuern darf. Geräte, die diesen Treiber oder diese Erweiterung brauchen, funktionieren danach nicht mehr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App: %@\nExtensions macOS removes with it: %@\n\nThe Finder moves the app to the Trash; macOS asks for the administrator password and removes the extension. The first time, macOS also asks whether LaunchKeeper may control the Finder. Devices that need this driver or extension stop working afterwards."
           }
         }
       }
@@ -3921,6 +4033,38 @@
         }
       }
     },
+    "Der Finder hat nicht rechtzeitig geantwortet — vielleicht wartet macOS noch auf dein Passwort. Beantwortest du die Abfrage, entfernt macOS %@ trotzdem. „Jetzt prüfen“ zeigt danach den Stand.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Finder hat nicht rechtzeitig geantwortet — vielleicht wartet macOS noch auf dein Passwort. Beantwortest du die Abfrage, entfernt macOS %@ trotzdem. „Jetzt prüfen“ zeigt danach den Stand."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Finder did not answer in time — macOS may still be waiting for your password. If you answer the request, macOS still removes %@. “Check now” shows the state afterwards."
+          }
+        }
+      }
+    },
+    "Der Finder meldet: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Finder meldet: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Finder reports: %@"
+          }
+        }
+      }
+    },
     "Der Platz, den die Quarantäne auf der Festplatte belegt — das, was endgültiges Löschen höchstens freigibt. „mind.“ heißt: ein Teil ließ sich nicht lesen.": {
       "localizations": {
         "de": {
@@ -4077,6 +4221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Details"
+          }
+        }
+      }
+    },
+    "Die Abfrage wurde abgebrochen. %@ liegt an ihrem Platz, die Erweiterung ist unverändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Abfrage wurde abgebrochen. %@ liegt an ihrem Platz, die Erweiterung ist unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request was cancelled. %@ is still in place, the extension is unchanged."
           }
         }
       }
@@ -4913,6 +5073,22 @@
         }
       }
     },
+    "Dort steht „Mit App entfernen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dort steht „Mit App entfernen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Remove with app” is offered there."
+          }
+        }
+      }
+    },
     "Dort steht, was der Eintrag ist, und was du tun kannst.": {
       "localizations": {
         "de": {
@@ -5521,6 +5697,22 @@
         }
       }
     },
+    "Entfernen…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
     "Entfernt: %@": {
       "localizations": {
         "de": {
@@ -5629,6 +5821,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Result according to the history"
+          }
+        }
+      }
+    },
+    "Ergebnis offen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis offen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result open"
           }
         }
       }
@@ -5837,6 +6045,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extension %@"
+          }
+        }
+      }
+    },
+    "Erweiterung entfernt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung entfernt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension removed"
+          }
+        }
+      }
+    },
+    "Erweiterung noch vorhanden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung noch vorhanden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension still present"
           }
         }
       }
@@ -6157,6 +6397,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asking the update sources of %lld apps …"
+          }
+        }
+      }
+    },
+    "Fragt erst nach — der Finder legt die App dann in den Papierkorb.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragt erst nach — der Finder legt die App dann in den Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks first — the Finder then moves the app to the Trash."
           }
         }
       }
@@ -7489,6 +7745,22 @@
         }
       }
     },
+    "In den Papierkorb legen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb legen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
+          }
+        }
+      }
+    },
     "In den Systemeinstellungen erlauben": {
       "localizations": {
         "de": {
@@ -8609,6 +8881,22 @@
         }
       }
     },
+    "LaunchKeeper hat nichts versucht: %@. „Jetzt prüfen“ liest den Stand neu.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper hat nichts versucht: %@. „Jetzt prüfen“ liest den Stand neu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LaunchKeeper tried nothing: %@. “Check now” reads the state again."
+          }
+        }
+      }
+    },
     "LaunchKeeper kann diesen Eintrag nicht ändern.": {
       "localizations": {
         "de": {
@@ -8961,6 +9249,22 @@
         }
       }
     },
+    "Legt %@ über den Finder in den Papierkorb. macOS fragt dabei nach dem Administrator-Passwort und entfernt die Erweiterung mit. Die App lässt sich aus dem Papierkorb zurücklegen; ihre Erweiterung muss sie danach neu anmelden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt %@ über den Finder in den Papierkorb. macOS fragt dabei nach dem Administrator-Passwort und entfernt die Erweiterung mit. Die App lässt sich aus dem Papierkorb zurücklegen; ihre Erweiterung muss sie danach neu anmelden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves %@ to the Trash through the Finder. macOS asks for the administrator password and removes the extension with it. The app can be put back from the Trash; it then has to register its extension again."
+          }
+        }
+      }
+    },
     "Legt den SHA-256 von %@ in die Zwischenablage — auf virustotal.com in die Suche einfügen. Die Datei selbst verlässt den Mac nicht.": {
       "localizations": {
         "de": {
@@ -9233,6 +9537,22 @@
         }
       }
     },
+    "Manche Apps entfernen ihre Erweiterung selbst — in %@ nach „Uninstall“ oder „Deinstallieren“ suchen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manche Apps entfernen ihre Erweiterung selbst — in %@ nach „Uninstall“ oder „Deinstallieren“ suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some apps remove their extension themselves — look for “Uninstall” in %@."
+          }
+        }
+      }
+    },
     "Manches verwaltet macOS allein — Anmeldeobjekte, Systemerweiterungen, Profile, Datenschutz-Freigaben. Solche Einträge stehen im Abschnitt **Von Hand** mit einer Anleitung und einem Knopf, der die richtige Stelle der Systemeinstellungen öffnet. Nach **Jetzt prüfen** hakt LaunchKeeper ab, was sich erledigt hat.": {
       "localizations": {
         "de": {
@@ -9405,6 +9725,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "At least one component is disabled via launchd — invisible in System Settings"
+          }
+        }
+      }
+    },
+    "Mit App entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit App entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove with app"
           }
         }
       }
@@ -10157,6 +10493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing selected"
+          }
+        }
+      }
+    },
+    "Nichts geändert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed"
           }
         }
       }
@@ -12497,18 +12849,18 @@
         }
       }
     },
-    "Systemerweiterungen entfernt man, indem man die zugehörige App löscht oder in ihr die Erweiterung abschaltet; ein-/ausschalten unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen).": {
+    "Systemerweiterungen entfernt macOS, wenn die zugehörige App im Finder in den Papierkorb gelegt wird — das bietet LaunchKeeper im Inventar am Eintrag als „Mit App entfernen“ an — oder wenn die App ihre Erweiterung selbst abmeldet. Ein-/ausschalten unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen).": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Systemerweiterungen entfernt man, indem man die zugehörige App löscht oder in ihr die Erweiterung abschaltet; ein-/ausschalten unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen)."
+            "value": "Systemerweiterungen entfernt macOS, wenn die zugehörige App im Finder in den Papierkorb gelegt wird — das bietet LaunchKeeper im Inventar am Eintrag als „Mit App entfernen“ an — oder wenn die App ihre Erweiterung selbst abmeldet. Ein-/ausschalten unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "System extensions go away when you delete their app or switch the extension off in it; turn them on or off under System Settings › General › Login Items & Extensions › Extensions (macOS 14: Privacy & Security › Extensions)."
+            "value": "macOS removes a system extension when its app is moved to the Trash in the Finder — LaunchKeeper offers this at the entry in the inventory as “Remove with app” — or when the app unregisters its extension itself. Switch on/off in System Settings › General › Login Items & Extensions › Extensions (macOS 14: Privacy & Security › Extensions)."
           }
         }
       }
@@ -13789,6 +14141,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Running, then verifying …"
+          }
+        }
+      }
+    },
+    "Wird beim Neustart entfernt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird beim Neustart entfernt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will be removed at restart"
           }
         }
       }
@@ -15261,6 +15629,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "running …"
+          }
+        }
+      }
+    },
+    "macOS erlaubt LaunchKeeper nicht, den Finder zu steuern. Erlauben unter Systemeinstellungen › Datenschutz & Sicherheit › Automation bei LaunchKeeper — oder %@ von Hand in den Papierkorb ziehen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS erlaubt LaunchKeeper nicht, den Finder zu steuern. Erlauben unter Systemeinstellungen › Datenschutz & Sicherheit › Automation bei LaunchKeeper — oder %@ von Hand in den Papierkorb ziehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS does not let LaunchKeeper control the Finder. Allow it in System Settings › Privacy & Security › Automation under LaunchKeeper — or drag %@ to the Trash by hand."
+          }
+        }
+      }
+    },
+    "macOS fragt …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS fragt …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS is asking …"
+          }
+        }
+      }
+    },
+    "macOS führt %@ nicht mehr. %@ liegt im Papierkorb.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS führt %@ nicht mehr. %@ liegt im Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS no longer lists %@. %@ is in the Trash."
+          }
+        }
+      }
+    },
+    "macOS hat %@ zum Entfernen vorgemerkt; ganz weg ist sie nach dem nächsten Neustart. %@ liegt im Papierkorb.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS hat %@ zum Entfernen vorgemerkt; ganz weg ist sie nach dem nächsten Neustart. %@ liegt im Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS has marked %@ for removal; it is gone completely after the next restart. %@ is in the Trash."
           }
         }
       }

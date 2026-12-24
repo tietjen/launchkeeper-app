@@ -306,6 +306,25 @@ in die Warteschlange** dorthin, steht im Abschnitt **Von Hand** eine Anleitung m
 die richtige Stelle der Systemeinstellungen öffnet. Nach **Jetzt prüfen** hakt LaunchKeeper ab,
 was sich erledigt hat. Mehr in [Kapitel 6](06-die-warteschlange.md).
 
+### Systemerweiterung mit ihrer App entfernen
+
+Eine Systemerweiterung (Treiber, Netzwerkfilter, VPN, Sicherheitssoftware) entfernt macOS nur
+selbst — und zwar dann, wenn der Finder die App, die sie mitbringt, in den Papierkorb legt. Ist
+diese App installiert, bietet LaunchKeeper am Eintrag drei Schritte an:
+
+| Schritt | Was passiert |
+|---|---|
+| **Mit App entfernen** | Nach einer Rückfrage bittet LaunchKeeper den Finder, die App in den Papierkorb zu legen. macOS fragt nach dem Administrator-Passwort und entfernt die Erweiterung. Danach liest LaunchKeeper die Liste der Erweiterungen neu und meldet, was wirklich geschehen ist: entfernt, zum Entfernen beim Neustart vorgemerkt oder noch vorhanden. |
+| **App öffnen** | Manche Apps entfernen ihre Erweiterung selbst, meist über einen Knopf „Uninstall“. |
+| **App im Finder zeigen** | Für den Weg von Hand: die App selbst in den Papierkorb ziehen. |
+
+Beim ersten Mal fragt macOS, ob LaunchKeeper den Finder steuern darf. Lehnst du ab, ändert sich
+nichts; die Erlaubnis lässt sich unter Systemeinstellungen › Datenschutz & Sicherheit ›
+Automation nachholen. Gelöscht wird nichts: Die App liegt im Papierkorb und lässt sich
+zurücklegen — ihre Erweiterung muss sie danach neu anmelden. Geräte, die den Treiber brauchen,
+funktionieren ohne ihn nicht mehr. Fehlt die App schon, bleibt der Eintrag **Hier nicht
+steuerbar**: Dann hilft nur, die App neu zu installieren und sie anschließend zu entfernen.
+
 ## Weiter
 
 - [Kapitel 6 — Die Warteschlange](06-die-warteschlange.md)

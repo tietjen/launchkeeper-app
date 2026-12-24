@@ -124,12 +124,33 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>NSHumanReadableCopyright</key><string>© 2026 Jan Tietjen — MIT License</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppleEventsUsageDescription</key><string>LaunchKeeper asks the Finder to move an app to the Trash when you remove a system extension together with its app.</string>
   <key>SUFeedURL</key><string>$FEED_URL</string>
   <key>SUPublicEDKey</key><string>$SPARKLE_PUBLIC_KEY</string>
   <key>SUEnableAutomaticChecks</key><true/>
 </dict>
 </plist>
 PLIST
+
+# The Automation question in the user's language (macOS reads InfoPlist.strings).
+printf '"NSAppleEventsUsageDescription" = "LaunchKeeper bittet den Finder, eine App in den Papierkorb zu legen, wenn du eine Systemerweiterung zusammen mit ihrer App entfernst.";\n' \
+  > "$APP/Contents/Resources/de.lproj/InfoPlist.strings"
+printf '"NSAppleEventsUsageDescription" = "LaunchKeeper asks the Finder to move an app to the Trash when you remove a system extension together with its app.";\n' \
+  > "$APP/Contents/Resources/en.lproj/InfoPlist.strings"
+# Hardened runtime: asking the Finder (Apple events) needs this entitlement.
+# Only the app's own program gets it — not the helper, the agent or Sparkle.
+ENTITLEMENTS_DIR="$(mktemp -d)"
+trap 'rm -rf "$ENTITLEMENTS_DIR"' EXIT
+ENTITLEMENTS="$ENTITLEMENTS_DIR/app.plist"
+cat > "$ENTITLEMENTS" <<ENT
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.automation.apple-events</key><true/>
+</dict>
+</plist>
+ENT
 
 # Inside-out in both modes: a nested binary left unsigned fails the outer
 # signature ("code object is not signed at all"). --no-sign signs ad hoc
@@ -151,7 +172,10 @@ for PART in "$SPARKLE/XPCServices/Downloader.xpc" "$SPARKLE/XPCServices/Installe
             "$SPARKLE/Updater.app" "$SPARKLE/Autoupdate" "$APP/Contents/Frameworks/Sparkle.framework"; do
   codesign "${SIGN_ARGS[@]}" "$PART"
 done
-codesign "${SIGN_ARGS[@]}" "$APP/Contents/MacOS/$APP_NAME"
-codesign "${SIGN_ARGS[@]}" "$APP"
+codesign "${SIGN_ARGS[@]}" --entitlements "$ENTITLEMENTS" "$APP/Contents/MacOS/$APP_NAME"
+codesign "${SIGN_ARGS[@]}" --entitlements "$ENTITLEMENTS" "$APP"
+# Without the entitlement the Finder request fails silently (-1743) under the hardened runtime.
+codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "automation.apple-events" \
+  || { echo "entitlement com.apple.security.automation.apple-events missing from the signature" >&2; exit 1; }
 codesign --verify --strict --verbose=2 "$APP"
 echo "==> $APP ($VERSION, build $BUILD)"

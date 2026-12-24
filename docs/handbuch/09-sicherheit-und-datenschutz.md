@@ -275,8 +275,10 @@ Virenscanner und kein Schutzprogramm. Was das konkret heißt:
 - **Deine Ablagen sind so sicher wie dein Benutzerkonto.** Deine Quarantäne, deine Protokolle
   und die Warteschlange liegen in deinem Benutzerordner. Andere Benutzer lesen die
   Warteschlange nicht; Programme, die unter deinem Namen laufen, können es.
-- **Manches verwaltet macOS allein.** Anmeldeobjekte, Systemerweiterungen, Profile und
-  Datenschutz-Freigaben schaltet LaunchKeeper nicht selbst — es zeigt nur, wo es geht.
+- **Manches verwaltet macOS allein.** Anmeldeobjekte, Profile und Datenschutz-Freigaben
+  schaltet LaunchKeeper nicht selbst — es zeigt nur, wo es geht. Eine Systemerweiterung
+  entfernt macOS; LaunchKeeper bittet dafür nur den Finder, ihre App in den Papierkorb zu
+  legen (dafür die einmalige Frage, ob LaunchKeeper den Finder steuern darf).
 
 ## Weiter
 

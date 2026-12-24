@@ -298,6 +298,24 @@ Management (BTM). It still shows you the way. If you select such entries and put
 opens the right place in System Settings. After **Check now**, LaunchKeeper ticks off what has
 been done. More in [chapter 6](06-the-queue.md).
 
+### Removing a system extension together with its app
+
+macOS removes a system extension (driver, network filter, VPN, security software) only itself —
+namely when the Finder moves the app that brings it to the Trash. If that app is installed,
+LaunchKeeper offers three steps at the entry:
+
+| Step | What happens |
+|---|---|
+| **Remove with app** | After a question, LaunchKeeper asks the Finder to move the app to the Trash. macOS asks for the administrator password and removes the extension. LaunchKeeper then reads the list of extensions again and reports what really happened: removed, marked for removal at the next restart, or still present. |
+| **Open app** | Some apps remove their extension themselves, usually with an “Uninstall” button. |
+| **Show app in Finder** | For the way by hand: drag the app to the Trash yourself. |
+
+The first time, macOS asks whether LaunchKeeper may control the Finder. If you decline, nothing
+changes; you can grant it later in System Settings › Privacy & Security › Automation. Nothing is
+deleted: the app is in the Trash and can be put back — it then has to register its extension
+again. Devices that need the driver stop working without it. If the app is already gone, the
+entry stays **Not controllable here**: the only way is to reinstall the app and then remove it.
+
 ## Next
 
 - [Chapter 6 — The queue](06-the-queue.md)

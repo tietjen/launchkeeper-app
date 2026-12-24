@@ -5,6 +5,39 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.12.0] — 2026-12-24
+
+Needs LaunchKeeperKit 0.21.0 (unchanged). Helper (0.3.0) and service
+(0.2.0) are unchanged.
+
+### Added
+- **System extensions: remove with the app.** A system extension (driver,
+  network filter, VPN) whose app is installed now offers "Mit App
+  entfernen": after a question, LaunchKeeper asks the Finder to move the
+  app to the Trash; macOS asks for the administrator password and removes
+  the extension with it. LaunchKeeper then reads the list of extensions
+  again and reports what really happened — removed, marked for removal at
+  the next restart, or still present. Tried on a real driver extension
+  (macOS 27.3).
+- Next steps "App öffnen" (many apps can remove their extension
+  themselves) and "App im Finder zeigen" at such entries.
+- Manual chapter 5 "Systemerweiterung mit ihrer App entfernen".
+
+### Safety
+- Only on a click and after a question; one removal at a time. The app is
+  checked again right before: it must still carry exactly this extension,
+  and it is never LaunchKeeper itself. Nothing is deleted — the app lies
+  in the Trash.
+- New: the app may send Apple events (entitlement
+  `com.apple.security.automation.apple-events`), used only to ask the
+  Finder for this one step. macOS asks once whether LaunchKeeper may
+  control the Finder.
+- Refused before the Finder is asked: an app inside another app, in a
+  Trash, on another volume or behind a link. The question names the app's
+  full path and every extension it carries — macOS removes all of them.
+- If the Finder does not answer in time (macOS may still be waiting for
+  the password), the result is reported as open, not as "nothing changed".
+
 ## [1.11.0] — 2026-12-24
 
 Needs LaunchKeeperKit 0.21.0. Helper (0.3.0) and service (0.2.0) are

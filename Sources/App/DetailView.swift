@@ -336,6 +336,18 @@ struct NextStepRow: View {
                 Spacer()
                 Button("Öffnen") { if let url = URL(string: url) { NSWorkspace.shared.open(url) } }
             }
+        case .openApp(let path):
+            HStack(alignment: .firstTextBaseline) {
+                explanation(adminLock: false)
+                Spacer()
+                Button("Öffnen") { NSWorkspace.shared.open(URL(fileURLWithPath: path)) }
+            }
+        case .removeWithApp(let app, let identifier):
+            HStack(alignment: .firstTextBaseline) {
+                explanation(adminLock: true)
+                Spacer()
+                ExtensionRemovalButton(app: app, identifier: identifier)
+            }
         case .showEntry(let displayID):
             Button { store.show(displayID: displayID) } label: {
                 Label(step.title, systemImage: "arrow.right.circle")

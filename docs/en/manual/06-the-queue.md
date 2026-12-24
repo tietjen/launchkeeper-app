@@ -294,7 +294,7 @@ place:
 | Kind | Where |
 |---|---|
 | Login items, background registrations | System Settings › General › Login Items & Extensions — switch it off at the app or developer, or delete the app |
-| System extensions | delete the app they belong to, or switch the extension off in it; switch under Login Items & Extensions › Extensions (macOS 14: Privacy & Security › Extensions) |
+| System extensions | **Remove with app** at the entry in the inventory ([chapter 5](05-changing-entries.md)), or switch the extension off in its app; switch under Login Items & Extensions › Extensions (macOS 14: Privacy & Security › Extensions) |
 | Configuration profiles | System Settings › General › Device Management — profiles installed by a management (MDM) cannot be removed there |
 | Privacy permissions | System Settings › Privacy & Security, switch it off in the matching section |
 | Network services | quit the program or switch it off in its own settings; the firewall blocks incoming connections (System Settings › Network › Firewall) |

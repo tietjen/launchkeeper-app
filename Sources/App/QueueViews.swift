@@ -788,6 +788,10 @@ struct QueueItemDetail: View {
                 if let path = row.item.path ?? row.item.executable, path.hasPrefix("/") {
                     Button("Im Finder zeigen") { revealInFinder(path) }
                 }
+                if row.item.type == .systemExtension, row.item.metadata["sysext-host-app"]?.hasPrefix("/") == true {
+                    Button("Im Inventar zeigen") { store.reveal(key: key) }
+                        .help("Dort steht „Mit App entfernen“.")
+                }
             } else if item.isListener {
                 Text("Das Programm lauscht gerade nicht. Das kann auch nur heißen, dass es beendet ist — erst abhaken, wenn es auch nach dem nächsten Start nicht wieder lauscht.").foregroundStyle(.secondary)
             } else {

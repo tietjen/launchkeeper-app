@@ -307,7 +307,7 @@ jeweils mit einer kurzen Anleitung und, wo es eine gibt, einem Knopf **Systemein
 | Art | Wo |
 |---|---|
 | Anmeldeobjekte, Hintergrund-Registrierungen | Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen — bei der App oder dem Entwickler ausschalten, oder die App löschen |
-| Systemerweiterungen | die zugehörige App löschen oder die Erweiterung in ihr abschalten; Schalter unter Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen) |
+| Systemerweiterungen | im Inventar am Eintrag **Mit App entfernen** ([Kapitel 5](05-eintraege-aendern.md)), oder die Erweiterung in ihrer App abschalten; Schalter unter Anmeldeobjekte & Erweiterungen › Erweiterungen (macOS 14: Datenschutz & Sicherheit › Erweiterungen) |
 | Konfigurationsprofile | Systemeinstellungen › Allgemein › Geräteverwaltung — von einer Verwaltung (MDM) installierte Profile lassen sich dort nicht entfernen |
 | Datenschutz-Freigaben | Systemeinstellungen › Datenschutz & Sicherheit, in der passenden Rubrik ausschalten |
 | Netzwerkdienste | das Programm beenden oder in seinen eigenen Einstellungen abschalten; eingehende Verbindungen sperrt die Firewall (Systemeinstellungen › Netzwerk › Firewall) |

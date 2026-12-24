@@ -107,6 +107,7 @@ struct ContentView: View {
         .overlay(alignment: .bottom) { StatusBar() }
         .modifier(TourSheetModifier(tour: tour, window: windowToken, openHelp: openHelp))
         .environment(\.tourWindow, windowToken)
+        .modifier(ExtensionRemovalReport())
         .task {
             // The window prepares itself for each step; then the introduction
             // starts once per session if it is wanted at launch.

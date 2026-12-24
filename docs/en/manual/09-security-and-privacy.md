@@ -267,8 +267,10 @@ scanner and not a protection program. In concrete terms:
   you — not against confirming a plan you have not read.
 - **Your stores are as safe as your user account.** Your quarantine, your logs and the queue live
   in your home folder. Other users cannot read the queue; programs running under your name can.
-- **Some things only macOS manages.** LaunchKeeper does not switch login items, system
-  extensions, profiles and privacy permissions itself — it only shows where to do it.
+- **Some things only macOS manages.** LaunchKeeper does not switch login items, profiles and
+  privacy permissions itself — it only shows where to do it. A system extension is removed by
+  macOS; for that, LaunchKeeper only asks the Finder to move its app to the Trash (hence the
+  one-time question whether LaunchKeeper may control the Finder).
 
 ## Next
 

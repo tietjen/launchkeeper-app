@@ -52,6 +52,11 @@ public struct EntrySummary: Equatable, Sendable {
             case openURL(String)
             /// Jump to an inventory entry, by display id of the same scan.
             case showEntry(String)
+            /// Open an app (its own window may offer to remove its extension).
+            case openApp(String)
+            /// Remove a system extension by letting the Finder move its app
+            /// to the Trash (`ExtensionRemovalModel`).
+            case removeWithApp(app: String, identifier: String)
         }
 
         /// Stable id for SwiftUI lists.
@@ -292,6 +297,23 @@ public struct EntrySummary: Equatable, Sendable {
                 kind: .operation(Controllability.removeWorking), requiresAdmin: admin,
                 command: "launchkeeper remove \(address) --working",
                 action: .remediation(operation: Controllability.removeWorking, key: item.key)))
+        }
+        // A system extension whose app is installed: macOS removes it when
+        // the Finder moves that app to the Trash — the one way that works
+        // without switching System Integrity Protection off.
+        if item.type == .systemExtension, let identifier = item.bundleIdentifier,
+           let app = item.metadata["sysext-host-app"], app.hasPrefix("/") {
+            let name = ((app as NSString).lastPathComponent as NSString).deletingPathExtension
+            steps.append(NextStep(
+                title: String(localized: "Mit App entfernen"),
+                detail: String(localized: "Legt \(name) über den Finder in den Papierkorb. macOS fragt dabei nach dem Administrator-Passwort und entfernt die Erweiterung mit. Die App lässt sich aus dem Papierkorb zurücklegen; ihre Erweiterung muss sie danach neu anmelden."),
+                kind: .removeWithApp(app: app, identifier: identifier), requiresAdmin: true, command: nil))
+            steps.append(NextStep(
+                title: String(localized: "App öffnen"),
+                detail: String(localized: "Manche Apps entfernen ihre Erweiterung selbst — in \(name) nach „Uninstall“ oder „Deinstallieren“ suchen."),
+                kind: .openApp(app), requiresAdmin: false, command: nil))
+            steps.append(NextStep(title: String(localized: "App im Finder zeigen"),
+                                  detail: app, kind: .reveal(app), requiresAdmin: false, command: nil))
         }
         if let hashTarget {
             steps.append(NextStep(
