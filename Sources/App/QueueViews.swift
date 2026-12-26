@@ -150,6 +150,13 @@ enum QueueOptions {
         case .entry(let key):
             guard let row = store.row(for: key) else { return [] }
             return EntrySummary.build(for: row.item).nextSteps.compactMap(\.action)
+        case .quarantine:
+            // No switching between "restore" and "delete for good" in the
+            // queue: which of the two fits an entry is decided where it is
+            // queued (`QuarantineModel.restoreItems` / `purgeItems`). The
+            // picker would offer "restore" for entries that only go back in
+            // the Terminal, or by a swap (review 2026-12-26, S2).
+            return []
         default:
             return target.defaultActions
         }
@@ -218,27 +225,15 @@ struct BatchPanel: View {
                                   QueueItem(target: .leftovers(bundleID: $0), title: $0, origin: originName, action: .leftovers(bundleID: $0))
                               }, of: marks.leftovers.count)
                 case .quarantine:
-                    // Only what still has a tick box: a tick outlives its row
-                    // when the entry was restored meanwhile (review S5).
-                    let ticked = quarantine.entries.filter { marks.quarantine.contains($0.name) && quarantine.isMarkable($0) }
-                        .sorted { $0.name < $1.name }
+                    // The same lists as the action bar above the list
+                    // and the row's menu (`QuarantineModel`).
+                    // Without what is queued already: a tick can outlive
+                    // its box, and adding would silently swap the action.
+                    let free = marks.quarantine.filter { queue.item(for: .quarantine(name: $0)) == nil }
                     addButton(title: String(localized: "Aus der Quarantäne wiederherstellen"),
-                              // An update's entry goes back by a swap (its own
-                              // button in the detail), not by a plain move.
-                              // Entries of the user's quarantine that came
-                              // from outside the home go back as root only.
-                              items: ticked.filter { $0.kind != "update" && quarantine.isRestorableInApp($0) }.map {
-                                  QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
-                                            action: .restore(quarantine: $0.name))
-                              }, of: marks.quarantine.count)
-                    // Only entries the app can delete: the rest (root-owned
-                    // files in the user's quarantine) is the Terminal's.
+                              items: quarantine.restoreItems(for: free, origin: originName), of: marks.quarantine.count)
                     addButton(title: String(localized: "Endgültig löschen"),
-                              items: ticked.filter { !quarantine.needsTerminal.contains($0.name) }
-                                  .map {
-                                      QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
-                                                action: .purge(quarantine: $0.name, system: quarantine.isSystemEntry($0)))
-                                  }, of: marks.quarantine.count)
+                              items: quarantine.purgeItems(for: free, origin: originName), of: marks.quarantine.count)
                     Text("Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.")
                         .font(.caption).foregroundStyle(.secondary)
                     Text("Nicht jede Aktion passt zu jedem Eintrag: Was von außerhalb deines Benutzerordners kam, stellt nur das Terminal wieder her; ein Update geht über „Alte Version zurückholen…“ zurück; was nur root löschen darf, löscht nur das Terminal. Die Detailspalte des Eintrags nennt den Weg.")

@@ -88,6 +88,9 @@ public final class QuarantineModel {
     /// The user's quarantine and the root-owned one (kit 0.12): entries whose
     /// moves need root live under /Library/Application Support/launchkeeper.
     private let stores: [QuarantineStore]
+    /// The names in the root-owned store, as of the last `reload()` — asked
+    /// per row and per action, so not read from the disk each time.
+    private var systemNames: Set<String> = []
     /// The same directories, for the measurement off the main actor.
     private let roots: [String]
     /// What each entry takes up on disk, by name (kit 0.16) — filled by
@@ -128,7 +131,9 @@ public final class QuarantineModel {
 
     /// Reads the manifests again. Cheap (one JSON file per entry), so it runs on the main actor.
     public func reload() {
-        entries = stores.flatMap { $0.list() }.sorted { $0.name > $1.name }
+        let lists = stores.map { $0.list() }
+        entries = lists.flatMap { $0 }.sorted { $0.name > $1.name }
+        systemNames = lists.count > 1 ? Set(lists[1].map(\.name)) : []
         suggestAfterDays = expiry.suggestAfterDays
         // A size belongs to an entry that is listed; what is gone takes nothing up.
         let listed = Set(entries.map(\.name))
@@ -234,7 +239,7 @@ public final class QuarantineModel {
 
     /// `true` when the entry sits in the root-owned store (restores go through the helper).
     public func isSystemEntry(_ entry: QuarantineManifest) -> Bool {
-        stores.count > 1 && stores[1].load(entry.name) != nil
+        systemNames.contains(entry.name)
     }
 
     /// What an entry holds right now, read from the disk — the manifest's
@@ -267,6 +272,45 @@ public final class QuarantineModel {
     public func isRestorableInApp(_ entry: QuarantineManifest) -> Bool {
         guard isMarkable(entry) else { return false }
         return isSystemEntry(entry) || !entry.moves.contains { !$0.original.hasPrefix(NSHomeDirectory() + "/") }
+    }
+
+    /// The queue items "restore" gives for a set of entries: every one the
+    /// app can put back by a plain move — not an update's entry (it goes
+    /// back by a swap, its own button in the detail) and not what only root
+    /// restores.
+    /// - Parameters:
+    ///   - names: Entry names, e.g. the ticked ones.
+    ///   - origin: The view's name, stored with each item.
+    /// - Returns: One item per fitting entry, sorted by name.
+    public func restoreItems(for names: Set<String>, origin: String) -> [QueueItem] {
+        actionable(names).filter { $0.kind != "update" && isRestorableInApp($0) }.map {
+            QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: origin, action: .restore(quarantine: $0.name))
+        }
+    }
+
+    /// The queue items "delete for good" gives for a set of entries: every
+    /// one the app can delete — the rest (root-owned files in the user's
+    /// quarantine) is the Terminal's.
+    ///
+    /// Not the only gate: `needsTerminal` is filled by `measure()`, off the
+    /// main actor. An entry that slips through before that is refused when
+    /// the queue runs — the kit finds out itself that root is needed, and
+    /// the app never runs `sudo`.
+    /// - Parameters:
+    ///   - names: Entry names, e.g. the ticked ones.
+    ///   - origin: The view's name, stored with each item.
+    /// - Returns: One item per fitting entry, sorted by name.
+    public func purgeItems(for names: Set<String>, origin: String) -> [QueueItem] {
+        actionable(names).filter { !needsTerminal.contains($0.name) }.map {
+            QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: origin,
+                      action: .purge(quarantine: $0.name, system: isSystemEntry($0)))
+        }
+    }
+
+    /// The named entries that still have a tick box, sorted by name: a tick
+    /// outlives its row when the entry was restored meanwhile (review S5).
+    private func actionable(_ names: Set<String>) -> [QuarantineManifest] {
+        entries.filter { names.contains($0.name) && isMarkable($0) }.sorted { $0.name < $1.name }
     }
 
     /// What an entry holds right now.

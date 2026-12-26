@@ -160,7 +160,30 @@ For the selected entry, the right-hand side shows:
   - **Delete for good…** (since 1.2) deletes the entry with no way back — only after the plan,
     see [below](#deleting-for-good).
 
-### Toolbar
+### Action bar and right click
+
+Since 1.13 the view's actions are **right above the list** instead of in the window's toolbar;
+only **Reload** stays there.
+
+With checkboxes set, a second line appears: “N selected”, **Restore (n)**, **Delete for Good
+(n)** and **Clear selection**. n counts how many of the ticked entries the action fits — Restore
+leaves out what only goes back in Terminal, and updates; Delete for Good leaves out what only
+root may delete. Both buttons put the entries into the **queue**; nothing runs before you start
+it there, and before deleting it asks once more. The checkmarks of the queued entries go, those
+of the others stay for the next action. In the queue, the action of a quarantine entry can no
+longer be switched since 1.13 — take it out and add it again. Afterwards the bar says “N added to the queue”
+with **Open queue**. The right column offers the same as before under **Add to queue**.
+
+A **right click** on a row opens the same actions at the pointer:
+
+- **Tick** or **Untick**,
+- **Restore — Add to Queue** and **Delete for Good — Add to Queue**. On a **ticked** row they
+  stand for all ticked entries (as in the Finder), and the menu names the count; on any other
+  row for that entry alone,
+- **Take out of the queue** when the entry is already there,
+- **Show in Finder** and **Tick all (N)**.
+
+What does not fit an entry is grayed out. The buttons of the first line:
 
 - **Tick all (N)** (since 1.6, ⇧⌘A) ticks every entry that has a checkbox and is not in the
   queue yet; N counts how many those still are. Nothing runs
@@ -198,7 +221,7 @@ choose **Restore from quarantine** or, since 1.6, **Delete for good**, then run 
 The last row concerns entries from the command line and from versions before kit 0.12 — a package
 you uninstalled in Terminal, say, or a removed helper tool from `/Library/PrivilegedHelperTools`.
 They are in your store, but putting them back needs administrator rights. The helper only restores
-entries it created itself. Such entries have **no checkbox** for the queue in the list. Instead of
+entries it created itself. The checkbox of such entries (since 1.12.1) is for **Delete for good** only. Instead of
 **Restore…**, the detail column shows (since 1.2.2 with a sentence saying why) “Restore in
 Terminal only:”, the command with `--apply` below it, and the **Copy command** button. Without
 `--apply` the command line shows the plan first:
@@ -346,7 +369,7 @@ and they are deleted there one by one.
 
 Since 1.6 ticked entries can be deleted together — not only the due ones:
 
-1. **Set the checkboxes**, one by one or with **Tick all (N)** (⇧⌘A) in the toolbar. The same
+1. **Set the checkboxes**, one by one or with **Tick all (N)** (⇧⌘A) in the action bar above the list. The same
    entries as before have a checkbox: not the empty ones, not the restored ones and not those
    that only go back in Terminal.
 2. In the right column, under **Add to queue**, choose **Delete for good** — the button is next

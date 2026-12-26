@@ -453,7 +453,13 @@ buttons:
 - **Delete for good…** (since 1.2) — opens the sheet with the plan; afterwards there is no way
   back. More on this below.
 
-In the toolbar:
+Right above the list, since 1.13, is the **action bar** — before, these buttons were in the
+window's toolbar, far from the rows. With checkboxes set, a second line shows “N selected” with
+**Restore (n)**, **Delete for Good (n)** and **Clear selection**; n counts how many of the ticked
+entries the action fits. Both only add to the queue. A **right click** on a row offers the same
+actions ([chapter 8](08-quarantine-and-undo.md#action-bar-and-right-click)).
+
+In the action bar:
 
 - **Tick all (N)** (since 1.6, ⇧⌘A) — ticks every entry that has a checkbox and is not in the
   queue yet. The right column then offers **Restore from quarantine** and **Delete for good**
@@ -465,6 +471,9 @@ In the toolbar:
   After asking, it deletes the entries that hold no file, as you and without Touch ID; afterwards
   it says “N empty entries removed.” Empty entries of the system quarantine stay — you delete
   those one at a time.
+
+The toolbar keeps:
+
 - **Reload** — reads the quarantine again and measures the sizes anew, for example after you
   changed something in Terminal.
 
@@ -485,8 +494,8 @@ for Touch ID.
 > The helper does not restore an entry in **your** quarantine that moved files outside your
 > home folder — usually created with the command line: it only puts back what it keeps itself.
 > Instead of **Restore…**, the detail column then gives a sentence about it, “Restore in Terminal
-> only:” and the command (`launchkeeper quarantine restore … --apply`) with **Copy command**. In
-> the list such an entry has no checkbox.
+> only:” and the command (`launchkeeper quarantine restore … --apply`) with **Copy command**. Its
+> checkbox in the list (since 1.12.1) is for **Delete for good** only.
 
 ### Deleting for good
 

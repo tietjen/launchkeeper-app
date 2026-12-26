@@ -497,6 +497,22 @@
         }
       }
     },
+    "%lld markierte Einträge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld markierte Einträge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ticked entries"
+          }
+        }
+      }
+    },
     "%lld neue oder geänderte Autostart-Einträge": {
       "localizations": {
         "de": {
@@ -1725,6 +1741,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop — stops after the running entry; nothing is left half done."
+          }
+        }
+      }
+    },
+    "Ankreuzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ankreuzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick"
           }
         }
       }
@@ -5025,18 +5057,18 @@
         }
       }
     },
-    "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange.": {
+    "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf zum Wiederherstellen; das Kästchen der Zeile gilt nur für „Endgültig löschen“.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange."
+            "value": "Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf zum Wiederherstellen; das Kästchen der Zeile gilt nur für „Endgültig löschen“."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This entry is in your own quarantine but concerns a place outside your home folder. Only root may put things back there, and the helper touches only entries it created itself. That is why there is no button here and no checkbox for the queue."
+            "value": "This entry is in your own quarantine but concerns a place outside your home folder. Only root may put things back there, and the helper touches only entries it created itself. That is why there is no restore button here; the row's checkbox is for “Delete for good” only."
           }
         }
       }
@@ -5585,6 +5617,38 @@
         }
       }
     },
+    "Endgültig löschen (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for Good (%lld)"
+          }
+        }
+      }
+    },
+    "Endgültig löschen (%lld) — in die Warteschlange": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen (%lld) — in die Warteschlange"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for Good (%lld) — Add to Queue"
+          }
+        }
+      }
+    },
     "Endgültig löschen (Touch ID)": {
       "localizations": {
         "de": {
@@ -5613,6 +5677,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deleting for good has no way back. The queue asks once more before it runs."
+          }
+        }
+      }
+    },
+    "Endgültig löschen — in die Warteschlange": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen — in die Warteschlange"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for Good — Add to Queue"
+          }
+        }
+      }
+    },
+    "Endgültig löschen — legt die markierten Einträge, die die App löschen kann, in die Warteschlange. Die Warteschlange fragt vor dem Ausführen noch einmal nach; danach gibt es keinen Rückweg.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen — legt die markierten Einträge, die die App löschen kann, in die Warteschlange. Die Warteschlange fragt vor dem Ausführen noch einmal nach; danach gibt es keinen Rückweg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for good — puts the ticked entries the app can delete into the queue. The queue asks once more before it runs; after that there is no way back."
           }
         }
       }
@@ -7533,6 +7629,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Homebrew keeps no old version — there is no way back through the quarantine here. The app must not be running. Where your Mac asks for no password for sudo, a step of the cask can still run with administrator rights."
+          }
+        }
+      }
+    },
+    "Häkchen entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Häkchen entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untick"
           }
         }
       }
@@ -14097,6 +14209,38 @@
         }
       }
     },
+    "Wiederherstellen (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore (%lld)"
+          }
+        }
+      }
+    },
+    "Wiederherstellen (%lld) — in die Warteschlange": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen (%lld) — in die Warteschlange"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore (%lld) — Add to Queue"
+          }
+        }
+      }
+    },
     "Wiederherstellen nur im Terminal:": {
       "localizations": {
         "de": {
@@ -14109,6 +14253,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore in Terminal only:"
+          }
+        }
+      }
+    },
+    "Wiederherstellen — in die Warteschlange": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen — in die Warteschlange"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore — Add to Queue"
+          }
+        }
+      }
+    },
+    "Wiederherstellen — legt die markierten Einträge, die die App zurücklegen kann, in die Warteschlange. Ausgeführt wird erst dort.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen — legt die markierten Einträge, die die App zurücklegen kann, in die Warteschlange. Ausgeführt wird erst dort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore — puts the ticked entries the app can put back into the queue. Nothing runs before you start it there."
           }
         }
       }

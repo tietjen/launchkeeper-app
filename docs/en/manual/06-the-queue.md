@@ -24,7 +24,7 @@ on a single entry while the selection stays in place.
 Since 1.6 the toolbar of every view with checkboxes — the lists of the inventory,
 **Background**, **Packages**, **App leftovers** and **Quarantine** — has the button **Tick all
 (N)**, shortcut **⇧⌘A**. It ticks every row the view **shows right now** that can be ticked and
-is not in the queue yet. N counts how many those still are; with nothing left to tick, the
+is not in the queue yet. In **Quarantine** the button is right above the list since 1.13. N counts how many those still are; with nothing left to tick, the
 button is grayed out.
 
 - **Filter and search narrow it.** What the search, a category or a button like **Only with

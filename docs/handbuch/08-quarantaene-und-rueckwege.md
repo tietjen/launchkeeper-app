@@ -160,7 +160,32 @@ Zum gewählten Eintrag stehen rechts:
   - **Endgültig löschen…** (seit 1.2) löscht den Eintrag ohne Rückweg — erst nach dem Plan,
     siehe [unten](#endgültig-löschen).
 
-### Symbolleiste
+### Aktionsleiste und Rechtsklick
+
+Seit 1.13 stehen die Aktionen der Ansicht **direkt über der Liste** statt in der Symbolleiste des
+Fensters; dort bleibt nur **Neu laden**.
+
+Sind Häkchen gesetzt, kommt eine zweite Zeile dazu: „N markiert“, **Wiederherstellen (n)**,
+**Endgültig löschen (n)** und **Markierung aufheben**. n zählt, zu wie vielen der markierten
+Einträge die Aktion passt — Wiederherstellen lässt aus, was nur im Terminal zurückgeht, und
+Updates; Endgültig löschen lässt aus, was nur root löschen darf. Beide Knöpfe legen die Einträge
+in die **Warteschlange**; ausgeführt wird erst dort, und vor dem Löschen fragt sie noch einmal
+nach. Die Häkchen der eingereihten Einträge gehen weg, die der übrigen bleiben für die nächste
+Aktion stehen. Danach steht in der Leiste „N zur Warteschlange hinzugefügt“ mit **Warteschlange
+öffnen**. In der Warteschlange lässt sich die Aktion eines Quarantäne-Eintrags seit 1.13 nicht
+mehr umstellen — nimm ihn heraus und reihe ihn neu ein.
+Die rechte Spalte bietet dasselbe wie bisher unter **Zur Warteschlange hinzufügen**.
+
+Ein **Rechtsklick** auf eine Zeile öffnet dieselben Aktionen an der Maus:
+
+- **Ankreuzen** oder **Häkchen entfernen**,
+- **Wiederherstellen — in die Warteschlange** und **Endgültig löschen — in die Warteschlange**.
+  Auf einer **angekreuzten** Zeile gelten sie für alle markierten Einträge (wie im Finder), das
+  Menü nennt die Anzahl; auf jeder anderen Zeile nur für diesen Eintrag,
+- **Aus der Warteschlange nehmen**, wenn der Eintrag dort schon steht,
+- **Im Finder zeigen** und **Alle ankreuzen (N)**.
+
+Was zu einem Eintrag nicht passt, ist ausgegraut. Die Knöpfe der ersten Zeile:
 
 - **Alle ankreuzen (N)** (seit 1.6, ⇧⌘A) setzt das Häkchen bei allen Einträgen, die eines haben
   und noch nicht in der Warteschlange stehen; N zählt, wie viele das noch sind. Ausgeführt wird
@@ -202,7 +227,7 @@ Die letzte Zeile betrifft Einträge von der Kommandozeile und aus Versionen vor 
 ein Paket, das du im Terminal deinstalliert hast, oder ein entferntes Hilfsprogramm aus
 `/Library/PrivilegedHelperTools`. Sie liegen in deiner Ablage, das Zurücklegen braucht aber
 Administratorrechte. Das Hilfsprogramm stellt nur Einträge wieder her, die es selbst angelegt
-hat. Solche Einträge haben in der Liste **kein Kästchen** für die Warteschlange. Statt
+hat. Das Kästchen solcher Einträge (seit 1.12.1) gilt nur für **Endgültig löschen**. Statt
 **Wiederherstellen…** steht in der Detailspalte (seit 1.2.2 mit einem Satz, warum)
 „Wiederherstellen nur im Terminal:“, darunter der Befehl mit `--apply` und der Knopf
 **Befehl kopieren**. Ohne `--apply` zeigt die Kommandozeile erst den Plan:
@@ -358,7 +383,7 @@ Einträge, gelöscht wird dort einer nach dem anderen.
 
 Seit 1.6 lassen sich angekreuzte Einträge gesammelt löschen — nicht nur die fälligen:
 
-1. **Häkchen setzen**, einzeln oder mit **Alle ankreuzen (N)** (⇧⌘A) in der Symbolleiste. Ein
+1. **Häkchen setzen**, einzeln oder mit **Alle ankreuzen (N)** (⇧⌘A) in der Aktionsleiste über der Liste. Ein
    Häkchen haben dieselben Einträge wie bisher: nicht die leeren, nicht die wiederhergestellten
    und nicht die, die nur im Terminal zurückgehen.
 2. In der rechten Spalte unter **Zur Warteschlange hinzufügen** **Endgültig löschen** wählen —

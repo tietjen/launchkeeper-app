@@ -459,7 +459,14 @@ Quarantäne liegt, gegebenenfalls „Paketbeleg vergessen — Kopie liegt in der
 - **Endgültig löschen…** (seit 1.2) — öffnet das Blatt mit dem Plan; danach gibt es
   keinen Rückweg. Mehr dazu unten.
 
-In der Symbolleiste:
+Direkt über der Liste steht seit 1.13 die **Aktionsleiste** — vorher standen diese Knöpfe in der
+Symbolleiste des Fensters, weit weg von den Zeilen. Sind Häkchen gesetzt, zeigt eine zweite
+Zeile „N markiert“ mit **Wiederherstellen (n)**, **Endgültig löschen (n)** und **Markierung
+aufheben**; n zählt, zu wie vielen der Markierten die Aktion passt. Beide legen nur in die
+Warteschlange. Dieselben Aktionen bietet der **Rechtsklick** auf eine Zeile
+([Kapitel 8](08-quarantaene-und-rueckwege.md#aktionsleiste-und-rechtsklick)).
+
+In der Aktionsleiste:
 
 - **Alle ankreuzen (N)** (seit 1.6, ⇧⌘A) — setzt das Häkchen bei allen Einträgen, die eines
   haben und noch nicht in der Warteschlange stehen. Rechts stehen dann **Aus der Quarantäne
@@ -472,6 +479,9 @@ In der Symbolleiste:
   hat. Nach einer Rückfrage löscht es die Einträge, in denen keine Datei liegt, unter deinem Namen
   und ohne Touch ID; danach steht dort „N leere Einträge entfernt.“ Leere Einträge der Quarantäne
   des Systems bleiben stehen — die löschst du einzeln.
+
+In der Symbolleiste bleibt:
+
 - **Neu laden** — liest die Quarantäne neu und misst die Größen erneut, etwa nachdem du im
   Terminal etwas geändert hast.
 
@@ -493,7 +503,8 @@ und fragt nach Touch ID.
 > — meist mit der Kommandozeile angelegt —, stellt das Hilfsprogramm nicht wieder her: Es setzt
 > nur zurück, was es selbst verwahrt. Statt **Wiederherstellen…** steht dann ein Satz dazu,
 > darunter „Wiederherstellen nur im Terminal:“ und der Befehl (`launchkeeper quarantine restore …
-> --apply`) mit **Befehl kopieren**. In der Liste hat ein solcher Eintrag kein Kästchen.
+> --apply`) mit **Befehl kopieren**. Sein Kästchen in der Liste
+> (seit 1.12.1) gilt nur für **Endgültig löschen**.
 
 ### Endgültig löschen
 

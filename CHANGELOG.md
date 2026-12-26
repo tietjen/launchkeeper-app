@@ -5,6 +5,35 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.13.0] — 2026-12-26
+
+Needs LaunchKeeperKit 0.21.0 (unchanged). Helper (0.3.0) and service
+(0.2.0) are unchanged.
+
+### Changed
+- **Quarantine: the actions are where the rows are.** **Tick all**, **Delete
+  Due Entries…** and **Remove empty entries** moved from the window's toolbar
+  to an action bar right above the list; the toolbar keeps **Reload**. With
+  checkboxes set, the bar shows “N selected” with **Restore (n)**, **Delete
+  for Good (n)** and **Clear selection** — n is how many of the ticked
+  entries the action fits. Both only add to the queue, as the panel in the
+  right column does.
+
+### Added
+- **Right click on a quarantine row.** Tick or untick, restore or delete for
+  good (into the queue), take the entry out of the queue, show it in Finder,
+  tick all. On a ticked row the actions stand for all ticked entries, on any
+  other row for that entry alone.
+
+### Fixed
+- **Queue: no switching between restore and delete for a quarantine entry.**
+  The action picker in the queue offered **Restore from quarantine** for
+  every queued quarantine entry — also for one that only goes back in
+  Terminal or by a swap. The run refused those, but the choice should not
+  have been there. Take the entry out and add it again to change the action.
+- The detail column no longer says an entry from outside your home folder
+  has no checkbox (it has one since 1.12.1, for deleting).
+
 ## [1.12.1] — 2026-12-26
 
 Needs LaunchKeeperKit 0.21.0 (unchanged). Helper (0.3.0) and service

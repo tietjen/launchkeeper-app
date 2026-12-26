@@ -286,6 +286,8 @@ struct QuarantinePane: View {
     @State private var sweepPlan: SweepPlan?
     @State private var sweeping = false
     @Environment(HelperStatus.self) private var helper
+    /// How many items the action bar or a row's menu just put into the queue.
+    @State private var added: Int?
 
     /// The due entries as they stood when the dialog opened. The list, the
     /// threshold and the clock can all move while it is open (Settings, the
@@ -314,6 +316,10 @@ struct QuarantinePane: View {
                                        description: Text("Was LaunchKeeper beim Aufräumen wegnimmt, landet hier — wiederherstellbar."))
             } else {
                 let groups = grouped
+                let actions = actions
+                VStack(spacing: 0) {
+                actionBar(actions)
+                Divider()
                 List(selection: $selection) {
                     Section {
                         PaneIntro(text: "Was LaunchKeeper weggenommen hat, mit dem Ort, von dem es kam. Wähle einen Eintrag: rechts stehen die Pfade, das Wiederherstellen und das endgültige Löschen.")
@@ -327,7 +333,7 @@ struct QuarantinePane: View {
                     }
                     if !groups.due.isEmpty {
                         Section {
-                            ForEach(groups.due, id: \.name) { row($0) }
+                            ForEach(groups.due, id: \.name) { row($0, actions) }
                         } header: {
                             Text("Fällig — älter als \(model.suggestAfterDays) Tage (\(QuarantineText.size(model.totalSize(of: groups.due))))")
                         } footer: {
@@ -341,11 +347,11 @@ struct QuarantinePane: View {
                             .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    section("In der Quarantäne", groups.held)
-                    section("Unvollständig — nur ein Teil kam an", groups.partial)
+                    section("In der Quarantäne", groups.held, actions)
+                    section("Unvollständig — nur ein Teil kam an", groups.partial, actions)
                     if !groups.empty.isEmpty {
                         Section {
-                            ForEach(groups.empty, id: \.name) { row($0) }
+                            ForEach(groups.empty, id: \.name) { row($0, actions) }
                         } header: {
                             Text("Leer — nichts verschoben")
                         } footer: {
@@ -353,29 +359,16 @@ struct QuarantinePane: View {
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    section("Wiederhergestellt", groups.restored)
+                    section("Wiederhergestellt", groups.restored, actions)
+                }
                 }
             }
         }
+        // "n added" is about the last click only: gone with the next tick
+        // and when the queue starts or ends a run.
+        .onChange(of: marks.quarantine.count) { old, new in if new > old { added = nil } }
+        .onChange(of: queue.phase) { _, _ in added = nil }
         .toolbar {
-            TickAllButton(ids: model.entries.filter { model.isMarkable($0) && queue.item(for: .quarantine(name: $0.name)) == nil }.map(\.name),
-                          set: \.quarantine, marks: marks)
-            let due = model.sweepableEntries
-            if !due.isEmpty {
-                Button { sweepPlan = makeSweepPlan() } label: {
-                    Label("Fällige löschen… (\(due.count))", systemImage: "clock.badge.xmark")
-                }
-                .disabled(sweeping || removingEmpty || queue.phase != .idle)
-                .help("Fällige löschen — fragt erst nach und löscht dann die Einträge endgültig, die älter sind als die eingestellte Frist. Ohne Rückweg.")
-            }
-            let empty = model.emptyOwnEntries
-            if !empty.isEmpty {
-                Button { confirmRemoveEmpty = true } label: {
-                    Label("Leere Einträge entfernen (\(empty.count))", systemImage: "trash")
-                }
-                .disabled(removingEmpty || sweeping || queue.phase != .idle)
-                .help("Leere Einträge entfernen — löscht die Einträge deiner Quarantäne, in denen keine Datei liegt (gescheiterte Versuche). Einträge mit Dateien bleiben.")
-            }
             Button { model.reload(); Task { await model.measure() } } label: { Label("Neu laden", systemImage: "arrow.clockwise") }
                 .help("Quarantäne neu laden — liest die Einträge der Quarantäne erneut und misst ihre Größe, z. B. nach Änderungen im Terminal.")
         }
@@ -396,6 +389,130 @@ struct QuarantinePane: View {
         // (name and status: a restore empties an entry without renaming it).
         .task(id: model.entries.map { $0.name + "|" + $0.status }) { await model.measure() }
         .onChange(of: queue.phase) { _, phase in if phase == .idle { Task { await model.measure() } } }
+    }
+
+    /// The view's name, stored with each queue item (as in `BatchPanel`).
+    private var origin: String { String(localized: "Quarantäne") }
+
+    /// What the action bar and every row's menu need, worked out once per
+    /// pass over the body — a row's menu is built with the row, not on the
+    /// click, so nothing in it may walk the whole list (review 2026-12-26, S1).
+    struct Actions {
+        /// The entries "Alle ankreuzen" would tick: with a tick box, not yet queued.
+        let tickable: [String]
+        /// How many of those have no tick yet.
+        let open: Int
+        /// The ticked entries that are not in the queue — a tick can outlive
+        /// its box, and queueing again would silently swap the action.
+        let ticked: Set<String>
+        /// What "restore" and "delete for good" give for the ticked entries.
+        let restore: [QueueItem]
+        let purge: [QueueItem]
+    }
+
+    private var actions: Actions {
+        let tickable = model.entries.filter { model.isMarkable($0) && queue.item(for: .quarantine(name: $0.name)) == nil }.map(\.name)
+        let ticked = marks.quarantine.filter { queue.item(for: .quarantine(name: $0)) == nil }
+        return Actions(tickable: tickable, open: tickable.filter { !marks.quarantine.contains($0) }.count, ticked: ticked,
+                       restore: model.restoreItems(for: ticked, origin: origin),
+                       purge: model.purgeItems(for: ticked, origin: origin))
+    }
+
+    /// Puts items into the queue and takes their ticks away. Ticks of
+    /// entries the action did not fit stay, for the next action.
+    private func enqueue(_ items: [QueueItem]) {
+        guard queue.phase == .idle, !items.isEmpty else { return }
+        added = queue.add(items)
+        for item in items { if case .quarantine(let name) = item.target { marks.quarantine.remove(name) } }
+    }
+
+    /// The actions of this view, right above the list they act on (TJ
+    /// 2026-12-26: the toolbar is too far from the rows). First line: what
+    /// goes for the whole list. Second line, only with ticks: what goes for
+    /// the ticked entries — the same lists as the batch panel on the right.
+    @ViewBuilder private func actionBar(_ actions: Actions) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                TickAllButton(ids: actions.tickable, set: \.quarantine, marks: marks)
+                Spacer()
+                let due = model.sweepableEntries
+                if !due.isEmpty {
+                    Button { sweepPlan = makeSweepPlan() } label: {
+                        Label("Fällige löschen… (\(due.count))", systemImage: "clock.badge.xmark")
+                    }
+                    .disabled(sweeping || removingEmpty || queue.phase != .idle)
+                    .help("Fällige löschen — fragt erst nach und löscht dann die Einträge endgültig, die älter sind als die eingestellte Frist. Ohne Rückweg.")
+                }
+                let empty = model.emptyOwnEntries
+                if !empty.isEmpty {
+                    Button { confirmRemoveEmpty = true } label: {
+                        Label("Leere Einträge entfernen (\(empty.count))", systemImage: "trash")
+                    }
+                    .disabled(removingEmpty || sweeping || queue.phase != .idle)
+                    .help("Leere Einträge entfernen — löscht die Einträge deiner Quarantäne, in denen keine Datei liegt (gescheiterte Versuche). Einträge mit Dateien bleiben.")
+                }
+            }
+            if !marks.quarantine.isEmpty {
+                HStack(spacing: 8) {
+                    Text("\(marks.quarantine.count) markiert").bold()
+                    Button { enqueue(actions.restore) } label: {
+                        Label("Wiederherstellen (\(actions.restore.count))", systemImage: "arrow.uturn.backward")
+                    }
+                    .disabled(actions.restore.isEmpty || queue.phase != .idle)
+                    .help("Wiederherstellen — legt die markierten Einträge, die die App zurücklegen kann, in die Warteschlange. Ausgeführt wird erst dort.")
+                    Button(role: .destructive) { enqueue(actions.purge) } label: {
+                        Label("Endgültig löschen (\(actions.purge.count))", systemImage: "trash")
+                    }
+                    .disabled(actions.purge.isEmpty || queue.phase != .idle)
+                    .help("Endgültig löschen — legt die markierten Einträge, die die App löschen kann, in die Warteschlange. Die Warteschlange fragt vor dem Ausführen noch einmal nach; danach gibt es keinen Rückweg.")
+                    Spacer()
+                    Button("Markierung aufheben") { marks.quarantine.removeAll(); added = nil }
+                        .help("Markierung aufheben — entfernt die Häkchen in dieser Ansicht. Einträge, die schon in der Warteschlange stehen, bleiben dort.")
+                }
+            }
+            if let added {
+                HStack(spacing: 8) {
+                    Label("\(added) zur Warteschlange hinzugefügt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    Button("Warteschlange öffnen") { store.selection = .queue }
+                        .help("Warteschlange öffnen — zeigt alle gesammelten Aktionen, dort prüfen und ausführen.")
+                }
+            }
+        }
+        .labelStyle(.titleAndIcon)
+        .padding(.horizontal, 12).padding(.vertical, 8)
+    }
+
+    /// The menu of a row (right click): the same actions, where the pointer
+    /// is. On a ticked row they stand for all ticked entries, as in the
+    /// Finder; on any other row for that entry alone.
+    @ViewBuilder private func rowMenu(_ entry: QuarantineManifest, _ actions: Actions) -> some View {
+        let ticked = marks.quarantine.contains(entry.name)
+        let queued = queue.item(for: .quarantine(name: entry.name))
+        if let queued {
+            Button("Aus der Warteschlange nehmen") { queue.remove([queued.id]) }.disabled(queue.phase != .idle)
+        } else if model.isMarkable(entry) {
+            Button(ticked ? "Häkchen entfernen" : "Ankreuzen") {
+                if ticked { marks.quarantine.remove(entry.name) } else { marks.quarantine.insert(entry.name) }
+            }
+            let restore = ticked ? actions.restore : model.restoreItems(for: [entry.name], origin: origin)
+            let purge = ticked ? actions.purge : model.purgeItems(for: [entry.name], origin: origin)
+            Divider()
+            if ticked && actions.ticked.count > 1 { Text("\(actions.ticked.count) markierte Einträge") }
+            Button(restore.count > 1 ? String(localized: "Wiederherstellen (\(restore.count)) — in die Warteschlange")
+                                     : String(localized: "Wiederherstellen — in die Warteschlange")) {
+                enqueue(restore)
+            }
+            .disabled(restore.isEmpty || queue.phase != .idle)
+            Button(purge.count > 1 ? String(localized: "Endgültig löschen (\(purge.count)) — in die Warteschlange")
+                                   : String(localized: "Endgültig löschen — in die Warteschlange"), role: .destructive) {
+                enqueue(purge)
+            }
+            .disabled(purge.isEmpty || queue.phase != .idle)
+        }
+        Divider()
+        Button("Im Finder zeigen") { revealInFinder(model.directory(of: entry)) }
+        Button("Alle ankreuzen (\(actions.open))") { marks.tick(actions.tickable, in: \.quarantine) }
+            .disabled(actions.open == 0)
     }
 
     /// Fixes what the dialog is about: the entries the app can delete now.
@@ -512,16 +629,19 @@ struct QuarantinePane: View {
     }
 
     /// One titled section, left out when empty.
-    @ViewBuilder private func section(_ title: LocalizedStringKey, _ entries: [QuarantineManifest]) -> some View {
+    @ViewBuilder private func section(_ title: LocalizedStringKey, _ entries: [QuarantineManifest],
+                                      _ actions: Actions) -> some View {
         if !entries.isEmpty {
-            Section(title) { ForEach(entries, id: \.name) { row($0) } }
+            Section(title) { ForEach(entries, id: \.name) { row($0, actions) } }
         }
     }
 
-    private func row(_ entry: QuarantineManifest) -> some View {
+    private func row(_ entry: QuarantineManifest, _ actions: Actions) -> some View {
         QuarantineRow(entry: entry, holding: model.holding(of: entry), size: model.size(of: entry),
                       markable: model.isMarkable(entry), marks: marks, queue: queue)
             .tag(entry.name)
+            .contentShape(Rectangle())
+            .contextMenu { rowMenu(entry, actions) }
     }
 
     /// Purges every empty entry of the user's own quarantine — as the user
@@ -744,8 +864,9 @@ struct QuarantineDetail: View {
                 } else if Self.terminalOnly(entry, system: system) {
                     // The helper restores only entries it keeps itself (root-owned tree);
                     // this one is in the user's quarantine and needs root → Terminal.
-                    // Why this row has no checkbox and no button (TJ, 2026-12-12).
-                    Text("Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf und kein Kästchen für die Warteschlange.")
+                    // Why this row has no restore button (TJ, 2026-12-12); it
+                    // has a tick box since 1.12.1, for deleting.
+                    Text("Dieser Eintrag liegt in deiner eigenen Quarantäne, betrifft aber einen Ort außerhalb deines Benutzerordners. Zurücklegen darf dort nur root, und das Hilfsprogramm fasst nur Einträge an, die es selbst angelegt hat. Deshalb gibt es hier keinen Knopf zum Wiederherstellen; das Kästchen der Zeile gilt nur für „Endgültig löschen“.")
                         .font(.callout).foregroundStyle(.secondary)
                     // With --apply, as in the sheets: without it the command only plans.
                     let command = ActionRequest.restore(quarantine: entry.name).cliCommand(apply: true)

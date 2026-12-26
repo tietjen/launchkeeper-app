@@ -22,7 +22,8 @@ du einen einzelnen Eintrag nachlesen, während die Auswahl stehen bleibt.
 Seit 1.6 steht in der Symbolleiste jeder Ansicht mit Häkchen — in den Listen des Inventars, in
 **Hintergrund**, **Pakete**, **App-Reste** und **Quarantäne** — der Knopf **Alle ankreuzen (N)**,
 Kürzel **⇧⌘A**. Er setzt das Häkchen bei allen Zeilen, die die Ansicht **gerade zeigt**, die
-sich ankreuzen lassen und die noch nicht in der Warteschlange stehen. N zählt, wie viele das
+sich ankreuzen lassen und die noch nicht in der Warteschlange stehen. In der **Quarantäne** steht
+der Knopf seit 1.13 direkt über der Liste. N zählt, wie viele das
 noch sind; ist nichts mehr anzukreuzen, ist der Knopf ausgegraut.
 
 - **Filter und Suche grenzen ein.** Was die Suche, eine Kategorie oder ein Knopf wie **Nur mit
