@@ -5,6 +5,19 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The engine
 underneath is [launchkeeper](https://github.com/tietjen/launchkeeper)
 (`LaunchKeeperKit`); its changes are listed there.
 
+## [1.12.1] — 2026-12-26
+
+Needs LaunchKeeperKit 0.21.0 (unchanged). Helper (0.3.0) and service
+(0.2.0) are unchanged.
+
+### Changed
+- **Quarantine: every entry that holds files can be ticked.** Entries of
+  your quarantine that came from outside your home folder (an app from
+  `/Applications`, an update's old version) had no checkbox, because the app
+  cannot restore them — but it can delete them. **Tick all** now covers them;
+  **Delete for good** takes them, **Restore from quarantine** leaves them
+  out and the panel says why.
+
 ## [1.12.0] — 2026-12-24
 
 Needs LaunchKeeperKit 0.21.0 (unchanged). Helper (0.3.0) and service

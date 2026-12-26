@@ -225,7 +225,9 @@ struct BatchPanel: View {
                     addButton(title: String(localized: "Aus der Quarantäne wiederherstellen"),
                               // An update's entry goes back by a swap (its own
                               // button in the detail), not by a plain move.
-                              items: ticked.filter { $0.kind != "update" }.map {
+                              // Entries of the user's quarantine that came
+                              // from outside the home go back as root only.
+                              items: ticked.filter { $0.kind != "update" && quarantine.isRestorableInApp($0) }.map {
                                   QueueItem(target: .quarantine(name: $0.name), title: $0.name, origin: originName,
                                             action: .restore(quarantine: $0.name))
                               }, of: marks.quarantine.count)
@@ -238,6 +240,8 @@ struct BatchPanel: View {
                                                 action: .purge(quarantine: $0.name, system: quarantine.isSystemEntry($0)))
                                   }, of: marks.quarantine.count)
                     Text("Endgültig löschen hat keinen Rückweg. Die Warteschlange fragt vor dem Ausführen noch einmal nach.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Text("Nicht jede Aktion passt zu jedem Eintrag: Was von außerhalb deines Benutzerordners kam, stellt nur das Terminal wieder her; ein Update geht über „Alte Version zurückholen…“ zurück; was nur root löschen darf, löscht nur das Terminal. Die Detailspalte des Eintrags nennt den Weg.")
                         .font(.caption).foregroundStyle(.secondary)
                 case .overview, .apps, .watch, .queue, .history:
                     EmptyView()

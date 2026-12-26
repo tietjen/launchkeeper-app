@@ -415,8 +415,8 @@ individual path is listed with **Show … in Finder**.
 ## Quarantine
 
 Everything LaunchKeeper takes away lands here — **moved, not deleted**. Since 1.2.1 the view is
-a list with selection like the others: each row is a quarantine **entry** with a checkbox (only
-for entries that can be restored in the app), the title — package, the app's bundle ID or entry
+a list with selection like the others: each row is a quarantine **entry** with a checkbox (for
+every entry that still holds files — since 1.12.1), the title — package, the app's bundle ID or entry
 —, the kind below it (“App leftovers”, “Package uninstalled”, “Entry removed”), and the state,
 the size (since 1.5) and the date on the right.
 

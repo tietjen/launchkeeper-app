@@ -58,6 +58,35 @@ final class SideModelsTests: XCTestCase {
         XCTAssertEqual(model.entries.map(\.packageIdentifier), ["com.vendor.x"])
     }
 
+    /// An entry of the user's quarantine that came from outside the home has a
+    /// tick box (the app can delete it) but is not offered for restoring.
+    func testTickBoxAndRestoreAreDecidedSeparately() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("lk-app-q-\(UUID().uuidString)").path
+        defer { try? FileManager.default.removeItem(atPath: root) }
+        try FileManager.default.createDirectory(atPath: root, withIntermediateDirectories: true)
+        let store = QuarantineStore(root: root)
+        func entry(_ name: String, original: String, held: Bool) -> QuarantineManifest {
+            let kept = root + "/" + name + ".payload"
+            if held { FileManager.default.createFile(atPath: kept, contents: Data("x".utf8)) }
+            return QuarantineManifest(name: name, kind: "leftovers", createdAt: "2026-12-26T12:00:00Z", toolVersion: "0.21.0",
+                                      packageIdentifier: name, version: nil,
+                                      moves: [QuarantineMove(original: original, quarantined: kept, kind: "file")],
+                                      receiptCopies: [], forgot: false, status: "applied-ok", notes: [])
+        }
+        let outside = entry("2026-12-26-120000Z-a", original: "/Applications/Vendor.app", held: true)
+        let inside = entry("2026-12-26-120001Z-b", original: NSHomeDirectory() + "/Library/Caches/com.vendor.b", held: true)
+        let empty = entry("2026-12-26-120002Z-c", original: "/Applications/Other.app", held: false)
+        for manifest in [outside, inside, empty] { XCTAssertNil(store.write(manifest)) }
+        let model = QuarantineModel(roots: [root], expiry: QuarantineExpiry(home: root))
+        model.reload()
+        XCTAssertTrue(model.isMarkable(outside))
+        XCTAssertFalse(model.isRestorableInApp(outside))
+        XCTAssertTrue(model.isMarkable(inside))
+        XCTAssertTrue(model.isRestorableInApp(inside))
+        XCTAssertFalse(model.isMarkable(empty))
+        XCTAssertFalse(model.isRestorableInApp(empty))
+    }
+
     func testQuarantineTitlesSpellOutTheKindOfARemovedItem() {
         func entry(package: String? = nil, notes: [String]) -> QuarantineManifest {
             QuarantineManifest(name: "2026-09-26-120000Z-remove-x", kind: "remove", createdAt: "2026-09-26T12:00:00Z",

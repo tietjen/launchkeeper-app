@@ -56,8 +56,9 @@ there is nothing to expand any more.
 
 Each row shows
 
-- a **checkbox** — only for entries that can be restored in the app (not for empty ones, restored
-  ones, or those that only go back in Terminal),
+- a **checkbox** — for every entry that still holds files (not for empty or restored ones).
+  Since 1.12.1 also for entries that only go back in Terminal: the app can delete them, just not
+  restore them — **Restore from quarantine** therefore leaves them out,
 - the **title**: the package, the app's bundle ID or the entry (since 1.2.2 with the kind in
   words, such as “Helper tool com.example.tool” instead of `helper:com.example.tool`), with the **kind** below in small
   print: “App leftovers”, “Package uninstalled” or “Entry removed”,

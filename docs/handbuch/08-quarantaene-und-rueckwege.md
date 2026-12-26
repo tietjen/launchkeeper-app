@@ -55,8 +55,10 @@ diesem Eintrag; aufklappen musst du nichts mehr.
 
 Jede Zeile zeigt
 
-- ein **Häkchen** — nur bei Einträgen, die sich in der App wiederherstellen lassen (nicht bei
-  leeren, wiederhergestellten und solchen, die nur im Terminal zurückgehen),
+- ein **Häkchen** — bei jedem Eintrag, der noch Dateien hält (nicht bei leeren und
+  wiederhergestellten). Seit 1.12.1 auch bei Einträgen, die nur im Terminal zurückgehen: Die App
+  kann sie löschen, nur nicht wiederherstellen — **Aus der Quarantäne wiederherstellen** lässt
+  sie deshalb aus,
 - den **Titel**: das Paket, die Bundle-ID der App oder den Eintrag (seit 1.2.2 mit der Art in
   Worten, etwa „Hilfsprogramm com.example.tool“ statt `helper:com.example.tool`), darunter klein die **Art**:
   „App-Reste“, „Paket deinstalliert“ oder „Eintrag entfernt“,

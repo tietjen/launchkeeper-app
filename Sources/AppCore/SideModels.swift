@@ -252,13 +252,20 @@ public final class QuarantineModel {
         case restored
     }
 
-    /// Whether the app can act on an entry from a list of ticked rows: it
-    /// still holds something, and it is not an entry of the user's
-    /// quarantine that moved something outside the home (only root puts
-    /// that back, and the helper restores only its own entries).
+    /// Whether an entry gets a tick box: it still holds something. Which of
+    /// the batch actions takes it is decided per action — deleting for good
+    /// fits more entries than restoring (TJ 2026-12-26: entries from outside
+    /// the home had no tick box at all, although the app can delete them).
     public func isMarkable(_ entry: QuarantineManifest) -> Bool {
         let holding = holding(of: entry)
-        guard holding != .restored, holding != .empty else { return false }
+        return holding != .restored && holding != .empty
+    }
+
+    /// Whether the app can restore a ticked entry: not an entry of the
+    /// user's quarantine that moved something outside the home (only root
+    /// puts that back, and the helper restores only its own entries).
+    public func isRestorableInApp(_ entry: QuarantineManifest) -> Bool {
+        guard isMarkable(entry) else { return false }
         return isSystemEntry(entry) || !entry.moves.contains { !$0.original.hasPrefix(NSHomeDirectory() + "/") }
     }
 

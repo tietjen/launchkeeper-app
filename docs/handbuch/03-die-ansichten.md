@@ -421,7 +421,7 @@ die App zurückkommt. Darunter steht jeder einzelne Pfad mit **… im Finder zei
 
 Alles, was LaunchKeeper wegnimmt, landet hier — **verschoben, nicht gelöscht**. Seit 1.2.1 ist
 die Ansicht eine Liste mit Auswahl wie die anderen: Jede Zeile ist ein **Eintrag** der Quarantäne
-mit einem Häkchen (nur bei Einträgen, die sich in der App wiederherstellen lassen), dem Titel —
+mit einem Häkchen (bei jedem Eintrag, der noch Dateien hält — seit 1.12.1), dem Titel —
 Paket, Bundle-ID der App oder Eintrag —, darunter der Art („App-Reste“, „Paket deinstalliert“,
 „Eintrag entfernt“), rechts dem Zustand, der Größe (seit 1.5) und dem Datum.
 
